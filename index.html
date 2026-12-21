@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -21,22 +21,37 @@
 html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y}
 button,label,#side,#tabbar,.topbar,.tag{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 a,button,label,select,input{touch-action:manipulation}
-body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-#side{position:fixed;inset:0 auto 0 0;width:232px;background:var(--brand);color:#fff;display:flex;flex-direction:column;z-index:40;overflow:auto}
+body{margin:0;font:14px/1.5 -apple-system,"SF Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+#side{position:fixed;inset:0 0 0 auto;width:232px;background:var(--brand);color:#fff;display:flex;flex-direction:column;z-index:40;overflow:auto}
 #side .brand{display:flex;gap:10px;align-items:center;padding:16px 14px;border-bottom:1px solid rgba(255,255,255,.15)}
 #side .brand img{width:42px;height:42px;border-radius:8px;background:#fff;object-fit:contain;padding:2px}
 #side .brand b{display:block;font-size:15px;letter-spacing:.5px}#side .brand span{font-size:11px;opacity:.75}
 #nav{display:flex;flex-direction:column;padding:8px}
 #nav .grp{font-size:10px;text-transform:uppercase;letter-spacing:1px;opacity:.55;margin:12px 10px 4px}
-#nav button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:0;color:#fff;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit;opacity:.88}
+#nav button{display:flex;gap:10px;align-items:center;text-align:right;background:transparent;border:0;color:#fff;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit;opacity:.88}
 #nav button i{font-style:normal;width:20px;text-align:center}
 #nav button:hover{background:rgba(255,255,255,.1);opacity:1}
 #nav button.on{background:#fff;color:var(--brand);font-weight:700;opacity:1}
-main{padding:0 18px 18px;margin-left:232px;max-width:1500px}
+main{padding:0 18px 18px;margin-right:232px;max-width:1500px}
 .topbar{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
-.topbar h2{margin:0;font-size:18px;color:var(--brand);margin-right:auto}
+.topbar h2{margin:0;font-size:18px;color:var(--brand);margin-inline-end:auto}
 .burger{display:none}
 #shade{display:none}
+.gear{display:none}
+.bigbtn{padding:12px 18px!important;font-size:15px!important;border-radius:10px!important;font-weight:600}
+.quick.big{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.quick.big>*{padding:18px}.quick.big b{font-size:16px}
+details>summary{cursor:pointer;color:var(--mut)}details.adv>summary{font-weight:600;color:var(--brand)}
+.sech{margin:14px 0 8px;font-size:15px;color:var(--brand)}
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.pc:hover{border-color:var(--brand2)}.pc .code{font-size:18px}
+.pcnums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.pcnums div{background:var(--bg);border-radius:10px;padding:6px;text-align:center}.pcnums b{display:block;font-size:17px;font-family:ui-monospace,Menlo,monospace}.pcnums span{font-size:11px;color:var(--mut)}
+/* technical screens stay left-to-right */
+.sheet,#dm .box,#sm .box,#cm .box,#v-settings,#v-plan,#v-sched,#v-duties,#v-pilots,table.sectors,.kpis,#tblCAPT,#tblFO,#tblUFO,input.t{direction:ltr}
+#v-flights table.sectors{direction:ltr}
+.mcard .tg,#period,.pcnums b{direction:ltr}
+.topbar .gear{font-size:18px;line-height:1}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
 .quick>*{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
 .quick>*:hover{border-color:var(--brand2)}.quick b{display:block}.quick span{font-size:12px;color:var(--mut)}.quick i{font-style:normal;font-size:22px}
@@ -51,10 +66,14 @@ main{padding:0 18px 18px;margin-left:232px;max-width:1500px}
  .topbar{gap:8px;margin:0 -12px 12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--brand);border:0;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
  .topbar h2{color:#fff}
  .topbar label{color:rgba(255,255,255,.8);font-size:13px}
+ .pc{border:0;box-shadow:0 1px 3px rgba(40,20,20,.08),0 4px 14px rgba(40,20,20,.05)}
  .topbar select{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}
  .topbar select option{color:#000}
  .topbar .b.p{background:#fff;color:var(--brand);border-color:#fff;width:36px;height:36px;border-radius:50%;padding:0;font-size:22px;line-height:1}
  .burger{display:none!important}
+ .topbar .gear{display:inline-block;background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25);width:36px;height:36px;padding:0;border-radius:50%}
+ .quick.big{grid-template-columns:1fr}.quick.big span{display:block!important}
+ .crewgrid{grid-template-columns:1fr}
  .card,.kpi,.quick>*,.mcard{border:0;box-shadow:0 1px 3px rgba(40,20,20,.08),0 4px 14px rgba(40,20,20,.05)}
  .card{border-radius:16px}.kpi,.quick>*{border-radius:14px}
  .fl{border-radius:12px;background:#fbfaf8}
@@ -93,7 +112,7 @@ main{padding:0 18px 18px;margin-left:232px;max-width:1500px}
  .seg button{padding:6px 8px;font-size:13px}
  .hide-m{display:none}
 }
-@media (max-width:900px){#side{transform:translateX(-100%);transition:transform .2s}body.menu #side{transform:none}body.menu #shade{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30}main{margin-left:0}.burger{display:inline-block}}
+@media (max-width:900px){#side{transform:translateX(100%);transition:transform .2s}body.menu #side{transform:none}body.menu #shade{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30}main{margin-right:0}.burger{display:inline-block}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
 .card h2{margin:0 0 12px;font-size:15px;color:var(--brand)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -106,7 +125,7 @@ button.p{background:var(--brand);border-color:var(--brand);color:#fff}
 button.g{background:#f3eee6}
 button.x{background:#fff;color:var(--bad);border-color:#f0c9c4}
 table{border-collapse:collapse;width:100%}
-th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);background:#faf8f4}
 td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
 .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600}
@@ -200,32 +219,28 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
 </head>
 <body>
 <aside id="side">
-  <div class="brand"><img id="sideLogo" alt=""><div><b>CREW ROSTER</b><span>Crown · A320 · UTC</span></div></div>
+  <div class="brand"><img id="sideLogo" alt=""><div><b>روستر الطيارين</b><span>تاج للطيران · A320</span></div></div>
   <nav id="nav">
-    <button data-v="dash" class="on"><i>▦</i>Dashboard</button>
-    <div class="grp">Daily</div>
-    <button data-v="flights"><i>✈</i>Flights &amp; journey logs</button>
-    <button data-v="sched"><i>🗓</i>Schedule</button>
-    <div class="grp">Roster</div>
-    <button data-v="form"><i>▤</i>Roster form</button>
-    <button data-v="plan"><i>⚡</i>Plan period</button>
-    <button data-v="duties"><i>☰</i>Duties</button>
-    <div class="grp">Crew</div>
-    <button data-v="file"><i>👤</i>Pilot file</button>
-    <button data-v="pilots"><i>👥</i>Pilots</button>
-    <div class="grp">System</div>
-    <button data-v="settings"><i>⚙</i>Settings</button>
+    <button data-v="dash" class="on"><i>⌂</i>الرئيسية</button>
+    <button data-v="flights"><i>✈</i>الرحلات</button>
+    <button data-v="form"><i>▤</i>الروستر</button>
+    <button data-v="crew"><i>👥</i>الطيارين وساعاتهم</button>
+    <div class="grp">متقدم</div>
+    <button data-v="sched"><i>🗓</i>جدول الرحلات</button>
+    <button data-v="duties"><i>☰</i>كل الديوتيات</button>
+    <button data-v="plan"><i>⚡</i>برنامج الفترة</button>
+    <button data-v="pilots"><i>✎</i>إضافة وتعديل الطيارين</button>
+    <button data-v="settings"><i>⚙</i>الإعدادات</button>
   </nav>
 </aside>
 <div id="shade" onclick="document.body.classList.remove('menu')"></div>
 <main>
   <div class="topbar noprint">
     <button class="b burger" onclick="document.body.classList.toggle('menu')">☰</button>
-    <h2 id="pageTitle">Dashboard</h2>
-    <label>Period <select id="period"></select></label>
-    <span class="small" id="sunToday"></span>
-    <span class="grow"></span>
-    <button class="b p" onclick="openDuty()">+<span class="hide-m"> New flight duty</span></button>
+    <h2 id="pageTitle">الرئيسية</h2>
+    <label>الفترة <select id="period"></select></label>
+    <span class="small hide-m" id="sunToday"></span>
+    <button class="b gear" onclick="document.body.classList.toggle('menu')" title="القائمة">☰</button>
   </div>
   <div class="card noprint row hide"></div>
 
@@ -233,15 +248,16 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
   <section id="v-flights" class="hide">
     <div class="card noprint">
       <div class="row">
-        <h2 style="margin:0">Flights of the period</h2><span class="grow"></span>
-        <label class="b p" style="cursor:pointer;padding:7px 14px;border-radius:6px">📷 Scan journey log<input type="file" accept="image/*" capture="environment" onchange="scanFile(this)" hidden></label>
-        <button class="b" onclick="loadSchedule()">Load flights from schedule</button>
-        <button class="b" onclick="importDR()">Import crew from Daily Rotation (CWN-JL)</button>
+        <label class="b p bigbtn" style="cursor:pointer">📷 صوّر الجورني لوق<input type="file" accept="image/*" capture="environment" onchange="scanFile(this)" hidden></label>
+        <button class="b bigbtn" onclick="openDuty()">+ رحلة إضافية</button>
       </div>
-      <p class="small">Flights and STD/STA come from the Crown winter schedule W26/27 (same as the Journey Log). Type the actual times from the journey log (chocks off · T/O · land · chocks on) and the hours are calculated. A duty becomes “Flown” when every sector has chocks off and on.</p>
+      <p class="small" style="margin:8px 0 0">الرحلات جاية من جدول كراون. بعد كل رحلة صوّر الجورني لوق، أو اكتب الأوقات بإيدك. لما تكمل الأوقات الرحلة تولّي <span class="tag ac">Flown</span>.</p>
+      <details style="margin-top:6px"><summary class="small">أدوات إضافية</summary><div class="row" style="margin-top:6px">
+        <button class="b" onclick="loadSchedule()">رجّع رحلات الجدول</button>
+        <button class="b" onclick="importDR()">جيب الطاقم من Daily Rotation</button></div></details>
       <div id="fltOut" class="small"></div>
     </div>
-    <div class="card" style="overflow:auto"><div id="board"></div></div>
+    <div class="card"><div id="board"></div></div>
   </section>
 
   <!-- SCHEDULE -->
@@ -252,11 +268,17 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
 
   <!-- ROSTER FORM -->
   <section id="v-form" class="hide">
-    <div class="card noprint row">
-      <label>Issue <input class="s" id="fIssue" style="width:50px"></label>
-      <label>Issue date <input type="date" id="fDate"></label>
-      <label class="small"><input type="checkbox" id="autoOR" checked onchange="renderForm()"> Fill free days with OFF / RES automatically</label><span class="small">Tap a cell for a flight or a code. Red frame = rest below minimum, orange frame = over a duty/block limit (screen only, not printed).</span>
-      <span class="grow"></span><button class="b p" onclick="window.print()">Print / PDF</button>
+    <div class="card noprint">
+      <div class="row">
+        <button class="b p bigbtn" onclick="doRoster()">⚡ وزّع الروستر لهالفترة</button>
+        <button class="b bigbtn" onclick="window.print()">🖨 اطبع / PDF</button>
+      </div>
+      <div id="rosterMsg" class="small" style="margin-top:8px"></div>
+      <p class="small" style="margin:8px 0 0">اضغط على أي خانة باش تحط رحلة أو OFF أو RES أو إجازة. الإطار الأحمر يعني الراحة أقل من 10 ساعات.</p>
+      <details style="margin-top:8px"><summary class="small">خيارات الفورم</summary>
+        <div class="row" style="margin-top:8px"><label>Issue <input class="s" id="fIssue" style="width:50px"></label><label>Issue date <input type="date" id="fDate"></label>
+        <label class="small"><input type="checkbox" id="autoOR" checked onchange="renderForm()"> عبّي الأيام الفاضية بـ OFF و RES</label></div>
+      </details>
     </div>
     <div id="sheet"></div>
   </section>
@@ -278,20 +300,26 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
     </div>
   </section>
 
-  <!-- DASHBOARD -->
+  <!-- HOME -->
   <section id="v-dash">
-    <div class="quick noprint">
-      <label><i>📷</i><div><b>Scan journey log</b><span>photo → hours, after each flight</span></div><input type="file" accept="image/*" capture="environment" onchange="show('flights');scanFile(this)" hidden></label>
-      <button onclick="show('plan')"><i>⚡</i><div><b>Plan a roster</b><span>fair distribution for a period</span></div></button>
-      <button onclick="show('form')"><i>▤</i><div><b>Roster form</b><span>CWN/FO/F-11 · print / PDF</span></div></button>
-      <button onclick="show('file')"><i>👤</i><div><b>Pilot file</b><span>hours, days, leave</span></div></button>
+    <div class="quick big noprint">
+      <label><i>📷</i><div><b>صوّر الجورني لوق</b><span>بعد كل رحلة، والساعات تتحسب بروحها</span></div><input type="file" accept="image/*" capture="environment" onchange="show('flights');scanFile(this)" hidden></label>
+      <button onclick="show('form')"><i>⚡</i><div><b>الروستر</b><span>شوفه، وزّعه، واطبعه</span></div></button>
+      <button onclick="show('crew')"><i>👥</i><div><b>الطيارين وساعاتهم</b><span>نهار وليل، وشكون ليه وشكون عليه</span></div></button>
     </div>
     <div class="today" id="todayBox"></div>
-    <div class="kpis" id="kpis" style="margin-top:16px"></div>
-    <div class="card"><h2>Alerts</h2><ul class="warnlist" id="alerts"></ul></div>
-    <div class="card"><h2>Duty hours balance — Captains</h2><div id="tblCAPT"></div></div>
-    <div class="card"><h2>Duty hours balance — First Officers</h2><div id="tblFO"></div></div>
-    <div class="card"><h2>Duty hours balance — U/T First Officers</h2><div id="tblUFO"></div></div>
+    <div class="card"><h2>تنبيهات</h2><ul class="warnlist" id="alerts"></ul></div>
+  </section>
+
+  <!-- CREW -->
+  <section id="v-crew" class="hide">
+    <div id="crewOut"></div>
+    <details class="card adv"><summary>تفاصيل العدل (جداول كاملة)</summary>
+      <div class="kpis" id="kpis" style="margin-top:12px"></div>
+      <h2>Captains</h2><div id="tblCAPT"></div>
+      <h2 style="margin-top:14px">First Officers</h2><div id="tblFO"></div>
+      <h2 style="margin-top:14px">U/T First Officers</h2><div id="tblUFO"></div>
+    </details>
   </section>
 
   <!-- DUTIES -->
@@ -377,11 +405,11 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
 </main>
 
 <nav id="tabbar">
-  <button data-t="dash" class="on"><i>⌂</i><span>Home</span></button>
-  <button data-t="flights"><i>✈</i><span>Flights</span></button>
+  <button data-t="dash" class="on"><i>⌂</i><span>الرئيسية</span></button>
+  <button data-t="flights"><i>✈</i><span>الرحلات</span></button>
   <label class="scanbtn"><i>📷</i><input type="file" accept="image/*" capture="environment" onchange="show('flights');scanFile(this)" hidden></label>
-  <button data-t="form"><i>▤</i><span>Roster</span></button>
-  <button data-t="more"><i>☰</i><span>More</span></button>
+  <button data-t="form"><i>▤</i><span>الروستر</span></button>
+  <button data-t="crew"><i>👥</i><span>الطيارين</span></button>
 </nav>
 
 <!-- SCAN MODAL -->
@@ -715,14 +743,15 @@ function checks(pid, list = all()) {
 
 /* ---------- views ---------- */
 let view = 'dash';
-const TITLES = { dash: 'Dashboard', flights: 'Flights & journey logs', sched: 'Crown schedule', form: 'Roster form', plan: 'Plan period', duties: 'Duties', file: 'Pilot file', pilots: 'Pilots', settings: 'Settings' };
+const TABS = ['dash', 'flights', 'form', 'crew'];
+const TITLES = { dash: 'الرئيسية', flights: 'الرحلات', crew: 'الطيارين وساعاتهم', sched: 'جدول الرحلات', form: 'الروستر', plan: 'برنامج الفترة', duties: 'كل الديوتيات', file: 'ملف الطيار', pilots: 'إضافة وتعديل الطيارين', settings: 'الإعدادات' };
 function show(v) { view = v; document.body.classList.remove('menu'); document.querySelectorAll('#tabbar [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === v)); window.scrollTo(0, 0); $('pageTitle').textContent = TITLES[v] || ''; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + v)); render(); }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.v) show(b.dataset.v); };
 function render() {
   const s = S(), today = new Date().toISOString().slice(0, 10), sn = Core.sun(today, s.lat, s.lon);
   $('sunToday').textContent = `${s.apt} today: sunrise ${H(sn.rise)}Z · sunset ${H(sn.set)}Z`;
-  ({ sched: renderSched, file: renderFile, flights: renderBoard, form: renderForm, plan: renderPlan, dash: renderDash, duties: renderDuties, pilots: renderPilots, settings: fillSettings })[view]();
+  ({ crew: renderCrew, sched: renderSched, file: renderFile, flights: renderBoard, form: renderForm, plan: renderPlan, dash: renderDash, duties: renderDuties, pilots: renderPilots, settings: fillSettings })[view]();
 }
 
 /* ===== ROSTER FORM (CWN/FO/F-11) ===== */
@@ -821,6 +850,13 @@ function rank(duty, rnk, others) {
     const t = T[p.id] || { devD: 0, devN: 0 }; const sc = t.devD * fd + t.devN * fn + (JIT ? Math.random() * JIT : 0);   /* most owed (most negative) first */
     return { p, st, sc, devD: t.devD, devN: t.devN, restB, ok: !why, why, over };
   }).sort((a, b) => (b.ok - a.ok) || ((S().limitMode || 'fair') === 'warn' ? (!!a.over - !!b.over) : 0) || (a.sc - b.sc) || (a.devN - b.devN) || ((b.restB ?? 1e9) - (a.restB ?? 1e9)));
+}
+function doRoster() {
+  if (!confirm('بنوزّع الرحلات المخططة في ' + periodName($('period').value) + ' بالعدل.\nالرحلات اللي طارت ما تتبدلش، والإجازات والأكواد اللي حطيتها بإيدك تقعد.\nنكمل؟')) return;
+  $('rosterMsg').innerHTML = '⏳ قاعد نوزّع...';
+  setTimeout(() => { $('reassign').checked = true; generate(); $('reassign').checked = false;
+    const warn = $('genOut').querySelectorAll('li').length;
+    $('rosterMsg').innerHTML = `<span class="tag ac">✓ تم</span> الروستر توزع. ${warn ? `<span class="tag w">${warn} تنبيهات</span> شوفهم في الرئيسية.` : 'ما فيش تنبيهات.'}`; renderForm(); }, 30);
 }
 function generate() {
   const p = $('period').value, R = periodRange(), prog = (DB.prog || {})[p] || {}, msgs = [], re = $('reassign').checked;
@@ -929,6 +965,7 @@ function ensureDuties(R) { let n = 0;
   return n; }
 function loadSchedule() { const n = ensureDuties(periodRange()); save(); $('fltOut').innerHTML = `<b>${n}</b> flights added from the schedule.`; render(); }
 function renderBoard() {
+  if (ensureDuties(periodRange())) save();
   if (window.innerWidth < 700) return renderBoardM();
   const R = periodRange(), list = all().filter(x => inR(x, R.a, R.b));
   if (!list.length) { $('board').innerHTML = '<p class="small">No flights yet in this period. Press “Load flights from schedule”.</p>'; return; }
@@ -956,13 +993,13 @@ function renderBoardM() {
   let h = '', last = '';
   for (const x of list) { const d = x.d, act = d.type === 'actual';
     if (d.date !== last) { h += `<h3 style="margin:14px 0 6px;font-size:14px;color:var(--brand)">${d.date.slice(8)}/${d.date.slice(5, 7)} ${DOW[new Date(d.date + 'T00:00:00Z').getUTCDay()]}</h3>`; last = d.date; }
-    h += `<div class="mcard"><div class="row"><b style="font-size:17px">${dutyLabel(x)}</b><span class="tag ${act ? 'ac' : 'pl'}">${act ? 'Flown' : 'Planned'}</span><span class="grow"></span><span class="small">DP <b>${H(x.r.dp.total)}</b> <span class="d">☀${H(x.r.dp.day)}</span> <span class="nt">☾${H(x.r.dp.night)}</span></span></div>
+    h += `<div class="mcard"><div class="row"><b style="font-size:17px">${dutyLabel(x)}</b><span class="tag ${act ? 'ac' : 'pl'}">${act ? 'طارت' : 'مخططة'}</span><span class="grow"></span><span class="small">DP <b>${H(x.r.dp.total)}</b> <span class="d">☀${H(x.r.dp.day)}</span> <span class="nt">☾${H(x.r.dp.night)}</span></span></div>
       <div class="row" style="margin-top:6px">${['CAPT', 'FO', 'UFO'].map(rk => `<select class="bsel" data-id="${d.id}" data-seat="${RANKS[rk].seat}">${opt(rk, d[RANKS[rk].seat])}</select>`).join('')}</div>` +
       x.r.sectors.map((sc, j) => { const raw = d.sectors[j] || {};
         const inp = (k, l) => `<label>${l}<input class="t bin" data-id="${d.id}" data-j="${j}" data-k="${k}" value="${raw[k] || ''}" placeholder="—" inputmode="numeric"></label>`;
         return `<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:6px"><div class="row small"><b>${sc.flt || ''}</b><span>${sc.from || ''}–${sc.to_ || ''}</span><span>STD ${raw.std || ''} · STA ${raw.sta || ''}</span><span class="grow"></span><span>Block <b>${H(sc.block.total)}</b></span></div>
           <div class="tg">${inp('off', 'Chks off')}${inp('to', 'T/O')}${inp('land', 'Land')}${inp('on', 'Chks on')}</div></div>`; }).join('') +
-      `<div class="row" style="margin-top:8px"><span class="grow"></span><button class="b" onclick="openDuty('${d.id}')">Open</button></div></div>`; }
+      `<div class="row" style="margin-top:8px"><span class="grow"></span><button class="b" onclick="openDuty('${d.id}')">تفاصيل</button></div></div>`; }
   $('board').innerHTML = h;
 }
 $('board').addEventListener('change', e => { const t = e.target, d = DB.duties.find(x => x.id === t.dataset.id); if (!d) return;
@@ -1103,25 +1140,44 @@ function dayCard(d, label) {
   const res = codeOf('RES'), off = codeOf('OFF'), lv = [...codeOf('AL'), ...codeOf('SICK'), ...codeOf('TRG')];
   return `<div class="card"><div class="row"><h2 style="margin:0">${label} · ${d.slice(8)}/${d.slice(5, 7)} ${DOW[new Date(d + 'T00:00:00Z').getUTCDay()]}</h2><span class="grow"></span><span class="small">☀ ${H(sn.rise)}Z · ☾ ${H(sn.set)}Z</span></div>
     <div style="margin-top:10px">${xs.length ? xs.map(x => `<div class="fl"><div class="row"><b style="font-size:16px">${dutyLabel(x)}</b><span>${[x.r.sectors[0].from, ...x.r.sectors.map(s => s.to_)].filter(Boolean).join('–')}</span><span class="grow"></span>
-      <span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${x.d.type === 'actual' ? 'Flown' : 'Planned'}</span></div>
+      <span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${x.d.type === 'actual' ? 'طارت' : 'مخططة'}</span></div>
       <div class="row small" style="margin-top:4px"><span>Report <b>${CL(x.r.report)}Z</b></span><span>STD ${x.r.sectors[0].std != null ? CL(x.r.sectors[0].std) : '—'}Z</span><span>DP <b>${H(x.r.dp.total)}</b> <span class="d">☀${H(x.r.dp.day)}</span> <span class="nt">☾${H(x.r.dp.night)}</span></span></div>
-      <div class="row" style="margin-top:4px"><span class="tag CAPT">CAPT ${pilot(x.d.capt)?.code || '—'}</span><span class="tag FO">F/O ${pilot(x.d.fo)?.code || '—'}</span>${x.d.ut ? `<span class="tag UFO">U/FO ${pilot(x.d.ut)?.code}</span>` : ''}</div></div>`).join('') : '<p class="small">No flights.</p>'}</div>
-    <div class="row small"><span><b style="background:var(--RES);padding:1px 6px;border-radius:4px">RES</b> ${res.join(', ') || '—'}</span><span><b style="background:var(--OFF);color:#fff;padding:1px 6px;border-radius:4px">OFF</b> ${off.join(', ') || '—'}</span>${lv.length ? `<span><b style="background:var(--AL);padding:1px 6px;border-radius:4px">LEAVE</b> ${lv.join(', ')}</span>` : ''}</div></div>`;
+      <div class="row" style="margin-top:4px"><span class="tag CAPT">CAPT ${pilot(x.d.capt)?.code || '—'}</span><span class="tag FO">F/O ${pilot(x.d.fo)?.code || '—'}</span>${x.d.ut ? `<span class="tag UFO">U/FO ${pilot(x.d.ut)?.code}</span>` : ''}</div></div>`).join('') : '<p class="small">ما فيش رحلات.</p>'}</div>
+    <div class="row small"><span><b style="background:var(--RES);padding:1px 6px;border-radius:4px">RES</b> ${res.join(', ') || '—'}</span><span><b style="background:var(--OFF);color:#fff;padding:1px 6px;border-radius:4px">OFF</b> ${off.join(', ') || '—'}</span>${lv.length ? `<span><b style="background:var(--AL);padding:1px 6px;border-radius:4px">إجازة</b> ${lv.join(', ')}</span>` : ''}</div></div>`;
+}
+function renderCrew() {
+  const R = periodRange(), list = all(), W = balWin(R.b);
+  const f = v => (v >= 0 ? '+' : '−') + H(Math.abs(v));
+  const owe = (v, k) => Math.abs(v) <= 60 ? `<span class="tag ac">${k} متساوي</span>` : v < 0 ? `<span class="tag w">ليه ${H(-v)} ${k}</span>` : `<span class="tag pl">عليه ${H(v)} ${k}</span>`;
+  let h = '';
+  for (const rk of ['CAPT', 'FO']) { const T = targets(rk, W, list);
+    const ps = DB.pilots.filter(p => p.rank === rk && inWin(p, R.a, R.b));
+    h += `<h3 class="sech">${rk === 'CAPT' ? 'الكباتن' : 'مساعدين الطيار (F/O)'}</h3><div class="crewgrid">` + ps.map(p => { const st = stats(p.id, R.a, R.b, list), t = T[p.id] || { devD: 0, devN: 0 };
+      const nx = pilotDuties(p.id, list).find(x => x.r.report > Date.now() / 60000);
+      return `<div class="pc" onclick="openFile('${p.id}')"><div class="row"><b class="code">${p.code}</b><span class="small">${p.name || ''}</span>${p.until ? `<span class="tag w">آخر يوم ${p.until.slice(8)}/${p.until.slice(5, 7)}</span>` : ''}</div>
+        <div class="pcnums"><div><b>${st.n}</b><span>ديوتي</span></div><div><b class="d">${H(st.dpDay)}</b><span>☀ نهار</span></div><div><b class="nt">${H(st.dpNight)}</b><span>☾ ليل</span></div></div>
+        <div class="row">${owe(t.devD, 'نهار')}${owe(t.devN, 'ليل')}</div>
+        <div class="small" style="margin-top:6px">${nx ? `الجاية: <b>${dutyLabel(nx)}</b> يوم ${nx.d.date.slice(8)}/${nx.d.date.slice(5, 7)} · Report ${CL(nx.r.report)}Z` : 'ما عندوش رحلات جاية'}</div></div>`; }).join('') + '</div>'; }
+  $('crewOut').innerHTML = `<p class="small" style="margin:0 0 8px">ساعات الديوتي في ${periodName($('period').value)}. <b>ليه</b> = ناقصه ساعات وياخذ الأول في الروستر الجاي. <b>عليه</b> = أخذ أكثر من نصيبه. اضغط على أي طيار تفتح ملفه وتحط إجازته.</p>` + h;
+  renderDash();
 }
 function renderDash() {
-  { const t = new Date().toISOString().slice(0, 10), tm = Core.dateOf(Core.dayStart(t) + 1440); $('todayBox').innerHTML = dayCard(t, 'Today') + dayCard(tm, 'Tomorrow'); }
+  { const t = new Date().toISOString().slice(0, 10), tm = Core.dateOf(Core.dayStart(t) + 1440); $('todayBox').innerHTML = dayCard(t, 'اليوم') + dayCard(tm, 'بكرة'); }
   const R = periodRange(), list = all(), m = list.filter(x => inR(x, R.a, R.b));
   const sum = k => m.reduce((a, x) => a + x.r[k].total, 0), sumN = k => m.reduce((a, x) => a + x.r[k].night, 0);
+  if (view !== 'crew') { renderAlerts(R, list, m); return; }
   $('kpis').innerHTML = [['Duties in period', m.length, `${m.filter(x => x.d.type === 'actual').length} flown · ${m.filter(x => x.d.type === 'planned').length} planned`],
     ['Block hours', H(sum('block')), `night ${H(sumN('block'))}`], ['Duty hours (per crew)', H(sum('dp')), `night ${H(sumN('dp'))}`],
     ['Active pilots', DB.pilots.filter(p => p.active).length, Object.keys(RANKS).map(k => `${DB.pilots.filter(p => p.active && p.rank === k).length} ${RANKS[k].label}`).join(' · ')]]
     .map(([a, b, c]) => `<div class="kpi"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
   for (const k of Object.keys(RANKS)) $('tbl' + k).innerHTML = balanceTable(k, R, list);
+}
+function renderAlerts(R, list, m) {
   const al = [];
-  for (const p of DB.pilots) for (const c of checks(p.id, list)) { const x = list.find(y => y.d.id === c.id); if (x && inR(x, R.a, R.b)) al.push(`<li><span class="tag ${c.lvl}">${c.lvl === 'e' ? (c.msg.includes(' / ') ? '⚠ OVER LIMIT' : 'Over') : 'Near'}</span> <b>${p.code}</b> ${c.msg}</li>`); }
-  for (const x of m) { if (!x.d.capt) al.push(`<li><span class="tag w">Crew</span> ${x.d.date} ${dutyLabel(x)}: no CAPT</li>`); if (!x.d.fo) al.push(`<li><span class="tag w">Crew</span> ${x.d.date} ${dutyLabel(x)}: no F/O</li>`); }
-  if ((DB.resGap || []).length) al.push(`<li><span class="tag w">Reserve</span> no reserve on ${DB.resGap.length} day(s) — the free pilot needed his OFF: ${DB.resGap.join(', ')}</li>`);
-  $('alerts').innerHTML = al.join('') || '<li class="small">No alerts in this period.</li>';
+  for (const p of DB.pilots) for (const c of checks(p.id, list)) { const x = list.find(y => y.d.id === c.id); if (x && inR(x, R.a, R.b)) al.push(`<li><span class="tag ${c.lvl}">${c.lvl === 'e' ? (c.msg.includes(' / ') ? '⚠ تعدّى الحد' : '⚠') : 'قريب من الحد'}</span> <b>${p.code}</b> <span dir="ltr">${c.msg}</span></li>`); }
+  for (const x of m) { if (!x.d.capt) al.push(`<li><span class="tag w">طاقم</span> ${x.d.date} رحلة ${dutyLabel(x)}: ما فيهاش كابتن</li>`); if (!x.d.fo) al.push(`<li><span class="tag w">طاقم</span> ${x.d.date} رحلة ${dutyLabel(x)}: ما فيهاش F/O</li>`); }
+  if ((DB.resGap || []).length) al.push(`<li><span class="tag w">ريسيرف</span> ${DB.resGap.length} أيام بدون ريسيرف (الطيار الفاضي جاه دوره في الـ OFF): <span dir="ltr">${DB.resGap.join(', ')}</span></li>`);
+  $('alerts').innerHTML = al.join('') || '<li class="small">ما فيش تنبيهات. كل شي تمام ✓</li>';
 }
 function renderDuties() {
   const R = periodRange(), m = all().filter(x => inR(x, R.a, R.b));
@@ -1431,7 +1487,7 @@ $('sideLogo').src = LOGO_IMG;
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
 document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 let _lastTap = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - _lastTap < 300 && !e.target.closest('input,select,textarea')) e.preventDefault(); _lastTap = n; }, { passive: false });
-$('tabbar').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t === 'more') document.body.classList.toggle('menu'); else show(b.dataset.t); };
+$('tabbar').onclick = e => { const b = e.target.closest('button'); if (!b) return; show(b.dataset.t); };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 let _rw = window.innerWidth < 700; window.addEventListener('resize', () => { const m = window.innerWidth < 700; if (m !== _rw) { _rw = m; if (view === 'flights') renderBoard(); } });
 render();
