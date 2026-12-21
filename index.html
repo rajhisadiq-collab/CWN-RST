@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,10 @@
 <style>
 :root{--bg:#f4f1ec;--card:#fff;--ink:#1d2433;--mut:#6b7280;--line:#e3ddd3;--brand:#7a1f2b;--brand2:#a8343f;--day:#e8b44a;--night:#2f3e66;--ok:#1f8a5b;--warn:#c27c0e;--bad:#c0392b;--plan:#eef2fb;
 --AL:#ffc000;--TRG:#8eaadb;--OFF:#ff0000;--ECR:#d8e4bc;--RES:#ffff00;--org:#e36c09}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y}
+button,label,#side,#tabbar,.topbar,.tag{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+a,button,label,select,input{touch-action:manipulation}
 body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 #side{position:fixed;inset:0 auto 0 0;width:232px;background:var(--brand);color:#fff;display:flex;flex-direction:column;z-index:40;overflow:auto}
 #side .brand{display:flex;gap:10px;align-items:center;padding:16px 14px;border-bottom:1px solid rgba(255,255,255,.15)}
@@ -217,7 +220,7 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
     <div class="card noprint row">
       <label>Issue <input class="s" id="fIssue" style="width:50px"></label>
       <label>Issue date <input type="date" id="fDate"></label>
-      <label class="small"><input type="checkbox" id="autoOR" checked onchange="renderForm()"> Fill free days with OFF / RES automatically</label><span class="small">Click a cell for a flight or a code. Red frame = rest below minimum, orange frame = over a duty/block limit (screen only, not printed).</span>
+      <label class="small"><input type="checkbox" id="autoOR" checked onchange="renderForm()"> Fill free days with OFF / RES automatically</label><span class="small">Tap a cell for a flight or a code. Red frame = rest below minimum, orange frame = over a duty/block limit (screen only, not printed).</span>
       <span class="grow"></span><button class="b p" onclick="window.print()">Print / PDF</button>
     </div>
     <div id="sheet"></div>
@@ -1378,6 +1381,10 @@ $('period').onchange = () => { if ($('period').value === 'custom') { const v = p
   lastPeriod = $('period').value; render(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (cur) closeDuty(); $('cm').classList.remove('on'); $('sm').classList.remove('on'); } });
 $('sideLogo').src = LOGO_IMG;
+/* app feel: block pinch-zoom and double-tap zoom (iOS ignores user-scalable) */
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+let _lastTap = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - _lastTap < 300 && !e.target.closest('input,select,textarea')) e.preventDefault(); _lastTap = n; }, { passive: false });
 $('tabbar').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t === 'more') document.body.classList.toggle('menu'); else show(b.dataset.t); };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 let _rw = window.innerWidth < 700; window.addEventListener('resize', () => { const m = window.innerWidth < 700; if (m !== _rw) { _rw = m; if (view === 'flights') renderBoard(); } });
