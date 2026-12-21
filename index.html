@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Crew Roster">
 <meta name="theme-color" content="#7a1f2b">
 <title>Crew Roster</title>
@@ -34,9 +39,28 @@ main{padding:0 18px 18px;margin-left:232px;max-width:1500px}
 .fl{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
 #sheet{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#tabbar{display:none}
 @media (max-width:700px){
- main{padding:0 10px 80px}
- .topbar{gap:8px;padding:10px 0;padding-top:max(10px,env(safe-area-inset-top))}
+ body{background:#f2eee8}
+ main{padding:0 12px calc(96px + env(safe-area-inset-bottom))}
+ .topbar{gap:8px;margin:0 -12px 12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--brand);border:0;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+ .topbar h2{color:#fff}
+ .topbar label{color:rgba(255,255,255,.8);font-size:13px}
+ .topbar select{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}
+ .topbar select option{color:#000}
+ .topbar .b.p{background:#fff;color:var(--brand);border-color:#fff;width:36px;height:36px;border-radius:50%;padding:0;font-size:22px;line-height:1}
+ .burger{display:none!important}
+ .card,.kpi,.quick>*,.mcard{border:0;box-shadow:0 1px 3px rgba(40,20,20,.08),0 4px 14px rgba(40,20,20,.05)}
+ .card{border-radius:16px}.kpi,.quick>*{border-radius:14px}
+ .fl{border-radius:12px;background:#fbfaf8}
+ #tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ #tabbar button,#tabbar label{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;font:inherit;font-size:10px;color:var(--mut);cursor:pointer;padding:4px 0}
+ #tabbar i{font-style:normal;font-size:20px;line-height:1}
+ #tabbar .on{color:var(--brand);font-weight:700}
+ #tabbar .scanbtn{width:58px;height:58px;margin:-26px auto 0;border-radius:50%;background:var(--brand);color:#fff;justify-content:center;box-shadow:0 6px 16px rgba(122,31,43,.45);border:4px solid #f2eee8}
+ #tabbar .scanbtn i{font-size:24px}
+ #side{padding-top:env(safe-area-inset-top)}
+
  .topbar h2{font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .mcard{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
  .mcard .tg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
@@ -132,7 +156,7 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
 .foot{display:flex;justify-content:space-between;font-size:12px;margin:6px 20px 0}
 .pb{break-before:page}
 @page{size:A4 landscape;margin:9mm 14mm}
-@media print{.ft td,.ft th{height:15.5px}.sheet .logo,.sheet .logo img{height:54px}#side,#shade,.noprint{display:none!important}main{padding:0;max-width:none;margin:0}.card{border:0;padding:0;margin:0}body{background:#fff}.sheet{border:0;margin:0;padding:0;max-width:none}
+@media print{.sheet{zoom:1!important}.ft td,.ft th{height:15.5px}.sheet .logo,.sheet .logo img{height:54px}#side,#shade,.noprint{display:none!important}main{padding:0;max-width:none;margin:0}.card{border:0;padding:0;margin:0}body{background:#fff}.sheet{border:0;margin:0;padding:0;max-width:none}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
@@ -312,6 +336,14 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
     </div>
   </section>
 </main>
+
+<nav id="tabbar">
+  <button data-t="dash" class="on"><i>⌂</i><span>Home</span></button>
+  <button data-t="flights"><i>✈</i><span>Flights</span></button>
+  <label class="scanbtn"><i>📷</i><input type="file" accept="image/*" capture="environment" onchange="show('flights');scanFile(this)" hidden></label>
+  <button data-t="form"><i>▤</i><span>Roster</span></button>
+  <button data-t="more"><i>☰</i><span>More</span></button>
+</nav>
 
 <!-- SCAN MODAL -->
 <div class="modal" id="sm"><div class="box">
@@ -645,7 +677,7 @@ function checks(pid, list = all()) {
 /* ---------- views ---------- */
 let view = 'dash';
 const TITLES = { dash: 'Dashboard', flights: 'Flights & journey logs', sched: 'Crown schedule', form: 'Roster form', plan: 'Plan period', duties: 'Duties', file: 'Pilot file', pilots: 'Pilots', settings: 'Settings' };
-function show(v) { view = v; document.body.classList.remove('menu'); $('pageTitle').textContent = TITLES[v] || ''; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+function show(v) { view = v; document.body.classList.remove('menu'); document.querySelectorAll('#tabbar [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === v)); window.scrollTo(0, 0); $('pageTitle').textContent = TITLES[v] || ''; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + v)); render(); }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.v) show(b.dataset.v); };
 function render() {
@@ -696,6 +728,7 @@ function renderForm() {
     <div class="foot"><span>ISSUE 00</span><span style="text-align:right">REV 00.FEB 22<br>CWN/FO/F-11</span></div>`;
   $('sheet').innerHTML = `<div class="sheet">${head}<table class="ft">${colgroup}${hdr}${block('CAPT')}${block('FO')}</table>${foot}</div>
     <div class="sheet pb">${head}<table class="ft">${colgroup}${hdr}${block('UFO')}</table>${foot}</div>`;
+  if (window.innerWidth < 700) document.querySelectorAll('#sheet .sheet').forEach(el => el.style.zoom = ((window.innerWidth - 28) / 1050).toFixed(3)); else document.querySelectorAll('#sheet .sheet').forEach(el => el.style.zoom = '');
 }
 ['fIssue', 'fDate'].forEach(i => $(i).onchange = () => { const p = $('period').value; DB.form[p] = { issue: $('fIssue').value, date: $('fDate').value }; save(); renderForm(); });
 
@@ -1345,6 +1378,8 @@ $('period').onchange = () => { if ($('period').value === 'custom') { const v = p
   lastPeriod = $('period').value; render(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (cur) closeDuty(); $('cm').classList.remove('on'); $('sm').classList.remove('on'); } });
 $('sideLogo').src = LOGO_IMG;
+$('tabbar').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t === 'more') document.body.classList.toggle('menu'); else show(b.dataset.t); };
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 let _rw = window.innerWidth < 700; window.addEventListener('resize', () => { const m = window.innerWidth < 700; if (m !== _rw) { _rw = m; if (view === 'flights') renderBoard(); } });
 render();
 jlLoad();
