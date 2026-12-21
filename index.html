@@ -365,6 +365,7 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
       <h2>Data</h2>
       <p class="small">Data is saved in this browser. Export a backup regularly and import it on another device.</p>
       <div class="row">
+        <button class="b p" onclick="loadPublished(false)">⬇ Load published roster</button>
         <button class="b" onclick="exportJSON()">Export backup (.json)</button>
         <label class="b g" style="cursor:pointer;padding:7px 14px;border-radius:6px;border:1px solid var(--line)">Import backup <input type="file" accept=".json" onchange="importJSON(this)" hidden></label>
         <button class="b" onclick="exportCSV()">Export period hours (.csv)</button>
@@ -1390,6 +1391,15 @@ function saveDuty() {
 }
 function delDuty() { if (!confirm('Delete this duty permanently?')) return; DB.duties = DB.duties.filter(d => d.id !== cur.id); save(); closeDuty(); render(); }
 
+/* ===== PUBLISHED ROSTER (roster.json on the same site) ===== */
+async function loadPublished(auto) {
+  try { const r = await fetch('roster.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const d = await r.json(); if (!d.pilots || !d.duties) throw 0;
+    if (!auto && !confirm(`Replace the data on this device with the published roster (${d.duties.length} duties)?`)) return;
+    d.settings = { ...DEF, ...d.settings }; d.acts = d.acts || []; d.tpls = d.tpls || []; d.form = d.form || {}; DB = d; save(); fillPeriods($('period').value); render();
+    if (!auto) alert('Published roster loaded.');
+  } catch (e) { if (!auto) alert('Could not load the published roster.'); }
+}
+
 /* ===== DATA ===== */
 function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
 function exportJSON() { dl(`roster-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(DB, null, 1), 'application/json'); }
@@ -1403,6 +1413,7 @@ function wipe() { if (!confirm('Delete ALL pilots, duties and settings in this b
   DB = { settings: { ...DEF }, pilots: [], duties: [], acts: [], tpls: [], form: {} }; save(); render(); }
 
 /* ===== init ===== */
+const FIRST_RUN = !localStorage.getItem(KEY);
 DB = load();
 function fillPeriods(sel) { const L = periodList(); (DB.customPeriods || []).forEach(c => { const i = L.findIndex(p => p.startsWith(c.slice(0, 7))); L.splice(i < 0 ? L.length : i + 2, 0, c); });
   $('period').innerHTML = L.map(p => `<option value="${p}">${periodName(p)}${p.includes('-C') ? ' (custom)' : ''}</option>`).join('') + '<option value="custom">Custom range…</option>'; if (sel) $('period').value = sel; }
@@ -1425,6 +1436,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 let _rw = window.innerWidth < 700; window.addEventListener('resize', () => { const m = window.innerWidth < 700; if (m !== _rw) { _rw = m; if (view === 'flights') renderBoard(); } });
 render();
 jlLoad();
+if (FIRST_RUN || !DB.duties.length) loadPublished(true);
 </script>
 </body>
 </html>
