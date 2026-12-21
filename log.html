@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>سجل الرحلات · Crown</title>
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#1d2433;--mut:#6b7280;--line:#e3ddd3;--br:#7a1f2b;--br2:#a8343f;--ok:#1f8a5b;--okb:#e3f4ec;--wa:#c27c0e;--wab:#fdf1dc;--bad:#c0392b;--badb:#fbe5e2}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
+body{font-family:"IBM Plex Sans Arabic",-apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font-family:inherit;touch-action:manipulation}
+button{cursor:pointer}
+.top{background:var(--br);color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top img{width:40px;height:40px;border-radius:9px;background:#fff;object-fit:contain;padding:2px}
+.top b{display:block;font-size:17px}.top small{font-size:11px;opacity:.8}
+.wrap{max-width:640px;margin:0 auto;padding:12px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:9}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;width:62px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:6px 0 8px;text-align:center;color:var(--ink)}
+.day b{display:block;font-size:22px;line-height:1.2}.day small{display:block;font-size:11px;color:var(--mut)}
+.day i{display:block;width:8px;height:8px;border-radius:50%;margin:4px auto 0;background:var(--line)}
+.day i.ok{background:var(--ok)}.day i.part{background:var(--wa)}
+.day.on{border-color:var(--br);background:var(--br);color:#fff}.day.on small{color:#fff;opacity:.85}
+.day.today:not(.on){border-color:var(--br2)}
+.dh{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px 12px}
+.dh h2{font-size:19px}.dh span{font-size:13px;color:var(--mut)}
+.fc{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 6px rgba(40,20,10,.06);border-right:5px solid var(--line);width:100%;text-align:right;border-top:0;border-bottom:0;border-left:0;color:var(--ink);display:block}
+.fc.ok{border-right-color:var(--ok)}.fc.cx{border-right-color:var(--bad);opacity:.75}
+.fc .r1{display:flex;align-items:center;gap:8px;direction:ltr;justify-content:flex-end}
+.fc .r1 b{font-size:18px}.fc .rt{font-size:14px;color:var(--mut);font-weight:600}
+.fc .r2{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--mut)}
+.tag{display:inline-block;border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.no{background:#f1efeb;color:var(--mut)}.tag.cx{background:var(--badb);color:var(--bad)}.tag.ex{background:#eef0fb;color:#3d4fa8}
+.crew{direction:ltr;font-weight:700;color:var(--ink)}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;background:var(--br);color:#fff}
+.btn.gh{background:#fff;color:var(--br);border:2px solid var(--br)}
+.btn.lt{background:#efe9e1;color:var(--ink)}
+.btn.bad{background:var(--bad)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.tabs button{flex:1;border:0;background:none;padding:8px 0;font-size:13px;font-weight:700;color:var(--mut);border-radius:12px}
+.tabs button.on{background:#f6ecec;color:var(--br)}
+.tabs button span{display:block;width:22px;height:4px;border-radius:2px;margin:0 auto 5px;background:currentColor;opacity:.35}.tabs button.on span{opacity:1}
+/* sheet */
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;display:none}
+.sheet.on{display:block}
+.sheet .hd{background:var(--br);color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2}
+.sheet .hd b{font-size:17px;direction:ltr}.sheet .hd small{display:block;font-size:12px;opacity:.85}
+.sheet .hd button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:700}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(40,20,10,.06)}
+.card h3{font-size:15px;margin-bottom:10px;color:var(--br)}
+.lbl{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:0 2px 4px}
+.inp{width:100%;min-width:0;border:2px solid var(--line);border-radius:12px;padding:11px 8px;font-size:18px;font-weight:700;text-align:center;direction:ltr;background:#fff;color:var(--ink);text-transform:uppercase;-webkit-appearance:none;appearance:none}
+.inp:focus{outline:0;border-color:var(--br)}
+.inp.bad{border-color:var(--bad)}
+.who{font-size:12px;font-weight:600;margin-top:4px;min-height:18px;text-align:center;direction:ltr}
+.who.ok{color:var(--ok)}.who.bad{color:var(--bad)}
+.seg{display:flex;gap:8px;margin-bottom:12px}
+.seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px;font-size:15px;font-weight:700;color:var(--ink)}
+.seg button.on{border-color:var(--br);background:#f6ecec;color:var(--br)}
+.seg button.on.cxl{border-color:var(--bad);background:var(--badb);color:var(--bad)}
+.sec{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.sec .st{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;direction:ltr}
+.sec .st b{font-size:16px}.sec .st span{font-size:12px;color:var(--mut)}
+.blk{text-align:center;margin-top:8px;font-size:13px;color:var(--mut)}.blk b{color:var(--ink);font-size:15px;direction:ltr;display:inline-block}
+.mini{border:0;background:#efe9e1;color:var(--ink);border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700}
+.tot{display:flex;justify-content:space-around;text-align:center}
+.tot div b{display:block;font-size:24px;direction:ltr;color:var(--br)}.tot div small{font-size:12px;color:var(--mut)}
+textarea.inp{text-align:right;direction:rtl;font-size:15px;font-weight:500;text-transform:none;height:70px}
+.err{color:var(--bad);font-size:13px;font-weight:700;text-align:center;min-height:20px;margin:6px 0}
+/* pilots */
+table.pt{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:14px;overflow:hidden}
+table.pt th{background:var(--br);color:#fff;padding:9px 6px;font-weight:700;font-size:12px}
+table.pt td{padding:9px 6px;border-bottom:1px solid #f0ebe4;text-align:center}
+table.pt td.nm{text-align:right;font-size:12px}
+table.pt td.c{direction:ltr;font-weight:700}
+table.pt tr.zero td{color:#b5aea4}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat div{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 1px 6px rgba(40,20,10,.06)}
+.stat b{display:block;font-size:22px;color:var(--br);direction:ltr}.stat small{font-size:11px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);line-height:1.8;margin-bottom:12px}
+.toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:60;font-weight:600;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(20,15,10,.5);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal .card{width:100%;max-width:380px;margin:0}
+.modal h2{font-size:18px;margin-bottom:8px}.modal p{font-size:14px;color:var(--mut);margin-bottom:16px;line-height:1.7}
+.seg2{display:flex;gap:8px;flex-wrap:wrap}
+.seg2 button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700}
+.seg2 button.on{border-color:var(--br);color:var(--br);background:#f6ecec}
+</style>
+</head>
+<body>
+<div class="top"><img id="logo" alt=""><div><b>سجل رحلات Crown</b><small>الطيارين والأوقات · بتوقيت Zulu</small></div></div>
+<div id="days" class="days"></div>
+<div class="wrap" id="app"></div>
+<div class="tabs"><button data-t="day" class="on" onclick="tab('day')"><span></span>الرحلات</button><button data-t="pil" onclick="tab('pil')"><span></span>الطيارين</button><button data-t="exp" onclick="tab('exp')"><span></span>إرسال البيانات</button></div>
+<div class="sheet" id="sh"></div>
+<datalist id="dlC"></datalist><datalist id="dlF"></datalist>
+<script>
+const L=(n,f,t,d,a,b)=>({n,f,t,d,a,b});
+// WINTER SCHEDULE CWN FQ (W26/27) VER 1.1.1 · effective 29 NOV 2026 – 27 MAR 2027 · UTC (HBE shown as ALY)
+const R={
+  IST:    [L('750','MJI','IST','06:15','09:45','03:30'),L('751','IST','MJI','10:45','13:55','03:40')],
+  CAIpm:  [L('792','MJI','CAI','15:30','18:20','02:50'),L('793','CAI','MJI','19:20','22:20','03:00')],
+  CAIam:  [L('790','MJI','CAI','06:30','09:20','02:50'),L('791','CAI','MJI','10:20','13:20','03:00')],
+  ALYtue: [L('760','MJI','ALY','15:25','17:45','02:20'),L('761','ALY','MJI','18:45','21:25','02:45')],
+  ALYfri: [L('760','MJI','ALY','06:30','08:50','02:20'),L('761','ALY','MJI','09:50','12:05','02:45')],
+  BENwed: [L('780','MJI','BEN','15:15','16:30','01:15'),L('781','BEN','MJI','17:30','18:45','01:15')],
+  BEN:    [L('780','MJI','BEN','15:30','16:45','01:15'),L('781','BEN','MJI','17:45','19:00','01:15')],
+  // VER 1.1.2 (effective 15 DEC 2026)
+  CAIpm2: [L('792','MJI','CAI','16:00','18:50','02:50'),L('793','CAI','MJI','19:50','22:50','03:00')],
+  IST2:   [L('752','MJI','IST','17:00','20:30','03:30'),L('753','IST','MJI','21:30','01:30','03:40')],
+  BENlate:[L('780','MJI','BEN','23:50','01:05','01:15'),L('781','BEN','MJI','02:05','03:10','01:05')],
+};
+// index = getUTCDay(): 0 Sun … 6 Sat
+const SCHED={1:[R.IST,R.CAIpm],2:[R.CAIam,R.ALYtue],3:[R.IST,R.BENwed],4:[R.CAIam,R.BEN],5:[R.ALYfri,R.BEN],6:[R.IST,R.CAIpm],0:[R.CAIam,R.BEN]};
+/* schedule by date: VER 1.1.1 until 14 DEC 2026, VER 1.1.2 from 15 DEC 2026 (per-day effective dates) */
+function schedFor(y,m,d){const t=Date.UTC(y,m-1,d),dow=new Date(t).getUTCDay(),ge=(mm,dd,yy=2026)=>t>=Date.UTC(yy,mm-1,dd);
+  if(!ge(12,15))return SCHED[dow];
+  switch(dow){
+    case 1:return [R.IST,R.CAIpm2];
+    case 2:return [R.CAIam,R.BEN];
+    case 3:return ge(12,16)?(t===Date.UTC(2026,11,16)?[R.IST,R.CAIpm2,R.BENlate]:[R.IST,R.CAIpm2]):SCHED[3];
+    case 4:return ge(12,24)?[R.CAIam,R.IST2]:[R.CAIam,R.BEN];
+    case 5:return ge(12,18)?[R.CAIam,R.BEN]:SCHED[5];
+    case 6:return [R.IST,R.CAIpm2];
+    default:return [R.CAIam,R.BEN];}}
+const CPT_LIST=[["ALI SAID","AMS","150"],["ABDELHAKIM BSHARA","AAB","166"],["ABDELKARIM NAMSSI","NMS","152"],["MOHAMED JUBRAN","SNB","153"],
+["JAMALEDDIN BEN TAHIA","JTH","168"],["MOAAD THOMEN","MOD","171"],["MOHAMED DARWISH","DMM","i022"],["JAMAL FARHAT","JFR","176"],
+["HASHEM ELKHOGA","ENG","ENG"],["RABEA ELLAFI","ENG","E0089"],["YOUSSEF REHAB","YSR","180"],["SALEM SHUBAR","SHR","182"],
+["KALTHUM ALNAFAR","KAL","183"],["ZAKARIA TWIL","ZAK","181"],["MOHAMED ATORSHI","TRS","184"],["AHMED ESHAWESH","AME","169"],
+["OMER EDABAA","OME","185"],["MONDER DAW","DAW","186"],["NASER ATTIA","NAT","187"]];
+const FO_LIST=[["AYOUB SEKLANI","SKL","173"],["OMAR HAQQANI","OMR","172"],["AHMED HAQQANI","QNH","170"],["MOHAMED KHLELL","KHL","175"],
+["HASSAN ASKER","HSK","46"],["ALHASHIMI ABU IKHLA","AAI","189"],["ABDULRAHMAN MARAH","AHM","T503"],["ABDULWAHAB SHUGM","ABS","177"],
+["MAHMUD ETUNSI","MDT",""],["AHMED SHANTA","AHS","T903"],["SALEM HARB","SMH","T901"],["MOHAMED KORATI","MMK","T902"],
+["MOAWIA TAGIURI","MOA","T908"],["LUAI AJAJ","LUJ","T906"],["MOHAMED ALSEKLANI","MAS","T900"],["MOHAMMED ABU ZAY","MZD","T917"],
+["MAHMOUD KHALEEL","MKL","190"],["MOHAMED ESAKLANI","MSE","T502"],["ABDULHAMID ALMASH","ABH","T913"],["SALAH ALAZRG","ZRG","T916"],
+["ABDULSALAM ALASHH","ARA","T920"],["ABDULQUDS ALI","AQA","T921"],["MUSTAFA FATROUSH","MTF","T919"],["ALI AJAJ","AAJ","T920"],
+["MUSTFA MUGHRBI","MST","T933"],["MOHAMED ALWUKHAI","LUK","154"],["UDAY ALNSOUR","UAD","188"]];
+const LOGO_IMG='data:image/jpeg;base64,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';
+/* ======================= بيانات ======================= */
+const KEY='cwn_log_v1', START='2026-12-15';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!DB||!DB.f)DB={f:{},x:[]};   /* f: entries by date|no ; x: extra flights */
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('تعذر الحفظ على هذا الجهاز')}};
+const PIL={};CPT_LIST.forEach(([n,c,s])=>{if(c!=='ENG')PIL[c]={n,c,r:'CPT',s}});FO_LIST.forEach(([n,c,s])=>{PIL[c]=PIL[c]||{n,c,r:'FO',s}});
+$('dlC').innerHTML=CPT_LIST.filter(x=>x[1]!=='ENG').map(x=>`<option value="${x[1]}">${x[0]}</option>`).join('');
+$('dlF').innerHTML=FO_LIST.map(x=>`<option value="${x[1]}">${x[0]}</option>`).join('');
+$('logo').src=LOGO_IMG;
+
+const todayZ=()=>new Date().toISOString().slice(0,10);
+const AR_D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const addD=(d,n)=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const dow=d=>new Date(d+'T00:00:00Z').getUTCDay();
+function dayList(){const end=addD(todayZ()>START?todayZ():START,7);const a=[];for(let d=START;d<=end;d=addD(d,1))a.push(d);return a}
+function rots(date){const [y,m,d]=date.split('-').map(Number);let s=[];try{s=schedFor(y,m,d)||[]}catch(e){}
+  const base=s.map(p=>({no:p.map(l=>l.n).join('/'),sectors:p.map(l=>({flt:'CWN'+l.n,from:l.f,to:l.t,std:l.d,sta:l.a}))}));
+  const ex=DB.x.filter(x=>x.date===date).map(x=>({no:x.no,sectors:x.sectors,extra:true}));
+  return base.concat(ex)}
+const K=(date,no)=>date+'|'+no;
+/* أوقات */
+const tm=s=>{const m=/^(\d\d):(\d\d)$/.exec(s||'');return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:null};
+const blk=(a,b)=>{const x=tm(a),y=tm(b);if(x==null||y==null)return null;return (y-x+1440)%1440};
+const hm=m=>m==null?'—':pad(Math.floor(m/60))+':'+pad(m%60);
+function fmtT(el){let d=el.value.replace(/\D/g,'').slice(0,4);el.value=d.length>2?d.slice(0,2)+':'+d.slice(2):d}
+function eBlock(e){if(!e||e.status!=='done')return 0;return e.sectors.reduce((a,s)=>a+(blk(s.off,s.on)||0),0)}
+function eDone(e){return e&&(e.status==='cxl'||(e.status==='done'&&e.capt&&e.fo&&e.sectors.every(s=>tm(s.off)!=null&&tm(s.on)!=null)))}
+function dayState(d){const r=rots(d);if(!r.length)return'';const n=r.filter(x=>eDone(DB.f[K(d,x.no)])).length;return n===r.length?'ok':n?'part':''}
+
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function ask(title,msg,ok,danger){return new Promise(res=>{const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="card"><h2>${title}</h2><p>${msg}</p><div class="row"><button class="btn ${danger?'bad':''}" id="my">${ok}</button><button class="btn lt" id="mn">إغلاق</button></div></div>`;
+  document.body.appendChild(m);const d=v=>{m.remove();res(v)};m.querySelector('#my').onclick=()=>d(true);m.querySelector('#mn').onclick=()=>d(false);m.onclick=e=>{if(e.target===m)d(false)}})}
+
+/* ======================= الأيام ======================= */
+let SEL=todayZ()>=START?todayZ():START, TAB='day';
+function drawDays(){const L=dayList();
+  $('days').innerHTML=L.map(d=>`<button class="day ${d===SEL?'on':''} ${d===todayZ()?'today':''}" id="d_${d}" onclick="pickDay('${d}')"><small>${AR_D[dow(d)]}</small><b>${+d.slice(8)}</b><small>${MON[+d.slice(5,7)-1]}</small><i class="${dayState(d)}"></i></button>`).join('');
+  const el=$('d_'+SEL);if(el)el.scrollIntoView({inline:'center',block:'nearest'})}
+function pickDay(d){SEL=d;TAB='day';render()}
+function tab(t){TAB=t;render()}
+function render(){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  $('days').style.display=TAB==='day'?'':'none';
+  if(TAB==='day'){drawDays();drawDay()}else if(TAB==='pil')drawPilots();else drawExport();scrollTo(0,0)}
+
+function crewTxt(e){return [e.capt,e.fo,e.ex].filter(Boolean).join(' · ')}
+function drawDay(){const d=SEL,R=rots(d);
+  const done=R.filter(x=>eDone(DB.f[K(d,x.no)])).length;
+  let h=`<div class="dh"><h2>${AR_D[dow(d)]} ${+d.slice(8)} ${MON[+d.slice(5,7)-1]}</h2><span>${done} من ${R.length} معبأة</span></div>`;
+  h+=R.map(r=>{const e=DB.f[K(d,r.no)],s=r.sectors,route=[s[0].from,...s.map(x=>x.to)].join('-');
+    const st=!e?`<span class="tag no">لم تُعبأ</span>`:e.status==='cxl'?`<span class="tag cx">ملغية</span>`:eDone(e)?`<span class="tag ok">${hm(eBlock(e))} ساعة</span>`:`<span class="tag no">ناقصة</span>`;
+    return `<button class="fc ${e&&e.status==='cxl'?'cx':eDone(e)?'ok':''}" onclick="openF('${d}','${esc(r.no)}')">
+     <div class="r1">${r.extra?'<span class="tag ex">إضافية</span>':''}<span class="rt">${route}</span><b>CWN${esc(r.no)}</b></div>
+     <div class="r2"><span>STD <b class="crew">${s[0].std}Z</b></span>${e&&crewTxt(e)?`<span class="crew">${esc(crewTxt(e))}</span>`:''}${st}</div></button>`}).join('')||`<div class="card note">لا توجد رحلات في الجدول لهذا اليوم.</div>`;
+  h+=`<button class="btn gh" style="margin-top:6px" onclick="openX()">+ رحلة إضافية (غير موجودة في الجدول)</button>`;
+  $('app').innerHTML=h}
+
+/* ======================= تعبئة رحلة ======================= */
+let CUR=null;
+function openF(d,no){const r=rots(d).find(x=>x.no===no);const e=DB.f[K(d,no)];
+  CUR={date:d,no,extra:!!r.extra,status:e?e.status:'done',capt:e?e.capt:'',fo:e?e.fo:'',ex:e?e.ex||'':'',note:e?e.note||'':'',
+   sectors:r.sectors.map((s,i)=>({...s,off:e&&e.sectors[i]?e.sectors[i].off:'',on:e&&e.sectors[i]?e.sectors[i].on:''}))};
+  drawSheet();$('sh').classList.add('on');$('sh').scrollTop=0}
+function who(code,want){const p=PIL[(code||'').toUpperCase()];if(!code)return'';if(!p)return`<span class="who bad">كود غير موجود في القائمة</span>`;
+  return `<span class="who ${want&&p.r!==want?'bad':'ok'}">${esc(p.n)}${want&&p.r!==want?' ('+(p.r==='CPT'?'كابتن':'مساعد')+')':''}</span>`}
+function drawSheet(){const c=CUR,s0=c.sectors[0];
+  const tot=c.sectors.reduce((a,s)=>a+(blk(s.off,s.on)||0),0);
+  $('sh').innerHTML=`<div class="hd"><div><b>CWN${esc(c.no)}</b><small>${AR_D[dow(c.date)]} ${c.date.split('-').reverse().join('/')}</small></div><button onclick="closeF()">رجوع</button></div>
+  <div class="wrap">
+   <div class="seg"><button class="${c.status==='done'?'on':''}" onclick="setSt('done')">طارت</button><button class="cxl ${c.status==='cxl'?'on cxl':''}" onclick="setSt('cxl')">ملغية</button></div>
+   ${c.status==='cxl'?`<div class="card note">الرحلة ملغية — ما تنحسب على أي طيار.</div>`:`
+   <div class="card"><h3>الطاقم (بالأكواد)</h3>
+    <div class="row"><div><span class="lbl">الكابتن CPT</span><input class="inp" id="capt" list="dlC" maxlength="4" autocomplete="off" value="${esc(c.capt)}" oninput="cw(this,'capt','CPT')"><div id="w_capt">${who(c.capt,'CPT')}</div></div>
+    <div><span class="lbl">المساعد F/O</span><input class="inp" id="fo" list="dlF" maxlength="4" autocomplete="off" value="${esc(c.fo)}" oninput="cw(this,'fo','FO')"><div id="w_fo">${who(c.fo,'FO')}</div></div></div>
+    <span class="lbl" style="margin-top:8px">طيار إضافي (اختياري — تدريب / مراقب)</span><input class="inp" id="ex" maxlength="4" autocomplete="off" value="${esc(c.ex)}" oninput="cw(this,'ex')"><div id="w_ex">${who(c.ex)}</div>
+   </div>
+   <div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center">الأوقات (Zulu) <button class="mini" onclick="asSched()">نفس الجدول</button></h3>
+    ${c.sectors.map((s,i)=>`<div class="sec"><div class="st"><b>${esc(s.flt)}  ${esc(s.from)} → ${esc(s.to)}</b><span>STD ${s.std} · STA ${s.sta}</span></div>
+     <div class="row"><div><span class="lbl">Off-block</span><input class="inp" inputmode="numeric" maxlength="5" placeholder="${s.std}" value="${s.off}" oninput="fmtT(this);CUR.sectors[${i}].off=this.value;up()"></div>
+     <div><span class="lbl">On-block</span><input class="inp" inputmode="numeric" maxlength="5" placeholder="${s.sta}" value="${s.on}" oninput="fmtT(this);CUR.sectors[${i}].on=this.value;up()"></div></div>
+     <div class="blk">Block: <b id="b${i}">${hm(blk(s.off,s.on))}</b></div></div>`).join('')}
+    <div class="tot"><div><b id="btot">${hm(tot)}</b><small>مجموع ساعات الطيران</small></div></div>
+   </div>`}
+   <div class="card"><h3>ملاحظة (اختياري)</h3><textarea class="inp" id="note" oninput="CUR.note=this.value" placeholder="مثلاً: تغيير طائرة، تأخير بسبب الطقس">${esc(c.note)}</textarea></div>
+   <div class="err" id="err"></div>
+   <button class="btn" onclick="saveF()">حفظ</button>
+   ${DB.f[K(c.date,c.no)]||c.extra?`<div style="height:10px"></div><button class="btn lt" onclick="clearF()">${c.extra?'حذف الرحلة الإضافية':'مسح التعبئة'}</button>`:''}
+   <div style="height:30px"></div></div>`}
+function cw(el,k,want){el.value=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'');CUR[k]=el.value;$('w_'+k).innerHTML=who(el.value,want)}
+function up(){CUR.sectors.forEach((s,i)=>$('b'+i).textContent=hm(blk(s.off,s.on)));$('btot').textContent=hm(CUR.sectors.reduce((a,s)=>a+(blk(s.off,s.on)||0),0))}
+function setSt(s){CUR.status=s;drawSheet()}
+function asSched(){CUR.sectors.forEach(s=>{if(!s.off)s.off=s.std;if(!s.on)s.on=s.sta});drawSheet();toast('تمت التعبئة من الجدول — عدل اللي اختلف')}
+function closeF(){$('sh').classList.remove('on');CUR=null;render()}
+function saveF(){const c=CUR;
+  if(c.status==='done'){
+    if(!c.capt||!c.fo){$('err').textContent='دخل كود الكابتن والمساعد';return}
+    if(c.capt===c.fo){$('err').textContent='الكابتن والمساعد نفس الكود';return}
+    for(const s of c.sectors){if(s.off&&tm(s.off)==null||s.on&&tm(s.on)==null){$('err').textContent='وقت غير صحيح في '+s.flt+' — اكتبه مثل 0615';return}
+      const b=blk(s.off,s.on);if(b!=null&&(b<20||b>600)){$('err').textContent='مدة '+s.flt+' غير منطقية ('+hm(b)+') — راجع الأوقات';return}}}
+  DB.f[K(c.date,c.no)]={date:c.date,no:c.no,extra:c.extra,status:c.status,capt:c.capt,fo:c.fo,ex:c.ex,note:c.note.trim(),
+    sectors:c.sectors.map(s=>({flt:s.flt,from:s.from,to:s.to,std:s.std,sta:s.sta,off:s.off,on:s.on})),at:new Date().toISOString()};
+  save();toast(eDone(DB.f[K(c.date,c.no)])?'تم الحفظ':'تم الحفظ — باقي أوقات ناقصة');closeF()}
+async function clearF(){const c=CUR;
+  if(!await ask(c.extra?'حذف الرحلة الإضافية؟':'مسح التعبئة؟',c.extra?'تنحذف الرحلة وبياناتها من هذا اليوم.':'تنمسح الأكواد والأوقات المسجلة لهذه الرحلة.','حذف',true))return;
+  delete DB.f[K(c.date,c.no)];if(c.extra)DB.x=DB.x.filter(x=>!(x.date===c.date&&x.no===c.no));save();closeF()}
+
+/* رحلة إضافية */
+function openX(){$('sh').innerHTML=`<div class="hd"><div><b>رحلة إضافية</b><small>${SEL.split('-').reverse().join('/')}</small></div><button onclick="closeF()">رجوع</button></div>
+ <div class="wrap"><div class="card"><div class="note">للرحلات اللي مش في الجدول (تشارتر، فيري، تبديل). اكتب الذهاب والعودة.</div>
+  ${[0,1].map(i=>`<div class="sec"><div class="st"><b>${i?'العودة (اختياري)':'الذهاب'}</b></div>
+  <div class="row"><div><span class="lbl">رقم الرحلة</span><input class="inp" id="xn${i}" placeholder="${i?'761':'760'}" maxlength="6"></div><div><span class="lbl">STD (Z)</span><input class="inp" id="xs${i}" inputmode="numeric" maxlength="5" oninput="fmtT(this)" placeholder="06:30"></div></div>
+  <div class="row" style="margin-top:8px"><div><span class="lbl">من</span><input class="inp" id="xf${i}" maxlength="4" placeholder="${i?'ALY':'MJI'}"></div><div><span class="lbl">إلى</span><input class="inp" id="xt${i}" maxlength="4" placeholder="${i?'MJI':'ALY'}"></div></div></div>`).join('')}
+  <div class="err" id="err"></div><button class="btn" onclick="addX()">إضافة</button></div></div>`;$('sh').classList.add('on')}
+function addX(){const g=i=>({n:$('xn'+i).value.trim().toUpperCase().replace(/^CWN/,''),s:$('xs'+i).value,f:$('xf'+i).value.trim().toUpperCase(),t:$('xt'+i).value.trim().toUpperCase()});
+  const a=g(0),b=g(1);if(!a.n||tm(a.s)==null||!a.f||!a.t){$('err').textContent='كمل بيانات الذهاب';return}
+  const L=[a];if(b.n){if(tm(b.s)==null||!b.f||!b.t){$('err').textContent='كمل بيانات العودة أو خليها فاضية';return}L.push(b)}
+  const no=L.map(x=>x.n).join('/');if(rots(SEL).some(r=>r.no===no)){$('err').textContent='الرحلة موجودة في هذا اليوم';return}
+  DB.x.push({date:SEL,no,sectors:L.map(x=>({flt:'CWN'+x.n,from:x.f,to:x.t,std:x.s,sta:''}))});save();openF(SEL,no)}
+
+/* ======================= الطيارين ======================= */
+let PR='all';
+function pilotStats(){const S={};const add=(c,e,role)=>{if(!c)return;const p=S[c]=S[c]||{blk:0,cnt:0,last:'',days:new Set()};p.cnt++;p.blk+=eBlock(e);p.days.add(e.date);if(e.date>p.last)p.last=e.date};
+  Object.values(DB.f).forEach(e=>{if(e.status!=='done')return;add(e.capt,e);add(e.fo,e);add(e.ex,e)});return S}
+function drawPilots(){const S=pilotStats();const E=Object.values(DB.f);
+  const fl=E.filter(e=>e.status==='done').length,cx=E.filter(e=>e.status==='cxl').length,bh=E.reduce((a,e)=>a+eBlock(e),0);
+  const list=Object.values(PIL).filter(p=>PR==='all'||p.r===PR).map(p=>({...p,...(S[p.c]||{blk:0,cnt:0,last:'',days:new Set()})}));
+  Object.keys(S).filter(c=>!PIL[c]).forEach(c=>list.push({c,n:'كود غير معروف',r:'?',...S[c]}));
+  list.sort((a,b)=>b.blk-a.blk||b.cnt-a.cnt);
+  $('app').innerHTML=`<div class="stat"><div><b>${fl}</b><small>رحلة طارت</small></div><div><b>${cx}</b><small>ملغية</small></div><div><b>${hm(bh)}</b><small>ساعات الرحلات</small></div></div>
+  <div class="seg2" style="margin-bottom:10px">${[['all','الكل'],['CPT','الكباتن'],['FO','المساعدين']].map(([k,l])=>`<button class="${PR===k?'on':''}" onclick="PR='${k}';drawPilots()">${l}</button>`).join('')}</div>
+  <table class="pt"><tr><th>الكود</th><th>الاسم</th><th>رحلات</th><th>أيام</th><th>ساعات</th><th>آخر رحلة</th></tr>
+  ${list.map(p=>`<tr class="${p.cnt?'':'zero'}"><td class="c">${esc(p.c)}</td><td class="nm">${esc(p.n)}</td><td>${p.cnt}</td><td>${p.days.size}</td><td class="c">${p.blk?hm(p.blk):'—'}</td><td>${p.last?+p.last.slice(8)+'/'+ +p.last.slice(5,7):'—'}</td></tr>`).join('')}</table>
+  <div class="note" style="margin-top:10px">من ${START.split('-').reverse().join('/')} — الساعات = مجموع Block (من Off-block إلى On-block).</div>`;
+}
+
+/* ======================= إرسال البيانات ======================= */
+function payload(){const all=[];dayList().forEach(d=>rots(d).forEach(r=>{const e=DB.f[K(d,r.no)];
+  all.push({date:d,flight:'CWN'+r.no,extra:!!r.extra,status:e?e.status:'not_filled',capt:e&&e.capt||'',fo:e&&e.fo||'',extra_pilot:e&&e.ex||'',note:e&&e.note||'',
+   sectors:(e?e.sectors:r.sectors).map(s=>({flt:s.flt,from:s.from,to:s.to,std:s.std,sta:s.sta,off:s.off||'',on:s.on||'',block:hm(blk(s.off,s.on))}))})}));
+  return {app:'crown-flight-log',exported:new Date().toISOString(),from:START,pilots:Object.values(PIL).map(p=>({code:p.c,name:p.n,rank:p.r})),flights:all,raw:DB}}
+function drawExport(){const E=Object.values(DB.f),n=E.length;
+  const last=E.map(e=>e.date).sort().pop();
+  $('app').innerHTML=`<div class="card"><h3>إرسال البيانات لـ Claude</h3>
+   <div class="note">لما تكمل التعبئة لين يوم 25، اضغط الزر هذا وابعت الملف في المحادثة، وعلى ضوءه نقترح عليك الجدول الجديد.<br>المعبأ لين الآن: <b>${n}</b> رحلة${last?' — آخر يوم '+last.split('-').reverse().join('/'):''}.</div>
+   <button class="btn" onclick="exportFile()">تجهيز ملف البيانات</button></div>
+   <div class="card"><h3>نسخة احتياطية</h3><div class="note">البيانات محفوظة على هذا الجهاز فقط. لو بدلت الهاتف أو المتصفح، صدّر الملف وارجعه من هنا.</div>
+   <label class="btn gh" style="display:block;text-align:center">استرجاع من ملف<input type="file" accept=".json,application/json" style="display:none" onchange="importFile(this)"></label></div>`}
+async function exportFile(){const t=JSON.stringify(payload(),null,1),name=`crown-log-${todayZ()}.json`,f=new File([t],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل الملف')}
+function importFile(inp){const fl=inp.files[0];if(!fl)return;const r=new FileReader();r.onload=async()=>{try{const j=JSON.parse(r.result),d=j.raw||j;if(!d.f)throw 0;
+  if(!await ask('استرجاع البيانات؟','تنستبدل البيانات الحالية على هذا الجهاز بالملف ('+Object.keys(d.f).length+' رحلة).','استرجاع',true))return;
+  DB={f:d.f,x:d.x||[]};save();toast('تم الاسترجاع');render()}catch(e){toast('الملف غير صالح')}};r.readAsText(fl);inp.value=''}
+
+render();
+</script>
+</body>
+</html>
