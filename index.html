@@ -11,6 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Crew Roster">
 <meta name="theme-color" content="#7a1f2b">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
 <title>Crew Roster</title>
 <style>
 :root{--bg:#f4f1ec;--card:#fff;--ink:#1d2433;--mut:#6b7280;--line:#e3ddd3;--brand:#7a1f2b;--brand2:#a8343f;--day:#e8b44a;--night:#2f3e66;--ok:#1f8a5b;--warn:#c27c0e;--bad:#c0392b;--plan:#eef2fb;
@@ -161,6 +163,39 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
 @page{size:A4 landscape;margin:9mm 14mm}
 @media print{.sheet{zoom:1!important}.ft td,.ft th{height:15.5px}.sheet .logo,.sheet .logo img{height:54px}#side,#shade,.noprint{display:none!important}main{padding:0;max-width:none;margin:0}.card{border:0;padding:0;margin:0}body{background:#fff}.sheet{border:0;margin:0;padding:0;max-width:none}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===== designed dark theme (follows the phone's dark mode) ===== */
+@media (prefers-color-scheme: dark){
+ :root{--bg:#101012;--card:#1b1b1f;--ink:#ececf0;--mut:#9b9ba6;--line:#2b2b32;--plan:#1d2740;--day:#f0c35c;--night:#8fa6ff;--ok:#4cc38a;--warn:#f0a43a;--bad:#ff6b5f}
+ body,html{background:var(--bg);color:var(--ink)}
+ .card h2,.topbar h2,#nav button.on,a{color:#f1a7b0}
+ .topbar{background:var(--bg)}
+ input,select,textarea{background:#24242a;color:var(--ink);border-color:#34343c}
+ button.b{background:#24242a;color:var(--ink);border-color:#34343c}
+ button.b.p,label.b.p{background:#9b2a37;border-color:#9b2a37;color:#fff}
+ button.g{background:#2a2a31}button.x{background:#24242a;color:#ff8a80;border-color:#5a2a2a}
+ th{background:#212127;color:var(--mut)} th,td{border-color:var(--line)}
+ .kpi,.quick>*,.mcard,.fl,.calc div,.modal .box{background:var(--card);border-color:var(--line);color:var(--ink)}
+ .fl{background:#202025}
+ .seg{border-color:#34343c}.seg button{background:#24242a;color:var(--ink)}.seg button.on{background:#9b2a37;color:#fff}
+ .tag.CAPT{background:#3a1d22;color:#f4a3ad}.tag.FO{background:#1c2a3b;color:#9cc3ff}.tag.UFO{background:#2c2238;color:#c9a8ef}
+ .tag.pl{background:#1f2a44;color:#a9bdf2}.tag.ac{background:#173426;color:#7ee0ab}.tag.w{background:#3a2c12;color:#f3c26b}.tag.e{background:#3d1b18;color:#ff9a90}
+ .d{color:var(--day)}.nt{color:var(--night)}
+ .bar{background:#2a2a31}.bar .bn{background:#5b74d6}
+ .cand tr.best{background:#173426}
+ .small{color:var(--mut)}
+ #board h3,#fileOut h2,.mcard b{color:inherit} #board h3{color:#f1a7b0!important}
+ #sheet .sheet{box-shadow:0 0 0 1px #333}
+ @media (max-width:700px){
+  body{background:var(--bg)}
+  .topbar{background:#5e1722}
+  .topbar .b.p{background:#fff;color:#7a1f2b}
+  #tabbar{background:rgba(22,22,26,.94);border-top-color:#2b2b32}
+  #tabbar .on{color:#f1a7b0}
+  #tabbar .scanbtn{border-color:var(--bg);background:#9b2a37;color:#fff}
+  .card,.kpi,.quick>*,.mcard{box-shadow:none;border:1px solid var(--line)}
+ }
+}
 </style>
 </head>
 <body>
