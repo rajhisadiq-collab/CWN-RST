@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew Roster</title>
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#1d2433;--mut:#6b7280;--line:#e3ddd3;--brand:#7a1f2b;--brand2:#a8343f;--day:#e8b44a;--night:#2f3e66;--ok:#1f8a5b;--warn:#c27c0e;--bad:#c0392b;--plan:#eef2fb;
+--AL:#ffc000;--TRG:#8eaadb;--OFF:#ff0000;--ECR:#d8e4bc;--RES:#ffff00;--org:#e36c09}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+#side{position:fixed;inset:0 auto 0 0;width:232px;background:var(--brand);color:#fff;display:flex;flex-direction:column;z-index:40;overflow:auto}
+#side .brand{display:flex;gap:10px;align-items:center;padding:16px 14px;border-bottom:1px solid rgba(255,255,255,.15)}
+#side .brand img{width:42px;height:42px;border-radius:8px;background:#fff;object-fit:contain;padding:2px}
+#side .brand b{display:block;font-size:15px;letter-spacing:.5px}#side .brand span{font-size:11px;opacity:.75}
+#nav{display:flex;flex-direction:column;padding:8px}
+#nav .grp{font-size:10px;text-transform:uppercase;letter-spacing:1px;opacity:.55;margin:12px 10px 4px}
+#nav button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:0;color:#fff;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit;opacity:.88}
+#nav button i{font-style:normal;width:20px;text-align:center}
+#nav button:hover{background:rgba(255,255,255,.1);opacity:1}
+#nav button.on{background:#fff;color:var(--brand);font-weight:700;opacity:1}
+main{padding:0 18px 18px;margin-left:232px;max-width:1500px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.topbar h2{margin:0;font-size:18px;color:var(--brand);margin-right:auto}
+.burger{display:none}
+#shade{display:none}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.quick>*{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.quick>*:hover{border-color:var(--brand2)}.quick b{display:block}.quick span{font-size:12px;color:var(--mut)}.quick i{font-style:normal;font-size:22px}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.fl{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+@media (max-width:900px){#side{transform:translateX(-100%);transition:transform .2s}body.menu #side{transform:none}body.menu #shade{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30}main{margin-left:0}.burger{display:inline-block}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--brand)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input.t{width:64px;text-align:center;font-family:ui-monospace,Menlo,monospace}
+input.s{width:82px;text-transform:uppercase}
+button.b{font:inherit;padding:7px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button.p{background:var(--brand);border-color:var(--brand);color:#fff}
+button.g{background:#f3eee6}
+button.x{background:#fff;color:var(--bad);border-color:#f0c9c4}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);background:#faf8f4}
+td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600}
+.tag.CAPT{background:#f6e3e5;color:var(--brand)}.tag.FO{background:#e3ecf6;color:#24507a}.tag.UFO{background:#ece3f3;color:#5b3d7a}
+.tag.pl{background:var(--plan);color:#33508a}.tag.ac{background:#e2f3ea;color:var(--ok)}
+.tag.w{background:#fdf0d9;color:var(--warn)}.tag.e{background:#fbe1de;color:var(--bad)}
+.d{color:#9a6a06}.nt{color:var(--night);font-weight:600}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:#eee;min-width:160px}
+.bar i{display:block;height:100%}.bar .bd{background:var(--day)}.bar .bn{background:var(--night)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:22px;font-family:ui-monospace,Menlo,monospace}
+.kpi span{font-size:12px;color:var(--mut)}
+.small{font-size:12px;color:var(--mut)}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(20,20,30,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 10px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:12px;max-width:1150px;width:100%;padding:18px}
+.sectors td,.sectors th{padding:4px;text-align:center}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.calc div{background:#faf8f4;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.calc b{font-family:ui-monospace,Menlo,monospace;font-size:16px}
+.warnlist li{margin:3px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 12px;cursor:pointer;font:inherit}
+.seg button.on{background:var(--brand);color:#fff}
+.cand td{font-size:12px}.cand tr.best{background:#e2f3ea}
+.codes button{min-width:70px;font-weight:700}
+
+/* ===== CWN/FO/F-11 form ===== */
+.sheet{background:#fff;color:#000;font-family:Calibri,"Segoe UI",Arial,sans-serif;padding:14px 18px;margin:0 auto 18px;max-width:1120px;border:1px solid var(--line)}
+.sheet .logo{text-align:right;height:62px;margin-right:4px}.sheet .logo img{height:62px}
+.sheet h3{text-align:center;font-size:14px;margin:2px 0 4px;font-weight:700}
+.ft{border-collapse:collapse;width:100%;table-layout:fixed;border:2px solid #555}
+.ft td,.ft th{border:1px solid #777;padding:0;height:17px;font-size:11px;text-align:center;font-weight:700;white-space:nowrap;overflow:hidden;color:#000;background:transparent;text-transform:none;letter-spacing:0}
+.ft .hd{background:#ddd9c4;font-size:12px}.ft .hl{background:#d9d9d9;font-size:12px}
+.ft .sec td{background:var(--org);color:#000;height:18px;border-left:0;border-right:0}
+.ft .rk{background:#fac090;width:56px;line-height:1.1}
+.ft .cd{width:52px;vertical-align:top;padding-top:2px}.ft .sec td{border-top:2px solid #000}.ft td.c,.ft td.cd,.ft td.rk{font-size:12px}
+.ft .grey td.c{background:#bfbfbf}.ft .grey td.cd{background:#d9d9d9}.ft .grey td.hr{background:#d9d9d9}
+.ft td.c{cursor:pointer}
+.ft td.c:hover{outline:2px solid var(--brand2)}
+.ft td.code-AL{background:var(--AL)!important}.ft td.code-TRG{background:var(--TRG)!important}.ft td.code-OFF{background:var(--OFF)!important;color:#fff}
+.ft td.code-ECR{background:var(--ECR)!important}.ft td.code-SICK{background:var(--AL)!important}.ft td.code-RES{background:var(--RES)!important}
+.ft td.rest{box-shadow:inset 0 0 0 2px var(--bad)}.ft td.over{box-shadow:inset 0 0 0 2px #f39c12}@media print{.ft td.over,.ft td.rest{box-shadow:none}}
+.ft td.sub{font-size:9px;font-weight:400;color:#444}
+.ft td.hr{font-size:10px}
+.ft .ufo td.c,.ft .ufo td.cd{background:#fde9d9}.ft .ufo td.cd{background:#ccc0da}
+.leg{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid #555;margin:10px 20px 2px;font-size:11px;font-weight:700;text-align:center}
+.leg div{padding:1px 0;border-right:1px solid #555}.leg div:last-child{font-size:13px}
+.sigs{display:flex;justify-content:space-around;font-size:12px;margin:2px 20px}
+.foot{display:flex;justify-content:space-between;font-size:12px;margin:6px 20px 0}
+.pb{break-before:page}
+@page{size:A4 landscape;margin:9mm 14mm}
+@media print{.ft td,.ft th{height:15.5px}.sheet .logo,.sheet .logo img{height:54px}#side,#shade,.noprint{display:none!important}main{padding:0;max-width:none;margin:0}.card{border:0;padding:0;margin:0}body{background:#fff}.sheet{border:0;margin:0;padding:0;max-width:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><img id="sideLogo" alt=""><div><b>CREW ROSTER</b><span>Crown · A320 · UTC</span></div></div>
+  <nav id="nav">
+    <button data-v="dash" class="on"><i>▦</i>Dashboard</button>
+    <div class="grp">Daily</div>
+    <button data-v="flights"><i>✈</i>Flights &amp; journey logs</button>
+    <button data-v="sched"><i>🗓</i>Schedule</button>
+    <div class="grp">Roster</div>
+    <button data-v="form"><i>▤</i>Roster form</button>
+    <button data-v="plan"><i>⚡</i>Plan period</button>
+    <button data-v="duties"><i>☰</i>Duties</button>
+    <div class="grp">Crew</div>
+    <button data-v="file"><i>👤</i>Pilot file</button>
+    <button data-v="pilots"><i>👥</i>Pilots</button>
+    <div class="grp">System</div>
+    <button data-v="settings"><i>⚙</i>Settings</button>
+  </nav>
+</aside>
+<div id="shade" onclick="document.body.classList.remove('menu')"></div>
+<main>
+  <div class="topbar noprint">
+    <button class="b burger" onclick="document.body.classList.toggle('menu')">☰</button>
+    <h2 id="pageTitle">Dashboard</h2>
+    <label>Period <select id="period"></select></label>
+    <span class="small" id="sunToday"></span>
+    <span class="grow"></span>
+    <button class="b p" onclick="openDuty()">+ New flight duty</button>
+  </div>
+  <div class="card noprint row hide"></div>
+
+  <!-- FLIGHTS BOARD -->
+  <section id="v-flights" class="hide">
+    <div class="card noprint">
+      <div class="row">
+        <h2 style="margin:0">Flights of the period</h2><span class="grow"></span>
+        <label class="b p" style="cursor:pointer;padding:7px 14px;border-radius:6px">📷 Scan journey log<input type="file" accept="image/*" capture="environment" onchange="scanFile(this)" hidden></label>
+        <button class="b" onclick="loadSchedule()">Load flights from schedule</button>
+        <button class="b" onclick="importDR()">Import crew from Daily Rotation (CWN-JL)</button>
+      </div>
+      <p class="small">Flights and STD/STA come from the Crown winter schedule W26/27 (same as the Journey Log). Type the actual times from the journey log (chocks off · T/O · land · chocks on) and the hours are calculated. A duty becomes “Flown” when every sector has chocks off and on.</p>
+      <div id="fltOut" class="small"></div>
+    </div>
+    <div class="card" style="overflow:auto"><div id="board"></div></div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="v-sched" class="hide">
+    <div class="card"><div class="row"><h2 style="margin:0">Crown flight schedule (from CWN-JL)</h2><span class="grow"></span><button class="b" onclick="jlLoad()">↻ Reload from CWN-JL</button></div>
+      <div id="schedOut" style="overflow:auto;margin-top:8px"></div></div>
+  </section>
+
+  <!-- ROSTER FORM -->
+  <section id="v-form" class="hide">
+    <div class="card noprint row">
+      <label>Issue <input class="s" id="fIssue" style="width:50px"></label>
+      <label>Issue date <input type="date" id="fDate"></label>
+      <label class="small"><input type="checkbox" id="autoOR" checked onchange="renderForm()"> Fill free days with OFF / RES automatically</label><span class="small">Click a cell for a flight or a code. Red frame = rest below minimum, orange frame = over a duty/block limit (screen only, not printed).</span>
+      <span class="grow"></span><button class="b p" onclick="window.print()">Print / PDF</button>
+    </div>
+    <div id="sheet"></div>
+  </section>
+
+  <!-- PLAN PERIOD -->
+  <section id="v-plan" class="hide">
+    <div class="card">
+      <h2>Daily flight program for this period</h2>
+      <p class="small">Each day is pre-filled from the Crown schedule (same as the Journey Log). Change a day only if the program changes (remove a flight, or add an extra flight number from Settings).</p>
+      <div class="row" style="margin-bottom:10px">
+        <button class="b g" onclick="resetProgram()">Reset to schedule</button>
+        <label class="small"><input type="checkbox" id="reassign"> Re-pick crew for planned (not flown) duties</label>
+        <span class="grow"></span>
+        <button class="b x" onclick="clearPlanned()">Delete planned duties in period</button>
+        <button class="b p" onclick="generate()">Create duties &amp; assign crew fairly</button>
+      </div>
+      <div id="progTable"></div>
+      <div id="genOut" class="small" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="v-dash">
+    <div class="quick noprint">
+      <label><i>📷</i><div><b>Scan journey log</b><span>photo → hours, after each flight</span></div><input type="file" accept="image/*" capture="environment" onchange="show('flights');scanFile(this)" hidden></label>
+      <button onclick="show('plan')"><i>⚡</i><div><b>Plan a roster</b><span>fair distribution for a period</span></div></button>
+      <button onclick="show('form')"><i>▤</i><div><b>Roster form</b><span>CWN/FO/F-11 · print / PDF</span></div></button>
+      <button onclick="show('file')"><i>👤</i><div><b>Pilot file</b><span>hours, days, leave</span></div></button>
+    </div>
+    <div class="today" id="todayBox"></div>
+    <div class="kpis" id="kpis" style="margin-top:16px"></div>
+    <div class="card"><h2>Alerts</h2><ul class="warnlist" id="alerts"></ul></div>
+    <div class="card"><h2>Duty hours balance — Captains</h2><div id="tblCAPT"></div></div>
+    <div class="card"><h2>Duty hours balance — First Officers</h2><div id="tblFO"></div></div>
+    <div class="card"><h2>Duty hours balance — U/T First Officers</h2><div id="tblUFO"></div></div>
+  </section>
+
+  <!-- DUTIES -->
+  <section id="v-duties" class="hide">
+    <div class="card"><h2>Flight duties in this period</h2><div id="dutyList"></div></div>
+  </section>
+
+  <!-- PILOT FILE -->
+  <section id="v-file" class="hide">
+    <div class="card noprint row">
+      <label>Pilot <input id="fSearch" list="fList" placeholder="Type name or code" style="width:260px"></label><datalist id="fList"></datalist>
+      <div class="seg" id="fScope"><button data-s="period" class="on">This period</button><button data-s="month">This month</button><button data-s="year">This year</button></div>
+    </div>
+    <div id="fileOut"></div>
+  </section>
+
+  <!-- PILOTS -->
+  <section id="v-pilots" class="hide">
+    <div class="card">
+      <h2>Add pilot</h2>
+      <div class="row">
+        <select id="pRank"><option value="CAPT">CAPT</option><option value="FO">F/O</option><option value="UFO">U/FO</option></select>
+        <input id="pCode" class="s" placeholder="Code (DAW)">
+        <input id="pName" placeholder="Full name (optional)" style="width:220px">
+        <input id="pId" class="s" placeholder="ID No">
+        <button class="b p" onclick="addPilot()">Add</button>
+      </div>
+    </div>
+    <div class="card"><div class="row"><h2 style="margin:0">Pilots</h2><span class="grow"></span><button class="b" onclick="jlSyncPilots()">↻ Sync names from CWN-JL</button><button class="b" onclick="jlUseActive()">Roster = active crew in CWN-JL</button></div><div id="pilotList" style="margin-top:8px"></div></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="v-settings" class="hide">
+    <div class="card">
+      <h2>Extra flights (charters / ad-hoc)</h2>
+      <p class="small">Scheduled flights come automatically from the Crown winter schedule. Add here only extra rotations (e.g. a charter) so you can use their number in “Plan period”. Times in UTC.</p>
+      <div id="tplTable"></div>
+      <div class="row" style="margin-top:8px"><button class="b" onclick="addTpl()">+ Add flight</button><button class="b p" onclick="saveTpls()">Save flights</button></div>
+    </div>
+    <div class="card">
+      <h2>Rules</h2>
+      <table style="max-width:760px">
+        <tr><td>Report time before first STD (cockpit)</td><td><input class="t" id="s_reportCockpit"> min</td></tr>
+        <tr><td>Post-flight duty after last chocks-on (DP = FDP + this)</td><td><input class="t" id="s_postFlight"> min</td></tr>
+        <tr><td>Minimum rest between duties</td><td><input class="t" id="s_minRestH"> hours</td></tr>
+        <tr><td>Fairness counted from (day &amp; night hours carry over to the next rosters)</td><td><input type="date" id="s_balanceStart"></td></tr>
+        <tr><td>Short crew mode</td><td><select id="s_resMode"><option value="res">Reserve first — free pilot is RES unless he needs his OFF</option><option value="off">OFF first — RES only if someone else stays OFF</option></select></td></tr>
+        <tr><td>Max working days in a row (flights + RES)</td><td><input class="t" id="s_maxConsec"> days</td></tr>
+        <tr><td>At least 1 OFF in any</td><td><input class="t" id="s_offEvery"> days</td></tr>
+        <tr><td>Reserve (RES) per day — Captains / F/O</td><td><input class="t" id="s_resCAPT"> <input class="t" id="s_resFO"></td></tr>
+        <tr><td>Hours shown in roster form D / N columns</td><td><select id="s_formHours"><option value="dp">Duty (DP)</option><option value="block">Block</option><option value="flight">Flight</option></select></td></tr>
+        <tr><td>Day/night reference airport</td><td><input class="s" id="s_apt"> lat <input class="t" id="s_lat" style="width:80px"> lon <input class="t" id="s_lon" style="width:80px"></td></tr>
+        <tr><td>When a duty/block limit is passed</td><td><select id="s_limitMode"><option value="fair">Fairness first — warn only (pilot agrees with the company)</option><option value="warn">Stay under the limit when possible — warn only</option><option value="block">Block — never roster over the limit</option></select></td></tr>
+        <tr><td>Duty (DP) limit in any 7 / 14 / 28 days</td><td><input class="t" id="s_dp7"> <input class="t" id="s_dp14"> <input class="t" id="s_dp28"> h</td></tr>
+        <tr><td>Block limit in any 28 / 365 days</td><td><input class="t" id="s_bl28"> <input class="t" id="s_bl365"> h</td></tr>
+      </table>
+      <div class="row" style="margin-top:12px"><button class="b p" onclick="saveSettings()">Save rules</button><span class="small">Change these to match the company operations manual.</span></div>
+    </div>
+    <div class="card">
+      <h2>Journey log scanner (AI)</h2>
+      <p class="small">The photo of the journey log is read by an AI model, then you check and confirm. The key is saved only on this device (not in backups). For Gemini, restrict the key to your GitHub Pages address in Google AI Studio / Cloud Console.</p>
+      <div class="row"><select id="ai_provider"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select>
+        <label>Model <input id="ai_model" style="width:200px"></label><label>API key <input id="ai_key" type="password" style="width:260px" autocomplete="off"></label>
+        <button class="b p" onclick="saveAI()">Save</button></div>
+    </div>
+    <div class="card">
+      <h2>Sunrise / sunset at reference airport</h2>
+      <div class="row"><input type="date" id="sunDate"><span id="sunOut" class="small"></span></div>
+    </div>
+    <div class="card">
+      <h2>Data</h2>
+      <p class="small">Data is saved in this browser. Export a backup regularly and import it on another device.</p>
+      <div class="row">
+        <button class="b" onclick="exportJSON()">Export backup (.json)</button>
+        <label class="b g" style="cursor:pointer;padding:7px 14px;border-radius:6px;border:1px solid var(--line)">Import backup <input type="file" accept=".json" onchange="importJSON(this)" hidden></label>
+        <button class="b" onclick="exportCSV()">Export period hours (.csv)</button>
+        <span class="grow"></span>
+        <button class="b x" onclick="wipe()">Delete all data</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SCAN MODAL -->
+<div class="modal" id="sm"><div class="box">
+  <div class="row"><h2 style="margin:0;color:var(--brand)">Journey log — check &amp; confirm</h2><span class="grow"></span><button class="b" onclick="$('sm').classList.remove('on')">✕</button></div>
+  <div class="row" style="align-items:flex-start;margin-top:10px">
+    <div style="flex:0 0 300px;max-width:100%"><img id="smImg" style="width:100%;border:1px solid var(--line);border-radius:8px;cursor:zoom-in" onclick="if(this.src)window.open(this.src)"></div>
+    <div class="grow" style="min-width:300px;overflow:auto" id="smBody"></div>
+  </div>
+  <div class="row" style="margin-top:12px"><span class="grow"></span><button class="b" onclick="$('sm').classList.remove('on')">Cancel</button><button class="b p" onclick="confirmScan()">✓ Confirm &amp; save hours</button></div>
+</div></div>
+
+<!-- CELL MENU -->
+<div class="modal" id="cm"><div class="box" style="max-width:520px">
+  <div class="row"><h2 style="margin:0;color:var(--brand)" id="cmTitle"></h2><span class="grow"></span><button class="b" onclick="$('cm').classList.remove('on')">✕</button></div>
+  <div id="cmDuties" style="margin:10px 0"></div>
+  <div class="row"><button class="b p" onclick="cmNewDuty()">+ Flight duty</button><select id="cmTpl"></select></div>
+  <p class="small" style="margin:12px 0 6px">Or set a code for this day:</p>
+  <div class="row codes">
+    <button class="b" style="background:var(--OFF);color:#fff" onclick="setCode('OFF')">OFF</button>
+    <button class="b" style="background:var(--AL)" onclick="setCode('AL')">A/L</button>
+    <button class="b" style="background:var(--TRG)" onclick="setCode('TRG')">TRG</button>
+    <button class="b" style="background:var(--RES)" onclick="setCode('RES')">RES</button>
+    <button class="b" style="background:var(--ECR)" onclick="setCode('ECR')">ECR</button>
+    <button class="b x" onclick="setCode('')">Clear code</button>
+  </div>
+</div></div>
+
+<!-- DUTY MODAL -->
+<div class="modal" id="dm"><div class="box">
+  <div class="row" style="margin-bottom:10px">
+    <h2 style="margin:0;color:var(--brand)" id="dmTitle">Duty</h2>
+    <div class="seg" id="dmType"><button data-t="planned">Planned</button><button data-t="actual">Flown (journey log)</button></div>
+    <span class="grow"></span><button class="b" onclick="closeDuty()">✕</button>
+  </div>
+  <div class="row">
+    <label>Date <input type="date" id="dDate"></label>
+    <label>Flight <select id="dTpl"></select></label>
+    <label>A/C <input class="s" id="dAc" placeholder="A320"></label>
+    <label>REG <input class="s" id="dReg" placeholder="5A-TAJ"></label>
+    <label>TFL page <input class="s" id="dTfl"></label>
+  </div>
+  <div style="overflow:auto;margin-top:10px">
+  <table class="sectors"><thead><tr><th>#</th><th>FLT No</th><th>From</th><th>To</th><th>STD</th><th>STA</th>
+    <th class="act">Chks off</th><th class="act">T/O</th><th class="act">Land</th><th class="act">Chks on</th><th>Block</th><th>Flight</th></tr></thead>
+    <tbody id="secBody"></tbody></table>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <label>CAPT <select id="dCapt"></select></label><button class="b g" onclick="autoPick('CAPT')">⚡ Fair pick</button>
+    <label>F/O <select id="dFo"></select></label><button class="b g" onclick="autoPick('FO')">⚡ Fair pick</button>
+    <label>U/FO <select id="dUt"></select></label><button class="b g" onclick="autoPick('UFO')">⚡ Fair pick</button>
+  </div>
+  <div id="candBox" class="small"></div>
+  <div class="calc" id="calc"></div>
+  <ul class="warnlist" id="dWarn"></ul>
+  <div class="row" style="margin-top:12px">
+    <button class="b x" id="dDel" onclick="delDuty()">Delete</button><span class="grow"></span>
+    <button class="b" onclick="closeDuty()">Cancel</button><button class="b p" onclick="saveDuty()">Save duty</button>
+  </div>
+</div></div>
+
+<script>/* ===== CWN-RST core: time, sun, duty calculations ===== */
+const Core = (() => {
+  const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+
+  /* ---- NOAA solar algorithm (longitude positive East) ---- */
+  const jc = jd => (jd - 2451545.0) / 36525.0;
+  const meanLong = t => { let l = 280.46646 + t * (36000.76983 + t * 0.0003032); return ((l % 360) + 360) % 360; };
+  const meanAnom = t => 357.52911 + t * (35999.05029 - 0.0001537 * t);
+  const ecc = t => 0.016708634 - t * (0.000042037 + 0.0000001267 * t);
+  const eqCenter = t => { const m = rad(meanAnom(t)); return Math.sin(m) * (1.914602 - t * (0.004817 + 0.000014 * t)) + Math.sin(2 * m) * (0.019993 - 0.000101 * t) + Math.sin(3 * m) * 0.000289; };
+  const appLong = t => meanLong(t) + eqCenter(t) - 0.00569 - 0.00478 * Math.sin(rad(125.04 - 1934.136 * t));
+  const meanObliq = t => { const s = 21.448 - t * (46.8150 + t * (0.00059 - t * 0.001813)); return 23 + (26 + s / 60) / 60; };
+  const obliq = t => meanObliq(t) + 0.00256 * Math.cos(rad(125.04 - 1934.136 * t));
+  const decl = t => deg(Math.asin(Math.sin(rad(obliq(t))) * Math.sin(rad(appLong(t)))));
+  const eqTime = t => {
+    const e = obliq(t), l0 = meanLong(t), ec = ecc(t), m = meanAnom(t);
+    let y = Math.tan(rad(e) / 2); y *= y;
+    const E = y * Math.sin(2 * rad(l0)) - 2 * ec * Math.sin(rad(m)) + 4 * ec * y * Math.sin(rad(m)) * Math.cos(2 * rad(l0))
+      - 0.5 * y * y * Math.sin(4 * rad(l0)) - 1.25 * ec * ec * Math.sin(2 * rad(m));
+    return deg(E) * 4;
+  };
+  const haRise = (lat, d) => Math.acos(Math.cos(rad(90.833)) / (Math.cos(rad(lat)) * Math.cos(rad(d))) - Math.tan(rad(lat)) * Math.tan(rad(d)));
+  const riseSetUTC = (rise, jd, lat, lon) => {
+    const t = jc(jd); let ha = haRise(lat, decl(t)); if (!rise) ha = -ha;
+    return 720 - 4 * (lon + deg(ha)) - eqTime(t);
+  };
+  const sunCache = {};
+  /* returns {rise, set} in minutes after 00:00Z of that UTC date (rounded) */
+  function sun(dateStr, lat, lon) {
+    const k = dateStr + '|' + lat + '|' + lon; if (sunCache[k]) return sunCache[k];
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const jd = Date.UTC(y, m - 1, d) / 86400000 + 2440587.5;
+    const r1 = riseSetUTC(true, jd, lat, lon), s1 = riseSetUTC(false, jd, lat, lon);
+    const res = { rise: Math.round(riseSetUTC(true, jd + r1 / 1440, lat, lon)), set: Math.round(riseSetUTC(false, jd + s1 / 1440, lat, lon)) };
+    return (sunCache[k] = res);
+  }
+
+  /* ---- time helpers (epoch minutes, UTC) ---- */
+  const dayStart = dateStr => { const [y, m, d] = dateStr.split('-').map(Number); return Date.UTC(y, m - 1, d) / 60000; };
+  const dateOf = em => new Date(em * 60000).toISOString().slice(0, 10);
+  function parseHM(s) {
+    if (s == null) return null; s = String(s).trim().replace(/[^0-9:]/g, ''); if (!s) return null;
+    let h, m;
+    if (s.includes(':')) [h, m] = s.split(':').map(Number);
+    else if (s.length <= 2) { h = +s; m = 0; } else { h = +s.slice(0, -2); m = +s.slice(-2); }
+    if (isNaN(h) || isNaN(m) || h > 23 || m > 59) return null; return h * 60 + m;
+  }
+  const hm = mins => { if (mins == null || isNaN(mins)) return '—'; const neg = mins < 0; mins = Math.round(Math.abs(mins)); return (neg ? '-' : '') + String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0'); };
+  const clock = em => em == null ? '—' : hm(((em % 1440) + 1440) % 1440);
+  /* place a HH:MM near a reference epoch-minute (window -6h..+18h) */
+  function near(dateStr, s, ref) {
+    const t = parseHM(s); if (t == null) return null;
+    let v = dayStart(dateStr) + t;
+    if (ref == null) return v;
+    while (v < ref - 360) v += 1440; while (v > ref + 1080) v -= 1440; return v;
+  }
+
+  /* day minutes of an interval [a,b] using sunrise/sunset per date */
+  function split(a, b, lat, lon) {
+    if (a == null || b == null || b <= a) return { day: 0, night: 0, total: 0 };
+    let day = 0;
+    for (let d = Math.floor(a / 1440) - 1; d <= Math.floor(b / 1440) + 1; d++) {
+      const ds = dateOf(d * 1440), s = sun(ds, lat, lon);
+      const sr = d * 1440 + s.rise, ss = d * 1440 + s.set;
+      day += Math.max(0, Math.min(b, ss) - Math.max(a, sr));
+    }
+    return { day, night: (b - a) - day, total: b - a };
+  }
+
+  /* full duty computation */
+  function compute(duty, S) {
+    const lat = +S.lat, lon = +S.lon, actual = duty.type === 'actual';
+    const secs = []; let ref = null;
+    for (const sc of duty.sectors || []) {
+      if (!sc.flt && !sc.std) continue;
+      const std = near(duty.date, sc.std, ref); if (std == null) continue;
+      const sta = near(duty.date, sc.sta, std);
+      let off = null, to = null, land = null, on = null;
+      if (actual) {
+        off = near(duty.date, sc.off, std); to = near(duty.date, sc.to, off ?? std);
+        land = near(duty.date, sc.land, to ?? off ?? std); on = near(duty.date, sc.on, land ?? to ?? off ?? std);
+      }
+      const bA = actual ? off : std, bB = actual ? on : sta;
+      const fA = actual ? to : std, fB = actual ? land : sta;
+      const block = split(bA, bB, lat, lon), flight = split(fA, fB, lat, lon);
+      secs.push({ ...sc, std, sta, off, to, land, on, block, flight });
+      ref = bB ?? std;
+    }
+    if (!secs.length) return null;
+    const first = secs[0], last = secs[secs.length - 1];
+    const repOff = +S.reportCockpit, post = +S.postFlight;
+    const report = first.std - repOff;
+    const fdpEnd = actual ? (last.on ?? last.sta) : last.sta;
+    if (fdpEnd == null) return null;
+    const dpEnd = fdpEnd + post;
+    const sum = k => secs.reduce((a, s) => ({ day: a.day + s[k].day, night: a.night + s[k].night, total: a.total + s[k].total }), { day: 0, night: 0, total: 0 });
+    return {
+      sectors: secs, report, fdpEnd, dpEnd,
+      fdp: fdpEnd - report, block: sum('block'), flight: sum('flight'),
+      dp: split(report, dpEnd, lat, lon),
+      flts: secs.map(s => (s.flt || '').replace(/^\D+/, '')).filter(Boolean).join('/')
+    };
+  }
+
+  return { sun, split, compute, parseHM, hm, clock, near, dayStart, dateOf };
+})();
+if (false && typeof module !== 'undefined') module.exports = Core;
+</script>
+<script>/* ===== copied from CWN-JL (Crown Journey Log) — schedule & pilot lists ===== */
+const L=(n,f,t,d,a,b)=>({n,f,t,d,a,b});
+// WINTER SCHEDULE CWN FQ (W26/27) VER 1.1.1 · effective 29 NOV 2026 – 27 MAR 2027 · UTC (HBE shown as ALY)
+const R={
+  IST:    [L('750','MJI','IST','06:15','09:45','03:30'),L('751','IST','MJI','10:45','13:55','03:40')],
+  CAIpm:  [L('792','MJI','CAI','15:30','18:20','02:50'),L('793','CAI','MJI','19:20','22:20','03:00')],
+  CAIam:  [L('790','MJI','CAI','06:30','09:20','02:50'),L('791','CAI','MJI','10:20','13:20','03:00')],
+  ALYtue: [L('760','MJI','ALY','15:25','17:45','02:20'),L('761','ALY','MJI','18:45','21:25','02:45')],
+  ALYfri: [L('760','MJI','ALY','06:30','08:50','02:20'),L('761','ALY','MJI','09:50','12:05','02:45')],
+  BENwed: [L('780','MJI','BEN','15:15','16:30','01:15'),L('781','BEN','MJI','17:30','18:45','01:15')],
+  BEN:    [L('780','MJI','BEN','15:30','16:45','01:15'),L('781','BEN','MJI','17:45','19:00','01:15')],
+  // VER 1.1.2 (effective 15 DEC 2026)
+  CAIpm2: [L('792','MJI','CAI','16:00','18:50','02:50'),L('793','CAI','MJI','19:50','22:50','03:00')],
+  IST2:   [L('752','MJI','IST','17:00','20:30','03:30'),L('753','IST','MJI','21:30','01:30','03:40')],
+  BENlate:[L('780','MJI','BEN','23:50','01:05','01:15'),L('781','BEN','MJI','02:05','03:10','01:05')],
+};
+// index = getUTCDay(): 0 Sun … 6 Sat
+const SCHED={1:[R.IST,R.CAIpm],2:[R.CAIam,R.ALYtue],3:[R.IST,R.BENwed],4:[R.CAIam,R.BEN],5:[R.ALYfri,R.BEN],6:[R.IST,R.CAIpm],0:[R.CAIam,R.BEN]};
+/* schedule by date: VER 1.1.1 until 14 DEC 2026, VER 1.1.2 from 15 DEC 2026 (per-day effective dates) */
+function schedFor(y,m,d){const t=Date.UTC(y,m-1,d),dow=new Date(t).getUTCDay(),ge=(mm,dd,yy=2026)=>t>=Date.UTC(yy,mm-1,dd);
+  if(!ge(12,15))return SCHED[dow];
+  switch(dow){
+    case 1:return [R.IST,R.CAIpm2];
+    case 2:return [R.CAIam,R.BEN];
+    case 3:return ge(12,16)?(t===Date.UTC(2026,11,16)?[R.IST,R.CAIpm2,R.BENlate]:[R.IST,R.CAIpm2]):SCHED[3];
+    case 4:return ge(12,24)?[R.CAIam,R.IST2]:[R.CAIam,R.BEN];
+    case 5:return ge(12,18)?[R.CAIam,R.BEN]:SCHED[5];
+    case 6:return [R.IST,R.CAIpm2];
+    default:return [R.CAIam,R.BEN];}}
+const CPT_LIST=[["ALI SAID","AMS","150"],["ABDELHAKIM BSHARA","AAB","166"],["ABDELKARIM NAMSSI","NMS","152"],["MOHAMED JUBRAN","SNB","153"],
+["JAMALEDDIN BEN TAHIA","JTH","168"],["MOAAD THOMEN","MOD","171"],["MOHAMED DARWISH","DMM","i022"],["JAMAL FARHAT","JFR","176"],
+["HASHEM ELKHOGA","ENG","ENG"],["RABEA ELLAFI","ENG","E0089"],["YOUSSEF REHAB","YSR","180"],["SALEM SHUBAR","SHR","182"],
+["KALTHUM ALNAFAR","KAL","183"],["ZAKARIA TWIL","ZAK","181"],["MOHAMED ATORSHI","TRS","184"],["AHMED ESHAWESH","AME","169"],
+["OMER EDABAA","OME","185"],["MONDER DAW","DAW","186"],["NASER ATTIA","NAT","187"]];
+const FO_LIST=[["AYOUB SEKLANI","SKL","173"],["OMAR HAQQANI","OMR","172"],["AHMED HAQQANI","QNH","170"],["MOHAMED KHLELL","KHL","175"],
+["HASSAN ASKER","HSK","46"],["ALHASHIMI ABU IKHLA","AAI","189"],["ABDULRAHMAN MARAH","AHM","T503"],["ABDULWAHAB SHUGM","ABS","177"],
+["MAHMUD ETUNSI","MDT",""],["AHMED SHANTA","AHS","T903"],["SALEM HARB","SMH","T901"],["MOHAMED KORATI","MMK","T902"],
+["MOAWIA TAGIURI","MOA","T908"],["LUAI AJAJ","LUJ","T906"],["MOHAMED ALSEKLANI","MAS","T900"],["MOHAMMED ABU ZAY","MZD","T917"],
+["MAHMOUD KHALEEL","MKL","190"],["MOHAMED ESAKLANI","MSE","T502"],["ABDULHAMID ALMASH","ABH","T913"],["SALAH ALAZRG","ZRG","T916"],
+["ABDULSALAM ALASHH","ARA","T920"],["ABDULQUDS ALI","AQA","T921"],["MUSTAFA FATROUSH","MTF","T919"],["ALI AJAJ","AAJ","T920"],
+["MUSTFA MUGHRBI","MST","T933"],["MOHAMED ALWUKHAI","LUK","154"],["UDAY ALNSOUR","UAD","188"]];
+</script>
+<script>
+const KEY = 'cwn_rst_v3';
+const RANKS = { CAPT: { seat: 'capt', label: 'CAPT', sec: 'CAPTIANS', min: 6 }, FO: { seat: 'fo', label: 'F/O', sec: 'FIRST OFFICERS', min: 7 }, UFO: { seat: 'ut', label: 'U/FO', sec: 'U/T FIRST OFFICER', min: 7 } };
+const CODES = { AL: 'A/L', TRG: 'TRG', OFF: 'OFF', RES: 'RES', ECR: 'ECR', SICK: 'SICK', NONE: '' };
+const DEF = { limitMode: 'fair', balanceStart: '2026-12-15', resMode: 'res', maxConsec: 13, offEvery: 14, resCAPT: 1, resFO: 1, lat: 32.8941, lon: 13.2760, apt: 'HLLM', reportCockpit: 90, postFlight: 30, minRest: 600, nightWeight: 1.5, formHours: 'dp',
+  dp7: 60, dp14: 110, dp28: 190, bl28: 100, bl365: 900 };
+let DB, cur = null, cmCtx = null;
+const LOGO_IMG = 'data:image/jpeg;base64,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';
+const $ = id => document.getElementById(id);
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const H = Core.hm, CL = Core.clock;
+const SEATS = ['capt', 'fo', 'ut'];
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.pilots) { d.settings = { ...DEF, ...d.settings }; d.acts = d.acts || []; d.tpls = d.tpls || []; d.form = d.form || {}; return d; } } catch (e) {}
+  return seed();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { alert('Could not save in this browser'); } }
+function seed() {
+  const P = (rank, code, name = '', staffId = '', active = true) => ({ id: uid(), name, code, staffId, rank, active });
+  const find = (list, code) => (list.find(r => r[1] === code) || []);
+  const pilots = [];
+  /* roster order as on form CWN/FO/F-11; other pilots from the CWN-JL lists are added "off roster" */
+  const ROSTER = { CAPT: ['NAT', 'DAW', 'AME', 'AMZ'], FO: ['KHL', 'MKL', 'AAI'], UFO: ['HSK', 'MDT', 'ABH', 'AJJ', 'MST'] };
+  const used = new Set();
+  for (const [rank, codes] of Object.entries(ROSTER)) for (const c of codes) { const r = find(rank === 'CAPT' ? CPT_LIST : FO_LIST, c); pilots.push(P(rank, c, r[0] || '', r[2] || '')); used.add(c); }
+  CPT_LIST.forEach(([n, c, id]) => { if (!used.has(c) && c !== 'ENG') { pilots.push(P('CAPT', c, n, id, false)); used.add(c); } });
+  FO_LIST.forEach(([n, c, id]) => { if (!used.has(c)) { pilots.push(P(/^T/.test(id) ? 'UFO' : 'FO', c, n, id, false)); used.add(c); } });
+  return { settings: { ...DEF }, pilots, acts: [], form: {}, tpls: [], prog: {}, duties: [] };
+}
+/* ----- Crown schedule (from CWN-JL) ----- */
+function schedRot(date) { const [y, m, d] = date.split('-').map(Number); try { return schedFor(y, m, d) || []; } catch (e) { return []; } }
+const rotTpl = pair => ({ no: pair[0].n, sectors: pair.map(l => ({ flt: 'CWN' + l.n, from: l.f, to_: l.t, std: l.d, sta: l.a })) });
+function tplFor(no, date) { no = String(no).trim(); const r = schedRot(date).find(p => p[0].n === no); return r ? rotTpl(r) : tpl(no); }
+const schedNos = date => schedRot(date).map(p => p[0].n).join(', ');
+const S = () => DB.settings;
+const pilot = id => DB.pilots.find(p => p.id === id);
+const pname = p => p ? (p.name || p.code) : '';
+const C = d => Core.compute(d, S());
+const tpl = no => DB.tpls.find(t => t.no === String(no).trim());
+const tplOK = t => t && t.sectors.length && t.sectors.every(s => Core.parseHM(s.std) != null && Core.parseHM(s.sta) != null);
+function all() { return DB.duties.map(d => ({ d, r: C(d) })).filter(x => x.r).sort((a, b) => a.r.report - b.r.report); }
+const onDuty = (x, pid) => SEATS.some(k => x.d[k] === pid);
+function pilotDuties(pid, list = all()) { return list.filter(x => onDuty(x, pid)); }
+const act = (pid, date) => DB.acts.find(a => a.pid === pid && a.date === date);
+const blockAct = (pid, date) => { const a = act(pid, date); return a && !a.auto && a.code !== 'ECR' ? a : null; };
+const dutyLabel = x => x.d.tpl || x.r.flts || '•';
+
+/* ----- periods: 1-15 and 16-end of month ----- */
+function periodList() {
+  const out = []; const now = new Date();
+  for (let i = 0; i < 30; i++) { const y = 2026 + Math.floor((11 + Math.floor(i / 2)) / 12), m = (11 + Math.floor(i / 2)) % 12, half = i % 2;
+    out.push(`${y}-${String(m + 1).padStart(2, '0')}-${half ? 'B' : 'A'}`); }
+  return out;
+}
+function periodRange(p = $('period').value) {
+  const [y, m, h] = p.split('-'); const Y = +y, M = +m;
+  const last = new Date(Date.UTC(Y, M, 0)).getUTCDate();
+  let d1 = h === 'A' ? 1 : 16, d2 = h === 'A' ? 15 : last;
+  if (h[0] === 'C') { const [x, z] = h.slice(1).split('_').map(Number); d1 = x; d2 = Math.min(z, last); }
+  const a = Date.UTC(Y, M - 1, d1) / 60000, b = Date.UTC(Y, M - 1, d2 + 1) / 60000;
+  return { a, b, days: d2 - d1 + 1, d1, d2, Y, M, mA: Date.UTC(Y, M - 1, 1) / 60000, mB: Date.UTC(Y, M, 1) / 60000 };
+}
+const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const periodName = p => { const R = periodRange(p); return `${String(R.d1).padStart(2, '0')}–${R.d2} ${MON[R.M - 1]} ${R.Y}`; };
+const inR = (x, a, b) => { const t = Core.dayStart(x.d.date); return t >= a && t < b; };
+const score = st => st.dpDay + st.dpNight * (+S().nightWeight);
+/* ===== FAIRNESS: equal DAY hours and equal NIGHT hours, carried over from the start date =====
+   target = rank average per available day × the pilot's available days (leave / sick / training days don't count)
+   deviation = actual − target  → negative = owed hours, he gets the next duties of that kind */
+function balWin(endM) { const a = Core.dayStart(S().balanceStart || '2026-12-15'); return { a, b: Math.max(endM, a + 1440) }; }
+const LEAVE = ['AL', 'SICK', 'TRG'];
+/* employment dates: a pilot can be rostered only between "from" and "until" (e.g. retirement) */
+const onDate = (p, d) => p.active && (!p.from || d >= p.from) && (!p.until || d <= p.until);
+const inWin = (p, a, b) => p.active && (!p.from || Core.dayStart(p.from) < b) && (!p.until || Core.dayStart(p.until) >= a);
+function availDays(pid, W) { const p = pilot(pid); let n = 0; for (let m = W.a; m < W.b; m += 1440) { const d = Core.dateOf(m); if (p && !onDate(p, d)) continue; const a = act(pid, d); if (!(a && !a.auto && LEAVE.includes(a.code))) n++; } return n; }
+function targets(rnk, W, list) {
+  const ps = DB.pilots.filter(p => p.rank === rnk && inWin(p, W.a, W.b)); const out = {}; let TD = 0, TN = 0, AV = 0;
+  for (const p of ps) { const st = stats(p.id, W.a, W.b, list), av = availDays(p.id, W); out[p.id] = { d: st.dpDay, n: st.dpNight, av, st }; TD += st.dpDay; TN += st.dpNight; AV += av; }
+  for (const id in out) { const o = out[id]; o.td = AV ? TD * o.av / AV : 0; o.tn = AV ? TN * o.av / AV : 0; o.devD = o.d - o.td; o.devN = o.n - o.tn; }
+  return out;
+}
+let JIT = 0;   /* random tie-break used for the multi-try roster search */
+/* fairness window = previous half-month + current half-month of the given date */
+function fairWin(date) { const [y, m, d] = date.split('-').map(Number); const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  if (d <= 15) return { a: Date.UTC(y, m - 2, 16) / 60000, b: Date.UTC(y, m - 1, 16) / 60000 };
+  return { a: Date.UTC(y, m - 1, 1) / 60000, b: Date.UTC(y, m - 1, last + 1) / 60000 }; }
+
+function stats(pid, a, b, list = all()) {
+  const st = { n: 0, blDay: 0, blNight: 0, flDay: 0, flNight: 0, dpDay: 0, dpNight: 0, planned: 0 };
+  for (const x of pilotDuties(pid, list)) if (inR(x, a, b)) {
+    st.n++; if (x.d.type === 'planned') st.planned++;
+    st.blDay += x.r.block.day; st.blNight += x.r.block.night; st.flDay += x.r.flight.day; st.flNight += x.r.flight.night;
+    st.dpDay += x.r.dp.day; st.dpNight += x.r.dp.night;
+  }
+  return st;
+}
+function checks(pid, list = all()) {
+  const out = []; const ds = pilotDuties(pid, list); const s = S();
+  const fd = new Set(ds.map(y => dayIdx(y.d.date))), L = runLimit();
+  for (let i = 0; i < ds.length; i++) {
+    const x = ds[i];
+    { const k = dayIdx(x.d.date); let r = 1; for (let j = k - 1; fd.has(j); j--) r++; for (let j = k + 1; fd.has(j); j++) r++;
+      if (r > L) out.push({ id: x.d.id, lvl: 'e', msg: `${r} flying days in a row on ${x.d.date} (max ${L})` }); }
+    if (i > 0) { const rest = x.r.report - ds[i - 1].r.dpEnd;
+      if (rest < 0) out.push({ id: x.d.id, lvl: 'e', rest: true, msg: `overlapping duties on ${x.d.date}` });
+      else if (rest < s.minRest) out.push({ id: x.d.id, lvl: 'e', rest: true, msg: `rest ${H(rest)} before ${x.d.date} (min ${H(s.minRest)})` }); }
+    const a = blockAct(pid, x.d.date); if (a) out.push({ id: x.d.id, lvl: 'e', msg: `flying on a ${CODES[a.code]} day ${x.d.date}` });
+    const end = x.r.dpEnd;
+    const win = (days, key) => ds.reduce((acc, y) => { const lo = end - days * 1440;
+      if (key === 'dp') return acc + Math.max(0, Math.min(end, y.r.dpEnd) - Math.max(lo, y.r.report));
+      return acc + y.r.sectors.reduce((b, sc) => { const A = sc.off ?? sc.std, B = sc.on ?? sc.sta; return b + Math.max(0, Math.min(end, B) - Math.max(lo, A)); }, 0); }, 0);
+    for (const [days, key, lim, lab] of [[7, 'dp', s.dp7, 'duty / 7 days'], [14, 'dp', s.dp14, 'duty / 14 days'], [28, 'dp', s.dp28, 'duty / 28 days'], [28, 'bl', s.bl28, 'block / 28 days'], [365, 'bl', s.bl365, 'block / 365 days']]) {
+      const v = win(days, key); if (v > lim * 60) out.push({ id: x.d.id, lvl: 'e', msg: `${lab} ${H(v)} > ${lim}h on ${x.d.date}` });
+      else if (v > lim * 60 * 0.9) out.push({ id: x.d.id, lvl: 'w', msg: `${lab} ${H(v)} (near ${lim}h) on ${x.d.date}` });
+    }
+  }
+  return out;
+}
+
+/* ---------- views ---------- */
+let view = 'dash';
+const TITLES = { dash: 'Dashboard', flights: 'Flights & journey logs', sched: 'Crown schedule', form: 'Roster form', plan: 'Plan period', duties: 'Duties', file: 'Pilot file', pilots: 'Pilots', settings: 'Settings' };
+function show(v) { view = v; document.body.classList.remove('menu'); $('pageTitle').textContent = TITLES[v] || ''; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + v)); render(); }
+$('nav').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.v) show(b.dataset.v); };
+function render() {
+  const s = S(), today = new Date().toISOString().slice(0, 10), sn = Core.sun(today, s.lat, s.lon);
+  $('sunToday').textContent = `${s.apt} today: sunrise ${H(sn.rise)}Z · sunset ${H(sn.set)}Z`;
+  ({ sched: renderSched, file: renderFile, flights: renderBoard, form: renderForm, plan: renderPlan, dash: renderDash, duties: renderDuties, pilots: renderPilots, settings: fillSettings })[view]();
+}
+
+/* ===== ROSTER FORM (CWN/FO/F-11) ===== */
+function renderForm() {
+  if ($('autoOR').checked) { autoCodes(periodRange()); save(); }
+  const p = $('period').value, R = periodRange(), list = all(), F = DB.form[p] || {};
+  $('fIssue').value = F.issue || '01'; $('fDate').value = F.date || new Date().toISOString().slice(0, 10);
+  const restBad = new Set(), overLim = new Set(); DB.pilots.forEach(pl => checks(pl.id, list).forEach(c => { if (c.rest) restBad.add(pl.id + c.id); if (c.lvl === 'e' && c.msg.includes(' / ')) overLim.add(pl.id + c.id); }));
+  const hk = S().formHours, ncol = 17; const days = [];
+  for (let i = 0; i < ncol; i++) days.push(i < R.days ? Core.dateOf(R.a + i * 1440) : null);
+  const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const title = `FLIGHT CREW ROSTER EFFECT FROM ${String(R.d1).padStart(2, '0')} ${MON[R.M - 1]} TILL ${R.d2} ${MON[R.M - 1]} ${R.Y} ISSUE ${F.issue || '01'}`;
+  const head = `<div class="logo"><img src="${LOGO_IMG}" alt=""></div><h3>${title}</h3>`;
+  const colgroup = `<colgroup><col style="width:62px"><col style="width:56px">${days.map((d, i) => i === ncol - 1 ? '<col style="width:44px">' : '<col>').join('')}<col style="width:44px"><col style="width:44px"></colgroup>`;
+  const hdr = `<tr><td class="hl" colspan="2">DATE</td>${days.map(d => `<td class="hd">${d ? d.slice(8) : ''}</td>`).join('')}<td class="hd" colspan="2">HOURS</td></tr>
+    <tr><td class="hl" colspan="2">DAY</td>${days.map(d => `<td class="hd">${d ? DOW[new Date(d + 'T00:00:00Z').getUTCDay()] : ''}</td>`).join('')}<td class="hd">D</td><td class="hd">N</td></tr>`;
+  const block = rank => {
+    const ps = DB.pilots.filter(x => x.rank === rank && inWin(x, R.a, R.b)); const rows = Math.max(7, ps.length);
+    let h = `<tr class="sec"><td colspan="${ncol + 4}">${RANKS[rank].sec}</td></tr>`;
+    for (let i = 0; i < rows; i++) {
+      const pl = ps[i]; const cls = (rank === 'UFO' ? 'ufo ' : '') + (i % 2 ? 'grey' : '');
+      let top = '', bot = '';
+      let hD = 0, hN = 0;
+      if (pl) for (const x of pilotDuties(pl.id, list)) if (inR(x, R.a, R.b)) { hD += x.r[hk].day; hN += x.r[hk].night; }
+      days.forEach(d => {
+        if (!pl || !d || !onDate(pl, d)) { top += `<td class="c"></td>`; bot += `<td class="c sub"></td>`; return; }
+        const xs = pilotDuties(pl.id, list).filter(x => x.d.date === d); const a = act(pl.id, d);
+        const bad = xs.some(x => restBad.has(pl.id + x.d.id)), ovr = xs.some(x => overLim.has(pl.id + x.d.id));
+        const t = xs.length ? dutyLabel(xs[0]) : a ? CODES[a.code] : '';
+        const tip = xs.map(x => `${x.r.sectors.map(s => s.flt).join('/')} report ${CL(x.r.report)}Z DP ${H(x.r.dp.total)} (N ${H(x.r.dp.night)})`).join(' | ');
+        top += `<td class="c ${a ? 'code-' + a.code : ''} ${bad ? 'rest' : ''} ${ovr ? 'over' : ''}" title="${ovr ? 'OVER LIMIT · ' : ''}${tip}" onclick="cell('${pl.id}','${d}')">${t}</td>`;
+        bot += `<td class="c sub ${a ? 'code-' + a.code : ''}" onclick="cell('${pl.id}','${d}')">${xs[1] ? dutyLabel(xs[1]) : ''}</td>`;
+      });
+      const lab = rank === 'CAPT' && i === rows - 1 && !pl ? '' : `${i + 1}<br>${RANKS[rank].label}`;
+      h += `<tr class="${cls}"><td class="rk" rowspan="2">${lab}</td><td class="cd" rowspan="2" ${pl ? `style="cursor:pointer" onclick="openFile('${pl.id}')" title="Open pilot file"` : ''}>${pl ? pl.code : ''}</td>${top}
+        <td class="hr">${pl && (hD || hN) ? H(hD) : ''}</td><td class="hr">${pl && (hD || hN) ? H(hN) : ''}</td></tr><tr class="${cls}">${bot}<td class="hr" colspan="2"></td></tr>`;
+    }
+    return h;
+  };
+  const foot = `<div class="leg"><div style="background:var(--AL)">ALNUAL A/L</div><div style="background:var(--TRG)">TRAINING</div><div style="background:var(--OFF)">OFF</div><div style="background:var(--org)">CAPT</div><div style="background:#fac090">F/O</div><div style="background:var(--ECR)">ECR FLTS</div><div style="background:var(--RES);border:0">RES</div></div>
+    <div class="sigs"><span>PREPARE BY: SHCEDULING.M: ……………………………</span><span>DATE: ${(F.date || new Date().toISOString().slice(0, 10)).split('-').reverse().join(' / ')}</span><span>APPROVED BY OPS.M: ……………………</span></div>
+    <div class="foot"><span>ISSUE 00</span><span style="text-align:right">REV 00.FEB 22<br>CWN/FO/F-11</span></div>`;
+  $('sheet').innerHTML = `<div class="sheet">${head}<table class="ft">${colgroup}${hdr}${block('CAPT')}${block('FO')}</table>${foot}</div>
+    <div class="sheet pb">${head}<table class="ft">${colgroup}${hdr}${block('UFO')}</table>${foot}</div>`;
+}
+['fIssue', 'fDate'].forEach(i => $(i).onchange = () => { const p = $('period').value; DB.form[p] = { issue: $('fIssue').value, date: $('fDate').value }; save(); renderForm(); });
+
+/* cell menu */
+function cell(pid, date) {
+  cmCtx = { pid, date }; const pl = pilot(pid), list = all();
+  $('cmTitle').textContent = `${pl.code} · ${date}`;
+  const xs = pilotDuties(pid, list).filter(x => x.d.date === date);
+  $('cmDuties').innerHTML = xs.map(x => `<div class="row" style="margin-bottom:6px"><button class="b" onclick="$('cm').classList.remove('on');openDuty('${x.d.id}')">Open ${dutyLabel(x)} · ${x.r.sectors.map(s => s.flt).join('/')} · report ${CL(x.r.report)}Z</button></div>`).join('');
+  $('cmTpl').innerHTML = [...schedRot(date).map(rotTpl), ...DB.tpls].map(t => `<option value="${t.no}">${t.no} ${t.sectors.map(x => x.from).concat(t.sectors.slice(-1).map(x => x.to_)).join('-')}${tplOK(t) ? '' : ' (no times)'}</option>`).join('') + '<option value="">— manual —</option>';
+  $('cm').classList.add('on');
+}
+function setCode(code) { const { pid, date } = cmCtx; DB.acts = DB.acts.filter(a => !(a.pid === pid && a.date === date));
+  if (code) DB.acts.push({ id: uid(), pid, date, code });
+  if (!code) DB.acts.push({ id: uid(), pid, date, code: 'NONE' }); save(); $('cm').classList.remove('on'); render(); }
+function cmNewDuty() { $('cm').classList.remove('on'); openDuty(null, cmCtx.date, cmCtx.pid, $('cmTpl').value); }
+
+/* ===== PLAN PERIOD ===== */
+function renderPlan() {
+  const p = $('period').value, R = periodRange(), list = all();
+  DB.prog = DB.prog || {}; const prog = DB.prog[p] || {};
+  let h = `<table style="max-width:900px"><tr><th>Date</th><th>Day</th><th>Flights to operate</th><th>Duties now in roster</th></tr>`;
+  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440);
+    const ex = list.filter(x => x.d.date === d).map(x => `<span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${dutyLabel(x)} ${pilot(x.d.capt)?.code || '?'}/${pilot(x.d.fo)?.code || '?'}${x.d.ut ? '/' + (pilot(x.d.ut)?.code || '') : ''}</span>`).join(' ');
+    h += `<tr><td>${d}</td><td>${new Date(d + 'T00:00:00Z').toUTCString().slice(0, 3)}</td><td><input data-d="${d}" class="prog" value="${prog[d] ?? schedNos(d)}" style="width:200px" placeholder="750, 790"></td><td>${ex}</td></tr>`; }
+  $('progTable').innerHTML = h + '</table>';
+  document.querySelectorAll('.prog').forEach(i => i.onchange = () => { DB.prog[p] = DB.prog[p] || {}; DB.prog[p][i.dataset.d] = i.value; save(); });
+}
+function resetProgram() { const p = $('period').value; DB.prog = DB.prog || {}; delete DB.prog[p]; save(); renderPlan(); }
+function clearPlanned() { const R = periodRange(); const n = DB.duties.filter(d => d.type === 'planned' && inR({ d }, R.a, R.b)).length;
+  if (!n || !confirm(`Delete ${n} planned duties in ${periodName($('period').value)}? Flown duties are kept.`)) return;
+  DB.duties = DB.duties.filter(d => !(d.type === 'planned' && inR({ d }, R.a, R.b))); save(); render(); }
+function makeDuty(date, t) { return { id: uid(), type: 'planned', tpl: t.no, date, ac: 'A320', reg: '', tfl: '', capt: '', fo: '', ut: '', sectors: t.sectors.map(s => ({ ...s })) }; }
+/* candidate ranking shared by Fair pick and the generator */
+function rank(duty, rnk, others) {
+  const r = C(duty), s = S(), seat = RANKS[rnk].seat; const PR = periodRange(), BW = balWin(Math.max(PR.b, Core.dayStart(duty.date) + 1440)), mA = BW.a, mB = BW.b;
+  const T = targets(rnk, BW, others), fd = r.dp.total ? r.dp.day / r.dp.total : 1, fn = 1 - fd;
+  return DB.pilots.filter(p => p.rank === rnk && onDate(p, duty.date) && !SEATS.some(k => k !== seat && duty[k] === p.id)).map(p => {
+    const st = stats(p.id, mA, mB, others); const ds = pilotDuties(p.id, others);
+    const prev = ds.filter(x => x.r.report < r.report).pop(), next = ds.find(x => x.r.report >= r.report);
+    const restB = prev ? r.report - prev.r.dpEnd : null, restA = next ? next.r.report - r.dpEnd : null;
+    const trial = [...others, { d: { ...duty, [seat]: p.id }, r }].sort((a, b) => a.r.report - b.r.report);
+    const lim = checks(p.id, trial).filter(c => c.lvl === 'e' && !c.rest && !c.msg.startsWith('flying'));
+    const hourLim = lim.filter(c => c.msg.includes(' / ')), hard = lim.filter(c => !c.msg.includes(' / '));
+    const warnOnly = (s.limitMode || 'fair') !== 'block';
+    const a = blockAct(p.id, duty.date);
+    let why = '', over = '';
+    if (a) why = CODES[a.code];
+    else if (restB != null && restB < s.minRest) why = `rest before ${H(restB)}`; else if (restA != null && restA < s.minRest) why = `rest after ${H(restA)}`; else if (hard.length) why = hard[0].msg;
+    else if (hourLim.length) { if (warnOnly) over = hourLim[0].msg; else why = hourLim[0].msg; }
+    const t = T[p.id] || { devD: 0, devN: 0 }; const sc = t.devD * fd + t.devN * fn + (JIT ? Math.random() * JIT : 0);   /* most owed (most negative) first */
+    return { p, st, sc, devD: t.devD, devN: t.devN, restB, ok: !why, why, over };
+  }).sort((a, b) => (b.ok - a.ok) || ((S().limitMode || 'fair') === 'warn' ? (!!a.over - !!b.over) : 0) || (a.sc - b.sc) || (a.devN - b.devN) || ((b.restB ?? 1e9) - (a.restB ?? 1e9)));
+}
+function generate() {
+  const p = $('period').value, R = periodRange(), prog = (DB.prog || {})[p] || {}, msgs = [], re = $('reassign').checked;
+  let created = 0;
+  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440);
+    const want = (prog[d] ?? schedNos(d)).split(/[,\s/]+/).map(s => s.trim()).filter(Boolean);
+    for (const no of want) { const t = tplFor(no, d);
+      if (!t) { msgs.push(`${d}: flight ${no} not in schedule or Settings → Extra flights`); continue; }
+      if (!tplOK(t)) { msgs.push(`${d}: flight ${no} has no STD/STA times`); continue; }
+      const have = DB.duties.filter(x => x.date === d && x.tpl === no).length, need = want.filter(w => w === no).length;
+      for (let k = have; k < need; k++) { DB.duties.push(makeDuty(d, t)); created++; } } }
+  if (re) DB.duties.forEach(d => { if (d.type === 'planned' && inR({ d }, R.a, R.b)) { d.capt = ''; d.fo = ''; d.ut = ''; } });
+  DB.acts = DB.acts.filter(a => !(a.auto && Core.dayStart(a.date) >= R.a && Core.dayStart(a.date) < R.b));
+  const todo = all().filter(x => x.d.type === 'planned' && inR(x, R.a, R.b));
+  const empty = []; todo.forEach(x => ['CAPT', 'FO'].forEach(rk => { const k = RANKS[rk].seat; if (!x.d[k]) empty.push([x.d, k, rk]); }));
+  /* try several rosters (first one plain, then with small random tie-breaks) and keep the fairest */
+  const objective = () => { const L = all(), W = balWin(R.b); let o = 0;
+    for (const rk of ['CAPT', 'FO']) { const T = targets(rk, W, L), v = Object.entries(T).filter(([id, t]) => t.av > 0 && inWin(pilot(id), R.a, R.b)).map(e => e[1]); if (v.length > 1) { const r = k => Math.max(...v.map(t => t[k])) - Math.min(...v.map(t => t[k])); o += r('devD') + r('devN'); } }
+    for (const p of DB.pilots) for (const c of checks(p.id, L)) if (c.lvl === 'e' && c.msg.includes(' / ')) { const x = L.find(y => y.d.id === c.id); if (x && inR(x, R.a, R.b)) o += 60; }
+    o += 100000 * empty.filter(([d, k]) => !d[k]).length; return o; };
+  let best = null, filled = 0, moves = 0; const tries = empty.length ? 10 : 1;
+  for (let t = 0; t < tries; t++) {
+    empty.forEach(([d, k]) => d[k] = ''); JIT = t ? 120 : 0; let f = 0;
+    for (const [d, k, rk] of empty) { if (d[k]) continue; const others = all().filter(y => y.d.id !== d.id); const c = rank(d, rk, others).find(c => c.ok); if (c) { d[k] = c.p.id; f++; } }
+    JIT = 0; const mv = balance(R); const ob = objective();
+    if (!best || ob < best.ob) best = { ob, f, mv, snap: empty.map(([d, k]) => d[k]) }; }
+  empty.forEach(([d, k], i) => d[k] = best.snap[i]); filled = best.f; moves = best.mv;
+  empty.forEach(([d, k, rk]) => { if (!d[k]) msgs.push(`${d.date} ${d.tpl}: no legal ${RANKS[rk].label}`); });
+  autoCodes(R);
+  { const L = all(); for (const p of DB.pilots) for (const c of checks(p.id, L)) { const x = L.find(y => y.d.id === c.id); if (x && inR(x, R.a, R.b) && c.lvl === 'e' && c.msg.includes(' / ')) msgs.push(`⚠ <b>${p.code}</b> over the limit: ${c.msg}`); } }
+  save();
+  $('genOut').innerHTML = `<b>${created}</b> duties created, <b>${filled}</b> seats assigned, <b>${moves}</b> swaps to even out hours.` + (msgs.length ? `<ul class="warnlist">${msgs.map(m => `<li><span class="tag w">Check</span> ${m}</li>`).join('')}</ul>` : '');
+  renderPlan();
+}
+
+/* fill every non-flying day: RES for N pilots per rank (fair by RES count), OFF for the others. Manual codes are kept. */
+/* short-crew rules */
+const dayIdx = d => Core.dayStart(d) / 1440;
+const runLimit = () => Math.min(+S().maxConsec || 13, (+S().offEvery || 14) - 1);
+/* fill every non-flying day with OFF or RES.
+   1) OFF is forced when the pilot needs it: max days in a row (flights + RES) or no OFF for too long.
+   2) RES for N pilots per rank, fairly (fewest RES first).  3) everybody else OFF.  Manual codes are kept. */
+function autoCodes(R) {
+  DB.acts = DB.acts.filter(a => !(a.auto && Core.dayStart(a.date) >= R.a && Core.dayStart(a.date) < R.b));
+  const list = all(), s = S(), maxC = +s.maxConsec || 13, gap = +s.offEvery || 14, resFirst = (s.resMode || 'res') === 'res';
+  const fly = {}, resN = {}, offN = {}, lastOff = {};
+  for (const p of DB.pilots) { fly[p.id] = new Set(pilotDuties(p.id, list).map(x => dayIdx(x.d.date)));
+    resN[p.id] = DB.acts.filter(a => a.pid === p.id && a.code === 'RES').length; offN[p.id] = DB.acts.filter(a => a.pid === p.id && a.code === 'OFF').length;
+    const prev = DB.acts.filter(a => a.pid === p.id && ['OFF', 'AL', 'SICK'].includes(a.code) && Core.dayStart(a.date) < R.a).map(a => dayIdx(a.date));
+    lastOff[p.id] = prev.length ? Math.max(...prev) : R.a / 1440 - 1; }
+  const working = (pid, k) => fly[pid].has(k) || (DB.acts.find(a => a.pid === pid && dayIdx(a.date) === k && ['RES', 'TRG', 'ECR'].includes(a.code)));
+  const blocked = (pid, k) => fly[pid].has(k) || DB.acts.some(a => a.pid === pid && dayIdx(a.date) === k);
+  DB.resGap = []; DB.offForced = 0;
+  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440), k = dayIdx(d);
+    for (const rnk of ['CAPT', 'FO']) {
+      const free = DB.pilots.filter(p => p.rank === rnk && onDate(p, d) && !act(p.id, d) && !fly[p.id].has(k));
+      const must = new Set(free.filter(p => {
+        if (k - lastOff[p.id] >= gap) return true;                                   /* too long without OFF */
+        let nf = k + 1; while (nf < k + 15 && blocked(p.id, nf)) nf++;               /* next free day */
+        if (nf - lastOff[p.id] > gap) return true;                                   /* next chance comes too late */
+        let before = 0; for (let j = k - 1; working(p.id, j); j--) before++;
+        let after = 0; for (let j = k + 1; fly[p.id].has(j); j++) after++;
+        return before + 1 + after > maxC;                                            /* RES today would make too many days in a row */
+      }).map(p => p.id));
+      const want = +s['res' + rnk] || 0;
+      const cands = free.filter(p => !must.has(p.id) && !pilotDuties(p.id, list).some(x => x.d.date < d && Core.dateOf(x.r.dpEnd) === d && x.r.dpEnd % 1440 > 120))
+        .sort((a, b) => resN[a.id] - resN[b.id] || offN[b.id] - offN[a.id] || DB.pilots.indexOf(a) - DB.pilots.indexOf(b));
+      const n = resFirst ? Math.min(want, cands.length) : Math.min(want, cands.length, Math.max(0, free.length - 1));
+      if (n < want) DB.resGap.push(`${d.slice(8)}/${d.slice(5, 7)} ${RANKS[rnk].label}`);
+      const res = new Set(cands.slice(0, n).map(p => p.id));
+      for (const p of free) { const code = res.has(p.id) ? 'RES' : 'OFF'; DB.acts.push({ id: uid(), pid: p.id, date: d, code, auto: true });
+        if (code === 'RES') resN[p.id]++; else { offN[p.id]++; lastOff[p.id] = k; if (must.has(p.id)) DB.offForced++; } } } }
+}
+
+/* move planned duties from the most-loaded to the least-loaded pilot while it narrows the gap and stays legal */
+function balance(R) {
+  const W = balWin(R.b); let moves = 0;
+  for (const rnk of ['CAPT', 'FO']) { const seat = RANKS[rnk].seat;
+    for (let it = 0; it < 300; it++) {
+      const list = all(), T = targets(rnk, W, list), ids = Object.keys(T).filter(id => inWin(pilot(id), R.a, R.b)); if (ids.length < 2) break;
+      const dD = {}, dN = {}; ids.forEach(id => { dD[id] = T[id].devD; dN[id] = T[id].devN; });
+      const rng = o => Math.max(...Object.values(o)) - Math.min(...Object.values(o));
+      const spread = () => rng(dD) + rng(dN);
+      const base = spread(); let best = null;
+      const mine = list.filter(x => x.d.type === 'planned' && inR(x, R.a, R.b) && x.d[seat] && dD[x.d[seat]] != null);
+      for (const x of mine) { const from = x.d[seat], d = x.r.dp.day, n = x.r.dp.night;
+        for (const c of rank({ ...x.d, [seat]: '' }, rnk, list.filter(y => y.d.id !== x.d.id))) { if (!c.ok || (c.over && (S().limitMode || 'fair') === 'warn') || c.p.id === from || dD[c.p.id] == null) continue;
+          dD[from] -= d; dD[c.p.id] += d; dN[from] -= n; dN[c.p.id] += n; const ns = spread(); dD[from] += d; dD[c.p.id] -= d; dN[from] += n; dN[c.p.id] -= n;
+          if (ns < base - 1 && (!best || ns < best.ns)) best = { d: x.d, to: c.p.id, ns }; } }
+      if (!best) for (const x of mine) for (const y of mine) { const A = x.d[seat], B = y.d[seat]; if (x === y || A === B) continue;
+        const ed = y.r.dp.day - x.r.dp.day, en = y.r.dp.night - x.r.dp.night; if (Math.abs(ed) + Math.abs(en) < 5) continue;
+        dD[A] += ed; dD[B] -= ed; dN[A] += en; dN[B] -= en; const ns = spread(); dD[A] -= ed; dD[B] += ed; dN[A] -= en; dN[B] += en;
+        if (ns < base - 1 && (!best || ns < best.ns)) { x.d[seat] = B; y.d[seat] = A; const L2 = all();
+          const hardOnly = (S().limitMode || 'fair') !== 'block';
+          const legal = [A, B].every(pid => !checks(pid, L2).some(c => c.lvl === 'e' && !(hardOnly && c.msg.includes(' / '))) && !blockAct(pid, (pid === A ? y : x).d.date));
+          x.d[seat] = A; y.d[seat] = B; if (legal) best = { swap: [x.d, y.d, A, B], ns }; } }
+      if (!best) break;
+      if (best.swap) { const [dx, dy, A, B] = best.swap; dx[seat] = B; dy[seat] = A; } else best.d[seat] = best.to; moves++; } }
+  return moves;
+}
+
+/* ===== FLIGHTS BOARD ===== */
+function ensureDuties(R) { let n = 0;
+  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440);
+    for (const pair of schedRot(d)) { const t = rotTpl(pair); if (!DB.duties.some(x => x.date === d && x.tpl === t.no)) { DB.duties.push(makeDuty(d, t)); n++; } } }
+  return n; }
+function loadSchedule() { const n = ensureDuties(periodRange()); save(); $('fltOut').innerHTML = `<b>${n}</b> flights added from the schedule.`; render(); }
+function renderBoard() {
+  const R = periodRange(), list = all().filter(x => inR(x, R.a, R.b));
+  if (!list.length) { $('board').innerHTML = '<p class="small">No flights yet in this period. Press “Load flights from schedule”.</p>'; return; }
+  const opt = (rnk, v) => '<option value=""></option>' + DB.pilots.filter(p => p.rank === rnk && (p.active || p.id === v)).map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${p.code}</option>`).join('');
+  const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  let h = `<table class="sectors" style="font-size:13px"><tr><th>Date</th><th>No</th><th>FLT</th><th>Route</th><th>STD</th><th>STA</th><th>Chks off</th><th>T/O</th><th>Land</th><th>Chks on</th><th>Block</th><th>Flight</th><th>CAPT</th><th>F/O</th><th>U/FO</th><th>DP · day / night</th><th></th></tr>`;
+  let lastDate = '';
+  for (const x of list) { const n = x.r.sectors.length, d = x.d, act = d.type === 'actual';
+    x.r.sectors.forEach((sc, j) => { const raw = d.sectors[j] || {};
+      const inp = k => `<td><input class="t bin" data-id="${d.id}" data-j="${j}" data-k="${k}" value="${raw[k] || ''}" placeholder="—" inputmode="numeric"></td>`;
+      const newDay = j === 0 && d.date !== lastDate;
+      h += `<tr style="${newDay ? 'border-top:2px solid #b9ae9c' : ''}">`;
+      if (j === 0) { h += `<td rowspan="${n}">${newDay ? `<b>${d.date.slice(8)}/${d.date.slice(5, 7)}</b> ${DOW[new Date(d.date + 'T00:00:00Z').getUTCDay()]}` : ''}</td><td rowspan="${n}"><b>${dutyLabel(x)}</b></td>`; lastDate = d.date; }
+      h += `<td>${sc.flt || ''}</td><td>${sc.from || ''}-${sc.to_ || ''}</td><td>${raw.std || ''}</td><td>${raw.sta || ''}</td>${inp('off')}${inp('to')}${inp('land')}${inp('on')}`;
+      h += `<td class="n">${act ? `<b>${H(sc.block.total)}</b>` : `<span class="small">${H(sc.block.total)}</span>`}</td><td class="n">${act && sc.to != null && sc.land != null ? H(sc.flight.total) : ''}</td>`;
+      if (j === 0) h += ['CAPT', 'FO', 'UFO'].map(rk => `<td rowspan="${n}"><select class="bsel" data-id="${d.id}" data-seat="${RANKS[rk].seat}">${opt(rk, d[RANKS[rk].seat])}</select></td>`).join('') +
+        `<td rowspan="${n}" class="n"><b>${H(x.r.dp.total)}</b><br><span class="d">${H(x.r.dp.day)}</span> / <span class="nt">${H(x.r.dp.night)}</span></td><td rowspan="${n}"><span class="tag ${act ? 'ac' : 'pl'}">${act ? 'Flown' : 'Planned'}</span><br><button class="b" style="padding:2px 8px;margin-top:3px" onclick="openDuty('${d.id}')">Open</button></td>`;
+      h += '</tr>'; }); }
+  $('board').innerHTML = h + '</table>';
+}
+$('board').addEventListener('change', e => { const t = e.target, d = DB.duties.find(x => x.id === t.dataset.id); if (!d) return;
+  setTimeout(() => {
+    const ae = document.activeElement, fk = ae && ae.dataset && ae.dataset.id ? { ...ae.dataset } : null;
+    if (t.classList.contains('bsel')) d[t.dataset.seat] = t.value;
+    else { const v = Core.parseHM(t.value); d.sectors[+t.dataset.j][t.dataset.k] = v == null ? '' : H(v);
+      d.type = d.sectors.filter(sc => sc.flt || sc.std).every(sc => sc.off && sc.on) ? 'actual' : 'planned'; }
+    save(); renderBoard();
+    if (fk) { const el = [...document.querySelectorAll('#board input,#board select')].find(el => Object.keys(fk).every(k => el.dataset[k] === fk[k])); if (el) el.focus(); }
+  }, 0); });
+/* read the Daily Rotation saved by CWN-JL (same GitHub site → same browser storage) */
+function importDR() {
+  let saved = []; try { saved = JSON.parse(localStorage.getItem('dr_saved') || '[]'); } catch (e) {}
+  if (!saved.length) { $('fltOut').innerHTML = '<span class="tag w">Nothing found</span> No saved Daily Rotation in this browser. Save the day in CWN-JL → Daily Rotation first (same browser, same GitHub site). CWN-JL keeps only the last 3 days.'; return; }
+  const log = []; let n = 0;
+  for (const day of saved) for (const g of day.groups || []) {
+    const no = ((g.legs || [])[0] || {}).fl ? g.legs[0].fl.replace(/\D/g, '') : ''; if (!no) continue;
+    let d = DB.duties.find(x => x.date === day.date && x.tpl === no);
+    if (!d) { const t = tplFor(no, day.date) || { no, sectors: [] }; d = makeDuty(day.date, t); DB.duties.push(d); }
+    g.legs.forEach((l, j) => { d.sectors[j] = d.sectors[j] || {}; Object.assign(d.sectors[j], { flt: 'CWN' + (l.fl || '').replace(/\D/g, ''), from: l.fr, to_: l.to, std: l.dep, sta: l.arr }); });
+    for (const k of ['cpt', 'fo']) if (g[k]) { const p = DB.pilots.find(p => p.code === g[k]);
+      if (p) d[RANKS[p.rank].seat] = p.id; else log.push(`${day.date} ${no}: code ${g[k]} not in pilots`); }
+    n++; }
+  save(); $('fltOut').innerHTML = `<b>${n}</b> flights updated from Daily Rotation.` + (log.length ? `<ul class="warnlist">${log.map(m => `<li>${m}</li>`).join('')}</ul>` : ''); render();
+}
+
+/* ===== JOURNEY LOG SCANNER (photo → AI → review → confirm) ===== */
+const AIKEY = 'cwn_rst_ai';
+const aiCfg = () => { try { return { provider: 'gemini', model: '', key: '', ...JSON.parse(localStorage.getItem(AIKEY) || '{}') }; } catch (e) { return { provider: 'gemini', model: '', key: '' }; } };
+const AI_DEF = { gemini: 'gemini-3.8-flash', claude: 'claude-sonnet-5-5' };
+function fillAI() { const c = aiCfg(); $('ai_provider').value = c.provider; $('ai_model').value = c.model || AI_DEF[c.provider]; $('ai_key').value = c.key ? '••••••••' + c.key.slice(-4) : ''; }
+function saveAI() { const c = aiCfg(), k = $('ai_key').value.trim();
+  const n = { provider: $('ai_provider').value, model: $('ai_model').value.trim() || AI_DEF[$('ai_provider').value], key: k.startsWith('••') ? c.key : k };
+  localStorage.setItem(AIKEY, JSON.stringify(n)); fillAI(); alert('Scanner settings saved on this device'); }
+$('ai_provider') && ($('ai_provider').onchange = () => { $('ai_model').value = AI_DEF[$('ai_provider').value]; });
+
+const SCAN_PROMPT = `You are reading a photo of a handwritten airline JOURNEY LOG (Crown Airlines, form CWN/FO/F01).
+All times on the form are UTC, written HH:MM. Read carefully, digit by digit. If a value is empty or unreadable use null — never guess.
+Return ONLY this JSON (no markdown):
+{"date":"YYYY-MM-DD","ac_type":"","reg":"","tfl_page":"",
+ "sectors":[{"flt":"CWN750","from":"MJI","to":"IST","std":"06:15","sta":"09:45","off":"06:11","takeoff":"06:26","land":"09:27","on":"09:45","block":"03:34","flight":"03:01"}],
+ "crew":{"capt":{"name":"","code":"","id":""},"fo":{"name":"","code":"","id":""}},
+ "totals":{"block":"","flight":"","day_block":"","day_flight":"","night_block":"","night_flight":""},
+ "fdp_start":"HH:MM","fdp_end":"HH:MM","remarks":""}
+Rules: sectors in order 1..5, only filled rows. "off" = CHKS/OFF, "takeoff" = TAKE/OFF, "land" = LAND, "on" = CHKS/ON.
+Date on the form is DD/MM/YYYY — convert to YYYY-MM-DD. Crew codes are the 3-letter CODE column (e.g. DAW, AAI).`;
+
+async function imgToB64(file) {
+  const url = URL.createObjectURL(file); const img = new Image(); img.src = url; await img.decode();
+  const k = Math.min(1, 1800 / Math.max(img.width, img.height)); const c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url); return c.toDataURL('image/jpeg', 0.9);
+}
+async function aiRead(dataUrl) {
+  const c = aiCfg(); if (!c.key) throw new Error('Add the AI key first: Settings → Journey log scanner');
+  const b64 = dataUrl.split(',')[1]; let txt;
+  if (c.provider === 'claude') {
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: c.model, max_tokens: 2000, messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b64 } }, { type: 'text', text: SCAN_PROMPT }] }] }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status); txt = j.content.map(x => x.text || '').join('');
+  } else {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${c.model}:generateContent?key=${encodeURIComponent(c.key)}`, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: SCAN_PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: b64 } }] }], generationConfig: { temperature: 0, responseMimeType: 'application/json' } }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status); txt = j.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
+  }
+  const m = txt.match(/\{[\s\S]*\}/); if (!m) throw new Error('Could not read the form. Try a clearer, straight photo.');
+  return JSON.parse(m[0]);
+}
+let scan = null;
+async function scanFile(inp) {
+  const f = inp.files[0]; inp.value = ''; if (!f) return;
+  $('sm').classList.add('on'); $('smBody').innerHTML = '<p>Reading the journey log… <span class="small">(5–20 seconds)</span></p>'; $('smImg').src = '';
+  try { const url = await imgToB64(f); $('smImg').src = url; const j = await aiRead(url); scanReview(j); }
+  catch (e) { $('smBody').innerHTML = `<p><span class="tag e">Error</span> ${String(e.message || e)}</p>`; }
+}
+function scanReview(j) {
+  const secs = (j.sectors || []).filter(s => s && (s.flt || s.std || s.off)).map(s => ({ flt: (s.flt || '').toUpperCase().replace(/\s/g, ''), from: s.from || '', to_: s.to || '', std: s.std || '', sta: s.sta || '', off: s.off || '', to: s.takeoff || '', land: s.land || '', on: s.on || '', wBlock: s.block || '', wFlight: s.flight || '' }));
+  const no = secs[0] ? secs[0].flt.replace(/\D/g, '') : '';
+  const code = c => (c && c.code || '').toUpperCase().trim();
+  const byCode = (c, ranks) => { const k = code(c); return DB.pilots.find(p => p.code === k && ranks.includes(p.rank)) || DB.pilots.find(p => p.code === k); };
+  const cp = byCode(j.crew?.capt, ['CAPT']), fo = byCode(j.crew?.fo, ['FO', 'UFO']);
+  scan = { date: j.date || '', no, reg: j.reg || '', ac: j.ac_type || '', tfl: j.tfl_page || '', secs, capt: cp?.id || '', fo: fo?.id || '', foSeat: fo && fo.rank === 'UFO' ? 'ut' : 'fo',
+    raw: { capt: code(j.crew?.capt), fo: code(j.crew?.fo) }, totals: j.totals || {} };
+  drawScan();
+}
+function drawScan() {
+  const s = scan; const T = ['std', 'sta', 'off', 'to', 'land', 'on'];
+  const r = C({ type: 'actual', date: s.date, sectors: s.secs });
+  const ex = DB.duties.find(d => d.date === s.date && d.tpl === s.no);
+  const opt = (rk, v) => '<option value=""></option>' + DB.pilots.filter(p => rk.includes(p.rank)).map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${p.code}${p.name ? ' — ' + p.name : ''}</option>`).join('');
+  const chk = (calc, wr) => { const w = Core.parseHM(wr); if (w == null || calc == null) return ''; return Math.abs(w - calc) <= 1 ? ' <span class="tag ac">✓</span>' : ` <span class="tag e">paper ${wr}</span>`; };
+  $('smBody').innerHTML = `
+    <div class="row"><label>Date <input type="date" id="scDate" value="${s.date}"></label><label>REG <input class="s" id="scReg" value="${s.reg}"></label><label>TFL <input class="s" id="scTfl" value="${s.tfl}"></label>
+      <span class="small">${ex ? `Will update roster duty <b>${s.no}</b> of ${s.date}` : `<span class="tag w">New duty</span> ${s.no || '?'} is not in the roster for this date — it will be added`}</span></div>
+    <table class="sectors" style="margin-top:8px"><tr><th>FLT</th><th>From</th><th>To</th><th>STD</th><th>STA</th><th>Chks off</th><th>T/O</th><th>Land</th><th>Chks on</th><th>Block</th><th>Flight</th></tr>
+    ${s.secs.map((x, i) => `<tr><td><input class="s sc" data-i="${i}" data-k="flt" value="${x.flt}"></td><td><input class="s sc" data-i="${i}" data-k="from" value="${x.from}" style="width:56px"></td><td><input class="s sc" data-i="${i}" data-k="to_" value="${x.to_}" style="width:56px"></td>` +
+      T.map(k => `<td><input class="t sc" data-i="${i}" data-k="${k}" value="${x[k] || ''}" style="${x[k] ? '' : 'background:#fbe1de'}"></td>`).join('') +
+      `<td class="n">${r && r.sectors[i] ? H(r.sectors[i].block.total) + chk(r.sectors[i].block.total, x.wBlock) : ''}</td><td class="n">${r && r.sectors[i] ? H(r.sectors[i].flight.total) + chk(r.sectors[i].flight.total, x.wFlight) : ''}</td></tr>`).join('')}</table>
+    <div class="row" style="margin-top:8px"><label>CAPT <select id="scCapt">${opt(['CAPT'], s.capt)}</select></label>${s.capt ? '' : `<span class="tag w">read “${s.raw.capt || '?'}”</span>`}
+      <label>F/O <select id="scFo">${opt(['FO', 'UFO'], s.fo)}</select></label>${s.fo ? '' : `<span class="tag w">read “${s.raw.fo || '?'}”</span>`}</div>
+    ${r ? `<div class="calc"><div><span class="small">Block</span><br><b>${H(r.block.total)}</b>${chk(r.block.total, s.totals.block)}<br><span class="d">D ${H(r.block.day)}</span> · <span class="nt">N ${H(r.block.night)}</span></div>
+      <div><span class="small">Flight</span><br><b>${H(r.flight.total)}</b>${chk(r.flight.total, s.totals.flight)}<br><span class="d">D ${H(r.flight.day)}</span> · <span class="nt">N ${H(r.flight.night)}</span></div>
+      <div><span class="small">DP (report ${CL(r.report)}Z)</span><br><b>${H(r.dp.total)}</b><br><span class="d">D ${H(r.dp.day)}</span> · <span class="nt">N ${H(r.dp.night)}</span></div></div>` : ''}
+    <p class="small">Check every time against the photo. Red boxes = not read. A red “paper” tag = the block/flight written on the paper is different from the calculated one — usually a misread digit.</p>`;
+  document.querySelectorAll('#smBody .sc').forEach(el => el.onchange = () => { const v = el.classList.contains('t') ? (Core.parseHM(el.value) == null ? '' : H(Core.parseHM(el.value))) : el.value.toUpperCase();
+    scan.secs[+el.dataset.i][el.dataset.k] = v; if (el.dataset.k === 'flt' && +el.dataset.i === 0) scan.no = v.replace(/\D/g, ''); keepScan(); drawScan(); });
+  ['scDate', 'scReg', 'scTfl', 'scCapt', 'scFo'].forEach(id => $(id).onchange = () => { keepScan(); drawScan(); });
+}
+function keepScan() { scan.date = $('scDate').value; scan.reg = $('scReg').value.toUpperCase(); scan.tfl = $('scTfl').value; scan.capt = $('scCapt').value; scan.fo = $('scFo').value;
+  const p = pilot(scan.fo); scan.foSeat = p && p.rank === 'UFO' ? 'ut' : 'fo'; }
+function confirmScan() {
+  keepScan(); const s = scan; if (!s.date) return alert('Date missing');
+  if (s.secs.some(x => !x.off || !x.on)) if (!confirm('Some chocks off/on are empty. Save anyway?')) return;
+  let d = DB.duties.find(x => x.date === s.date && x.tpl === s.no);
+  if (!d) { d = makeDuty(s.date, tplFor(s.no, s.date) || { no: s.no, sectors: [] }); DB.duties.push(d); }
+  d.sectors = s.secs.map(x => ({ flt: x.flt, from: x.from, to_: x.to_, std: x.std || (d.sectors.find(y => y.flt === x.flt) || {}).std || '', sta: x.sta || (d.sectors.find(y => y.flt === x.flt) || {}).sta || '', off: x.off, to: x.to, land: x.land, on: x.on }));
+  d.type = 'actual'; d.reg = s.reg; d.ac = s.ac || d.ac; d.tfl = s.tfl; if (s.capt) d.capt = s.capt; if (s.fo) d[s.foSeat] = s.fo;
+  save(); $('sm').classList.remove('on'); $('fltOut').innerHTML = `<span class="tag ac">Saved</span> Journey log ${s.no} of ${s.date} confirmed.`; render();
+}
+
+/* ===== DASHBOARD ===== */
+function balanceTable(rnk, R, list) {
+  const W = balWin(R.b), T = targets(rnk, W, list), ps = DB.pilots.filter(p => p.rank === rnk && T[p.id]);
+  if (!ps.length) return '<p class="small">No active pilots.</p>';
+  const sg = v => `<span style="color:${Math.abs(v) <= 60 ? 'var(--ok)' : v > 0 ? 'var(--bad)' : 'var(--warn)'}">${v >= 0 ? '+' : ''}${H(v)}</span>`;
+  return `<table><tr><th>Pilot</th><th class="n">Duties (period)</th><th class="n">Avail. days</th><th class="n">DAY done</th><th class="n">DAY fair share</th><th class="n">DAY ±</th><th class="n">NIGHT done</th><th class="n">NIGHT fair share</th><th class="n">NIGHT ±</th><th>Day / night</th></tr>` +
+    ps.map(p => { const t = T[p.id], pst = stats(p.id, R.a, R.b, list), tot = t.d + t.n;
+      return `<tr><td><a href="#" onclick="openFile('${p.id}');return false"><b>${p.code}</b></a> <span class="small">${p.name}</span></td><td class="n">${pst.n}</td><td class="n">${t.av}</td>
+      <td class="n d">${H(t.d)}</td><td class="n small">${H(t.td)}</td><td class="n">${sg(t.devD)}</td>
+      <td class="n nt">${H(t.n)}</td><td class="n small">${H(t.tn)}</td><td class="n">${sg(t.devN)}</td>
+      <td><div class="bar" style="width:160px"><i class="bd" style="width:${tot ? t.d / tot * 100 : 0}%"></i><i class="bn" style="width:${tot ? t.n / tot * 100 : 0}%"></i></div></td></tr>`; }).join('') +
+    `</table><p class="small">Duty hours (DP) from ${Core.dateOf(W.a)} to ${Core.dateOf(W.b - 1440)}. Fair share = the rank average per available day × his available days (A/L, sick and training days are not counted against him). <b>−</b> = he is owed hours → he gets the next duties of that kind, also in the next roster. <b>+</b> = he has more than his share.</p>`;
+}
+function dayCard(d, label) {
+  const list = all(), xs = list.filter(x => x.d.date === d), DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], sn = Core.sun(d, S().lat, S().lon);
+  const codeOf = c => DB.pilots.filter(p => { const a = act(p.id, d); return a && a.code === c; }).map(p => p.code);
+  const res = codeOf('RES'), off = codeOf('OFF'), lv = [...codeOf('AL'), ...codeOf('SICK'), ...codeOf('TRG')];
+  return `<div class="card"><div class="row"><h2 style="margin:0">${label} · ${d.slice(8)}/${d.slice(5, 7)} ${DOW[new Date(d + 'T00:00:00Z').getUTCDay()]}</h2><span class="grow"></span><span class="small">☀ ${H(sn.rise)}Z · ☾ ${H(sn.set)}Z</span></div>
+    <div style="margin-top:10px">${xs.length ? xs.map(x => `<div class="fl"><div class="row"><b style="font-size:16px">${dutyLabel(x)}</b><span>${[x.r.sectors[0].from, ...x.r.sectors.map(s => s.to_)].filter(Boolean).join('–')}</span><span class="grow"></span>
+      <span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${x.d.type === 'actual' ? 'Flown' : 'Planned'}</span></div>
+      <div class="row small" style="margin-top:4px"><span>Report <b>${CL(x.r.report)}Z</b></span><span>STD ${x.r.sectors[0].std != null ? CL(x.r.sectors[0].std) : '—'}Z</span><span>DP <b>${H(x.r.dp.total)}</b> <span class="d">☀${H(x.r.dp.day)}</span> <span class="nt">☾${H(x.r.dp.night)}</span></span></div>
+      <div class="row" style="margin-top:4px"><span class="tag CAPT">CAPT ${pilot(x.d.capt)?.code || '—'}</span><span class="tag FO">F/O ${pilot(x.d.fo)?.code || '—'}</span>${x.d.ut ? `<span class="tag UFO">U/FO ${pilot(x.d.ut)?.code}</span>` : ''}</div></div>`).join('') : '<p class="small">No flights.</p>'}</div>
+    <div class="row small"><span><b style="background:var(--RES);padding:1px 6px;border-radius:4px">RES</b> ${res.join(', ') || '—'}</span><span><b style="background:var(--OFF);color:#fff;padding:1px 6px;border-radius:4px">OFF</b> ${off.join(', ') || '—'}</span>${lv.length ? `<span><b style="background:var(--AL);padding:1px 6px;border-radius:4px">LEAVE</b> ${lv.join(', ')}</span>` : ''}</div></div>`;
+}
+function renderDash() {
+  { const t = new Date().toISOString().slice(0, 10), tm = Core.dateOf(Core.dayStart(t) + 1440); $('todayBox').innerHTML = dayCard(t, 'Today') + dayCard(tm, 'Tomorrow'); }
+  const R = periodRange(), list = all(), m = list.filter(x => inR(x, R.a, R.b));
+  const sum = k => m.reduce((a, x) => a + x.r[k].total, 0), sumN = k => m.reduce((a, x) => a + x.r[k].night, 0);
+  $('kpis').innerHTML = [['Duties in period', m.length, `${m.filter(x => x.d.type === 'actual').length} flown · ${m.filter(x => x.d.type === 'planned').length} planned`],
+    ['Block hours', H(sum('block')), `night ${H(sumN('block'))}`], ['Duty hours (per crew)', H(sum('dp')), `night ${H(sumN('dp'))}`],
+    ['Active pilots', DB.pilots.filter(p => p.active).length, Object.keys(RANKS).map(k => `${DB.pilots.filter(p => p.active && p.rank === k).length} ${RANKS[k].label}`).join(' · ')]]
+    .map(([a, b, c]) => `<div class="kpi"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
+  for (const k of Object.keys(RANKS)) $('tbl' + k).innerHTML = balanceTable(k, R, list);
+  const al = [];
+  for (const p of DB.pilots) for (const c of checks(p.id, list)) { const x = list.find(y => y.d.id === c.id); if (x && inR(x, R.a, R.b)) al.push(`<li><span class="tag ${c.lvl}">${c.lvl === 'e' ? (c.msg.includes(' / ') ? '⚠ OVER LIMIT' : 'Over') : 'Near'}</span> <b>${p.code}</b> ${c.msg}</li>`); }
+  for (const x of m) { if (!x.d.capt) al.push(`<li><span class="tag w">Crew</span> ${x.d.date} ${dutyLabel(x)}: no CAPT</li>`); if (!x.d.fo) al.push(`<li><span class="tag w">Crew</span> ${x.d.date} ${dutyLabel(x)}: no F/O</li>`); }
+  if ((DB.resGap || []).length) al.push(`<li><span class="tag w">Reserve</span> no reserve on ${DB.resGap.length} day(s) — the free pilot needed his OFF: ${DB.resGap.join(', ')}</li>`);
+  $('alerts').innerHTML = al.join('') || '<li class="small">No alerts in this period.</li>';
+}
+function renderDuties() {
+  const R = periodRange(), m = all().filter(x => inR(x, R.a, R.b));
+  $('dutyList').innerHTML = m.length ? `<table><tr><th>Date</th><th>Status</th><th>No</th><th>Sectors</th><th>CAPT</th><th>F/O</th><th>U/FO</th><th class="n">Report</th><th class="n">Block D/N</th><th class="n">FDP</th><th class="n">DP</th><th class="n">DP night</th><th></th></tr>` +
+    m.map(x => `<tr><td>${x.d.date}</td><td><span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${x.d.type === 'actual' ? 'Flown' : 'Planned'}</span></td><td><b>${dutyLabel(x)}</b></td>
+      <td>${x.r.sectors.map(s => `${s.flt} ${s.from || ''}-${s.to_ || ''}`).join(' / ')}</td><td>${pilot(x.d.capt)?.code || '<span class="tag w">—</span>'}</td><td>${pilot(x.d.fo)?.code || '<span class="tag w">—</span>'}</td><td>${pilot(x.d.ut)?.code || ''}</td>
+      <td class="n">${CL(x.r.report)}</td><td class="n"><span class="d">${H(x.r.block.day)}</span> / <span class="nt">${H(x.r.block.night)}</span></td><td class="n">${H(x.r.fdp)}</td><td class="n">${H(x.r.dp.total)}</td><td class="n nt">${H(x.r.dp.night)}</td>
+      <td><button class="b" onclick="openDuty('${x.d.id}')">Open</button></td></tr>`).join('') + '</table>' : '<p class="small">No duties in this period. Use “Plan period”.</p>';
+}
+
+/* ===== LIVE LINK TO CWN-JL (Crown Journey Log) =====
+   The roster reads the flight schedule and the crew list straight from the CWN-JL page on the same GitHub site,
+   so any change made there (new schedule version, new pilot, pilot on leave) shows here too.
+   If CWN-JL can't be reached, the copy built into this file (or the last one read) is used. */
+let JL = { src: 'built-in copy', at: '', crew: null };
+function jlParse(html) {
+  const cut = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error('part not found: ' + a); return html.slice(i, j); };
+  const sched = new Function(cut("const L=(n,f,t,d,a,b)", "const DAYS=") + ';return {R, SCHED, schedFor};')();
+  const lists = new Function(cut("const CPT_LIST=", "const CC_LIST=") + ';return {CPT_LIST, FO_LIST};')();
+  let active = [];
+  try { const i = html.indexOf('const PK_DB=['), j = html.indexOf('];', i); const arr = new Function('return ' + html.slice(i + 12, j + 1))();
+    active = arr.filter(p => ['قائد طائرة', 'مدرب', 'مُتدرب', 'مساعد طيار'].includes(p.role)).map(p => p.code); } catch (e) {}
+  return { sched, lists, active };
+}
+function jlApply(P, src) {
+  if (P.sched && typeof P.sched.schedFor === 'function') { window.schedFor = P.sched.schedFor; }
+  /* crew list: JL base lists + JL registry edits saved in this browser (crew_db_v1) */
+  const base = [...P.lists.CPT_LIST.map(r => ({ en: r[0], code: r[1], id: r[2], rank: 'CPT' })), ...P.lists.FO_LIST.map(r => ({ en: r[0], code: r[1], id: r[2], rank: 'F/O' }))]
+    .filter(r => r.code !== 'ENG').map(r => ({ ...r, key: `${r.rank}|${r.code}|${r.en}`, status: P.active.includes(r.code) ? 'active' : 'leave' }));
+  try { const v = JSON.parse(localStorage.getItem('crew_db_v1') || 'null');
+    if (v) { base.forEach(r => { if (v.edits && v.edits[r.key]) Object.assign(r, v.edits[r.key]); });
+      (v.added || []).filter(r => r.rank === 'CPT' || r.rank === 'F/O').forEach(r => base.push({ ...r })); } } catch (e) {}
+  JL.crew = base.filter(r => r.rank === 'CPT' || r.rank === 'F/O'); JL.src = src;
+}
+async function jlLoad(quiet) {
+  const tries = ['../cwn-jl/', '../CWN-JL/', '/cwn-jl/', '/CWN-JL/'];
+  for (const u of tries) {
+    try { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) continue; const html = await r.text(); if (!html.includes('schedFor')) continue;
+      const P = jlParse(html); jlApply(P, 'live from CWN-JL'); JL.at = new Date().toISOString().slice(0, 16).replace('T', ' ') + 'Z';
+      try { localStorage.setItem('cwn_rst_jlcache', JSON.stringify({ html: html.slice(html.indexOf('const L=(n,f,t,d,a,b)'), html.indexOf('const DAYS=') + 11) + '\n' + html.slice(html.indexOf('const CPT_LIST='), html.indexOf('const CC_LIST=') + 14), active: P.active, at: JL.at })); } catch (e) {}
+      if (!quiet) render(); return true; } catch (e) {}
+  }
+  try { const c = JSON.parse(localStorage.getItem('cwn_rst_jlcache') || 'null');
+    if (c) { const P = jlParse(c.html); P.active = c.active || []; jlApply(P, 'last copy read from CWN-JL'); JL.at = c.at; if (!quiet) render(); return false; } } catch (e) {}
+  jlApply({ sched: null, lists: { CPT_LIST, FO_LIST }, active: [] }, 'built-in copy (VER 1.1.2)');
+  if (!quiet) render(); return false;
+}
+/* bring pilots in line with the CWN-JL crew list */
+function jlSyncPilots() {
+  if (!JL.crew) return alert('CWN-JL crew list not loaded');
+  let added = 0, upd = 0;
+  for (const r of JL.crew) { let p = DB.pilots.find(x => x.code === r.code);
+    if (!p) { DB.pilots.push({ id: uid(), code: r.code, name: r.en || '', staffId: r.id || '', rank: r.rank === 'CPT' ? 'CAPT' : (/^T/.test(r.id || '') ? 'UFO' : 'FO'), active: false }); added++; }
+    else { if (r.en && p.name !== r.en) { p.name = r.en; upd++; } if (r.id && !p.staffId) { p.staffId = r.id; upd++; } } }
+  save(); render(); alert(`${added} pilots added (off roster), ${upd} names/IDs updated from CWN-JL.`);
+}
+function jlUseActive() {
+  if (!JL.crew) return; const act = new Set(JL.crew.filter(r => r.status === 'active').map(r => r.code));
+  if (!act.size) return alert('CWN-JL gives no "active" list here.');
+  if (!confirm(`Put on roster only the ${act.size} cockpit crew marked active in CWN-JL:\n${[...act].join(', ')}\n\nOthers go off roster.`)) return;
+  jlSyncPilots(); DB.pilots.forEach(p => { if (p.rank !== 'UFO') p.active = act.has(p.code); }); save(); render();
+}
+/* schedule view */
+function renderSched() {
+  const R = periodRange(), DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  let h = `<p class="small">Source: <b>${JL.src}</b>${JL.at ? ' · ' + JL.at : ''}. Winter schedule W26/27 VER 1.1.1 until 14 DEC 2026, VER 1.1.2 from 15 DEC 2026, valid to 27 MAR 2027. All times UTC.</p>
+    <table class="sectors" style="font-size:13px"><tr><th>Date</th><th>Day</th><th>No</th><th>Sectors (STD–STA)</th><th>Block</th><th>Report</th><th>Off duty</th><th>DP</th><th>DP day</th><th>DP night</th><th></th></tr>`;
+  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440), rots = schedRot(d), sn = Core.sun(d, S().lat, S().lon);
+    rots.forEach((p, j) => { const t = rotTpl(p), r = C({ type: 'planned', date: d, sectors: t.sectors });
+      h += `<tr style="${j === 0 ? 'border-top:2px solid #b9ae9c' : ''}">${j === 0 ? `<td rowspan="${rots.length}"><b>${d.slice(8)}/${d.slice(5, 7)}</b><br><span class="small">☀ ${H(sn.rise)}–${H(sn.set)}Z</span></td><td rowspan="${rots.length}">${DOW[new Date(d + 'T00:00:00Z').getUTCDay()]}</td>` : ''}
+        <td><b>${t.no}</b></td><td>${p.map(l => `${l.n} ${l.f}-${l.t} ${l.d}–${l.a}`).join('<br>')}</td><td class="n">${r ? H(r.block.total) : ''}</td>
+        <td class="n">${r ? CL(r.report) : ''}</td><td class="n">${r ? CL(r.dpEnd) : ''}</td><td class="n"><b>${r ? H(r.dp.total) : ''}</b></td><td class="n d">${r ? H(r.dp.day) : ''}</td><td class="n nt">${r ? H(r.dp.night) : ''}</td>
+        <td>${r && r.dp.night * 2 > r.dp.total ? '☾ night' : '☀ day'}</td></tr>`; });
+    if (!rots.length) h += `<tr><td>${d}</td><td colspan="10" class="small">no scheduled flights</td></tr>`; }
+  $('schedOut').innerHTML = h + '</table>';
+}
+
+/* ===== PILOT FILE ===== */
+let fileId = null, fileScope = 'period';
+function openFile(id) { fileId = id; show('file'); }
+$('fSearch').onchange = () => { const v = $('fSearch').value.trim().toUpperCase(); const p = DB.pilots.find(p => p.code === v || p.name === v || `${p.code} — ${p.name}` === v || (p.name && p.name.includes(v)));
+  if (p) { fileId = p.id; renderFile(); } };
+$('fScope').onclick = e => { if (e.target.dataset.s) { fileScope = e.target.dataset.s; document.querySelectorAll('#fScope button').forEach(b => b.classList.toggle('on', b === e.target)); renderFile(); } };
+function scopeRange() { const R = periodRange(); if (fileScope === 'period') return { a: R.a, b: R.b, name: periodName($('period').value) };
+  if (fileScope === 'month') return { a: R.mA, b: R.mB, name: `${MON[R.M - 1]} ${R.Y}` };
+  return { a: Date.UTC(R.Y, 0, 1) / 60000, b: Date.UTC(R.Y + 1, 0, 1) / 60000, name: `${R.Y}` }; }
+function renderFile() {
+  $('fList').innerHTML = DB.pilots.map(p => `<option value="${p.code} — ${p.name}">`).join('');
+  const p = pilot(fileId) || DB.pilots.find(x => x.active); if (!p) { $('fileOut').innerHTML = ''; return; } fileId = p.id; $('fSearch').value = `${p.code} — ${p.name}`;
+  const W = scopeRange(), list = all(), mine = pilotDuties(p.id, list).filter(x => inR(x, W.a, W.b));
+  const st = stats(p.id, W.a, W.b, list);
+  const days = new Set(mine.map(x => x.d.date)).size;
+  const dayD = mine.filter(x => x.r.dp.night * 2 <= x.r.dp.total).length, nightD = mine.length - dayD;
+  const codes = DB.acts.filter(a => a.pid === p.id && Core.dayStart(a.date) >= W.a && Core.dayStart(a.date) < W.b);
+  const cnt = c => codes.filter(a => a.code === c).length;
+  const last = pilotDuties(p.id, list).filter(x => x.r.dpEnd <= Date.now() / 60000).pop();
+  const kp = (a, b, c) => `<div class="kpi"><span>${a}</span><b>${b}</b><span>${c || ''}</span></div>`;
+  const leaves = DB.acts.filter(a => a.pid === p.id && !a.auto && ['AL', 'TRG', 'SICK', 'OFF', 'RES', 'ECR'].includes(a.code)).sort((a, b) => a.date.localeCompare(b.date));
+  /* group consecutive manual codes into ranges */
+  const ranges = []; for (const a of leaves) { const r = ranges[ranges.length - 1];
+    if (r && r.code === a.code && Core.dayStart(a.date) - Core.dayStart(r.to) === 1440) r.to = a.date; else ranges.push({ code: a.code, from: a.date, to: a.date }); }
+  $('fileOut').innerHTML = `
+  <div class="card"><div class="row"><span class="tag ${p.rank}" style="font-size:13px">${RANKS[p.rank].label}</span><h2 style="margin:0">${p.code} — ${p.name || ''}</h2><span class="small">ID ${p.staffId || '—'}</span>${p.until ? `<span class="tag w">last day ${p.until}</span>` : ''}
+    <span class="grow"></span>${p.active ? '<span class="tag ac">On roster</span>' : '<span class="tag w">Off roster</span>'}</div>
+    <p class="small" style="margin:6px 0 0">${W.name} · last duty ended ${last ? Core.dateOf(last.r.dpEnd) + ' ' + CL(last.r.dpEnd) + 'Z' : '—'}</p></div>
+  <div class="kpis">
+    ${kp('Days worked', days, `${mine.length} duties · ${mine.reduce((a, x) => a + x.r.sectors.length, 0)} sectors`)}
+    ${kp('Day duties ☀', dayD, 'mostly in daylight')}${kp('Night duties ☾', nightD, 'more than half at night')}
+    ${kp('Duty hours (DP)', H(st.dpDay + st.dpNight), `<span class="d">D ${H(st.dpDay)}</span> · <span class="nt">N ${H(st.dpNight)}</span>`)}
+    ${kp('Block hours', H(st.blDay + st.blNight), `<span class="d">D ${H(st.blDay)}</span> · <span class="nt">N ${H(st.blNight)}</span>`)}
+    ${kp('Flight hours', H(st.flDay + st.flNight), `<span class="d">D ${H(st.flDay)}</span> · <span class="nt">N ${H(st.flNight)}</span>`)}
+    ${(() => { if (p.rank === 'UFO') return ''; const T = targets(p.rank, balWin(periodRange().b), list)[p.id]; if (!T) return ''; const f = v => `${v >= 0 ? '+' : ''}${H(v)}`;
+      return kp('Balance vs others', `<span class="d">${f(T.devD)}</span> / <span class="nt">${f(T.devN)}</span>`, 'day / night since ' + (S().balanceStart || '2026-12-15') + ' (− = owed)'); })()}
+    ${kp('OFF / RES', `${cnt('OFF')} / ${cnt('RES')}`, 'days')}${kp('Leave / Training', `${cnt('AL') + cnt('SICK')} / ${cnt('TRG')}`, 'A/L + sick / TRG days')}
+  </div>
+  <div class="card"><h2>Leave, training &amp; days off</h2>
+    <div class="row"><select id="lvCode"><option value="AL">Annual leave (A/L)</option><option value="SICK">Sick leave</option><option value="TRG">Training (TRG)</option><option value="OFF">Day off (OFF)</option><option value="RES">Reserve (RES)</option><option value="ECR">ECR flights</option></select>
+      <label>From <input type="date" id="lvFrom"></label><label>To <input type="date" id="lvTo"></label><button class="b p" onclick="addLeave()">Add</button></div>
+    <p class="small">Flights already planned for him on these days are given to another pilot automatically (fair pick). Flown duties are not changed.</p>
+    <div id="lvOut" class="small"></div>
+    ${ranges.length ? `<table style="max-width:620px"><tr><th>Type</th><th>From</th><th>To</th><th class="n">Days</th><th></th></tr>${ranges.map(r => `<tr><td><b>${CODES[r.code]}</b></td><td>${r.from}</td><td>${r.to}</td><td class="n">${(Core.dayStart(r.to) - Core.dayStart(r.from)) / 1440 + 1}</td><td><button class="b x" onclick="delLeave('${r.code}','${r.from}','${r.to}')">Remove</button></td></tr>`).join('')}</table>` : '<p class="small">No leave or codes entered.</p>'}
+  </div>
+  <div class="card"><h2>Duties — ${W.name}</h2>${mine.length ? `<table><tr><th>Date</th><th>No</th><th>Sectors</th><th>Seat</th><th class="n">Report</th><th class="n">Block</th><th class="n">DP</th><th class="n">DP day</th><th class="n">DP night</th><th></th></tr>` +
+    mine.map(x => `<tr><td>${x.d.date}</td><td><b>${dutyLabel(x)}</b></td><td>${x.r.sectors.map(s => `${s.from || ''}-${s.to_ || ''}`).join(' / ')}</td><td>${x.d.capt === p.id ? 'CAPT' : x.d.fo === p.id ? 'F/O' : 'U/FO'}</td>
+      <td class="n">${CL(x.r.report)}</td><td class="n">${H(x.r.block.total)}</td><td class="n"><b>${H(x.r.dp.total)}</b></td><td class="n d">${H(x.r.dp.day)}</td><td class="n nt">${H(x.r.dp.night)}</td>
+      <td>${x.r.dp.night * 2 > x.r.dp.total ? '☾' : '☀'} <span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${x.d.type === 'actual' ? 'Flown' : 'Planned'}</span></td></tr>`).join('') + '</table>' : '<p class="small">No duties.</p>'}</div>`;
+}
+function addLeave() {
+  const p = pilot(fileId), code = $('lvCode').value, f = $('lvFrom').value, t = $('lvTo').value || f; if (!f || t < f) return alert('Check the dates');
+  const a0 = Core.dayStart(f), a1 = Core.dayStart(t); const log = [];
+  for (let m = a0; m <= a1; m += 1440) { const d = Core.dateOf(m); DB.acts = DB.acts.filter(a => !(a.pid === p.id && a.date === d)); DB.acts.push({ id: uid(), pid: p.id, date: d, code }); }
+  if (code !== 'ECR') for (const x of all()) { if (x.d.type !== 'planned') continue; const m = Core.dayStart(x.d.date); if (m < a0 || m > a1) continue;
+    for (const k of SEATS) if (x.d[k] === p.id) { x.d[k] = ''; const rk = Object.keys(RANKS).find(r => RANKS[r].seat === k);
+      const c = rk !== 'UFO' && rank(x.d, rk, all().filter(y => y.d.id !== x.d.id)).find(c => c.ok);
+      if (c) { x.d[k] = c.p.id; log.push(`${x.d.date} ${dutyLabel(x)} → ${c.p.code}`); } else log.push(`${x.d.date} ${dutyLabel(x)} → <span class="tag w">no one available</span>`); } }
+  save(); renderFile(); if (log.length) $('lvOut').innerHTML = 'Flights moved: ' + log.join(' · ');
+}
+function delLeave(code, f, t) { const p = pilot(fileId); DB.acts = DB.acts.filter(a => !(a.pid === p.id && a.code === code && !a.auto && a.date >= f && a.date <= t)); save(); renderFile(); }
+
+/* ===== PILOTS ===== */
+function renderPilots() {
+  const order = { CAPT: 0, FO: 1, UFO: 2 };
+  $('pilotList').innerHTML = `<table><tr><th>#</th><th>Rank</th><th>Code</th><th>Name</th><th>ID</th><th>CWN-JL</th><th>Status</th><th>Last day (retire / leave)</th><th></th></tr>` +
+    DB.pilots.map((p, i) => ({ p, i })).sort((a, b) => order[a.p.rank] - order[b.p.rank] || a.i - b.i).map(({ p }) => `<tr><td><button class="b" onclick="movePilot('${p.id}',-1)">↑</button><button class="b" onclick="movePilot('${p.id}',1)">↓</button></td>
+      <td><select onchange="setRank('${p.id}',this.value)">${Object.keys(RANKS).map(k => `<option value="${k}" ${p.rank === k ? 'selected' : ''}>${RANKS[k].label}</option>`).join('')}</select></td>
+      <td><a href="#" onclick="openFile('${p.id}');return false" style="font-weight:700;color:var(--brand)">${p.code}</a></td><td><input value="${p.name || ''}" onchange="setP('${p.id}','name',this.value)" style="width:200px"></td><td><input class="s" value="${p.staffId || ''}" onchange="setP('${p.id}','staffId',this.value)"></td><td>${(() => { const r = JL.crew && JL.crew.find(x => x.code === p.code); return !r ? '<span class="small">not in list</span>' : r.status === 'active' ? '<span class="tag ac">active</span>' : r.status === 'retired' ? '<span class="tag e">retired</span>' : '<span class="tag w">leave</span>'; })()}</td>
+      <td>${p.active ? '<span class="tag ac">On roster</span>' : '<span class="tag w">Off roster</span>'}</td>
+      <td><input type="date" value="${p.until || ''}" onchange="setUntil('${p.id}',this.value)"></td>
+      <td><button class="b" onclick="togglePilot('${p.id}')">${p.active ? 'Take off roster' : 'Return to roster'}</button> <button class="b x" onclick="delPilot('${p.id}')">Delete</button></td></tr>`).join('') + '</table><p class="small">Order here = order on the roster form.</p>';
+}
+function addPilot() {
+  const name = $('pName').value.trim().toUpperCase(), code = $('pCode').value.trim().toUpperCase();
+  if (!code) return alert('Code is required'); if (DB.pilots.some(p => p.code === code)) return alert('Code already used');
+  DB.pilots.push({ id: uid(), name, code, staffId: $('pId').value.trim(), rank: $('pRank').value, active: true });
+  ['pName', 'pCode', 'pId'].forEach(i => $(i).value = ''); save(); render();
+}
+function setP(id, k, v) { pilot(id)[k] = k === 'name' ? v.toUpperCase() : v; save(); }
+function setRank(id, r) { pilot(id).rank = r; save(); render(); }
+function movePilot(id, dir) { const p = pilot(id); const same = DB.pilots.filter(x => x.rank === p.rank); const j = same.indexOf(p) + dir; if (j < 0 || j >= same.length) return;
+  const a = DB.pilots.indexOf(p), b = DB.pilots.indexOf(same[j]); [DB.pilots[a], DB.pilots[b]] = [DB.pilots[b], DB.pilots[a]]; save(); render(); }
+function setUntil(id, v) { const p = pilot(id); p.until = v || ''; const moved = [];
+  if (v) for (const x of all()) if (x.d.type === 'planned' && x.d.date > v) for (const k of SEATS) if (x.d[k] === id) { x.d[k] = ''; const rk = Object.keys(RANKS).find(r => RANKS[r].seat === k);
+    const c = rk !== 'UFO' && rank(x.d, rk, all().filter(y => y.d.id !== x.d.id)).find(c => c.ok); if (c) x.d[k] = c.p.id; moved.push(`${x.d.date} ${dutyLabel(x)} → ${c ? c.p.code : 'nobody'}`); }
+  DB.acts = DB.acts.filter(a => !(a.pid === id && v && a.date > v)); save(); render(); if (moved.length) alert(`${p.code}: ${moved.length} planned flights after ${v} given to others:\n` + moved.join('\n')); }
+function togglePilot(id) { const p = pilot(id); p.active = !p.active; save(); render(); }
+function delPilot(id) { const n = DB.duties.filter(d => SEATS.some(k => d[k] === id)).length;
+  if (!confirm(`Delete this pilot permanently?${n ? `\nHe appears in ${n} duties; they will show as unassigned.` : ''}`)) return;
+  DB.pilots = DB.pilots.filter(p => p.id !== id); DB.acts = DB.acts.filter(a => a.pid !== id); DB.duties.forEach(d => SEATS.forEach(k => { if (d[k] === id) d[k] = ''; })); save(); render(); }
+
+/* ===== SETTINGS ===== */
+const SF = ['limitMode', 'balanceStart', 'resMode', 'maxConsec', 'offEvery', 'resCAPT', 'resFO', 'reportCockpit', 'postFlight', 'apt', 'lat', 'lon', 'dp7', 'dp14', 'dp28', 'bl28', 'bl365', 'formHours'];
+function fillSettings() { fillAI(); const s = S(); SF.forEach(k => $('s_' + k).value = s[k]); $('s_minRestH').value = s.minRest / 60; sunLookup(); drawTpls(); }
+function saveSettings() { const s = S(); SF.forEach(k => { const v = $('s_' + k).value.trim(); s[k] = k === 'apt' ? v.toUpperCase() : ['formHours', 'resMode', 'balanceStart', 'limitMode'].includes(k) ? v : +v; });
+  s.minRest = Math.round(+$('s_minRestH').value * 60); save(); alert('Rules saved'); }
+function sunLookup() { const d = $('sunDate').value || new Date().toISOString().slice(0, 10); $('sunDate').value = d;
+  const s = S(), r = Core.sun(d, s.lat, s.lon); $('sunOut').innerHTML = `Sunrise <b>${H(r.rise)}Z</b> · Sunset <b>${H(r.set)}Z</b> · Daylight ${H(r.set - r.rise)}`; }
+$('sunDate').onchange = sunLookup;
+const TK = [['flt', 's'], ['from', 's'], ['to_', 's'], ['std', 't'], ['sta', 't']];
+function drawTpls() {
+  $('tplTable').innerHTML = `<table class="sectors" style="max-width:1100px"><tr><th>Roster No</th><th colspan="5">Sector 1 — FLT · From · To · STD · STA</th><th colspan="5">Sector 2 — FLT · From · To · STD · STA</th><th>DP</th><th></th></tr>` +
+    DB.tpls.map((t, i) => { const r = tplOK(t) ? C({ type: 'planned', date: new Date().toISOString().slice(0, 10), sectors: t.sectors }) : null;
+      return `<tr><td><input class="s" style="width:60px" data-ti="${i}" data-k="no" value="${t.no}"></td>` +
+      [0, 1].map(j => TK.map(([k, c]) => `<td><input class="${c}" data-ti="${i}" data-j="${j}" data-k="${k}" value="${(t.sectors[j] || {})[k] || ''}" ${c === 't' ? 'placeholder="hh:mm"' : ''}></td>`).join('')).join('') +
+      `<td class="n">${r ? H(r.dp.total) : '<span class="tag w">times?</span>'}</td><td><button class="b x" onclick="DB.tpls.splice(${i},1);save();drawTpls()">✕</button></td></tr>`; }).join('') + '</table>';
+}
+function addTpl() { readTpls(); DB.tpls.push({ no: '', sectors: [{}] }); drawTpls(); }
+function readTpls() {
+  document.querySelectorAll('#tplTable input').forEach(inp => { const t = DB.tpls[+inp.dataset.ti]; let v = inp.value.trim();
+    if (inp.dataset.k === 'no') { t.no = v; return; }
+    if (inp.classList.contains('t')) { const m = Core.parseHM(v); v = m == null ? '' : H(m); } else v = v.toUpperCase();
+    const j = +inp.dataset.j; t.sectors[j] = t.sectors[j] || {}; t.sectors[j][inp.dataset.k] = v; });
+  DB.tpls.forEach(t => t.sectors = t.sectors.filter(s => s && (s.flt || s.std)));
+}
+function saveTpls() { readTpls(); DB.tpls = DB.tpls.filter(t => t.no); save(); drawTpls(); }
+
+/* ===== DUTY MODAL ===== */
+function openDuty(id, date, pid, tplNo) {
+  if (id) cur = JSON.parse(JSON.stringify(DB.duties.find(d => d.id === id)));
+  else { const R = periodRange(); cur = { id: null, type: 'planned', tpl: '', date: date || Core.dateOf(R.a), ac: 'A320', reg: '', tfl: '', capt: '', fo: '', ut: '', sectors: [] };
+    const tt = tplNo && tplFor(tplNo, cur.date); if (tt) { cur.tpl = tplNo; cur.sectors = tt.sectors.map(s => ({ ...s })); }
+    if (pid) { const p = pilot(pid); if (p) cur[RANKS[p.rank].seat] = pid; } }
+  cur.ut = cur.ut || '';
+  while (cur.sectors.length < 5) cur.sectors.push({});
+  $('dmTitle').textContent = id ? 'Edit duty' : 'New duty'; $('dDel').classList.toggle('hide', !id);
+  $('dDate').value = cur.date; $('dAc').value = cur.ac || ''; $('dReg').value = cur.reg || ''; $('dTfl').value = cur.tfl || '';
+  fillDTpl();
+  $('candBox').innerHTML = ''; drawSectors(); drawCrew(); setType(cur.type); $('dm').classList.add('on');
+}
+function fillDTpl() { const ts = [...schedRot(cur.date).map(rotTpl), ...DB.tpls]; $('dTpl').innerHTML = '<option value="">— manual —</option>' + ts.map(t => `<option value="${t.no}">${t.no}</option>`).join(''); $('dTpl').value = ts.some(t => t.no === cur.tpl) ? cur.tpl : ''; }
+$('dTpl').onchange = () => { if (!cur) return; cur.tpl = $('dTpl').value; const t = tplFor(cur.tpl, cur.date); if (t) { cur.sectors = t.sectors.map(s => ({ ...s })); while (cur.sectors.length < 5) cur.sectors.push({}); drawSectors(); } recalc(); };
+function closeDuty() { $('dm').classList.remove('on'); cur = null; }
+function setType(t) { cur.type = t; document.querySelectorAll('#dmType button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  document.querySelectorAll('.act').forEach(e => e.classList.toggle('hide', t !== 'actual')); recalc(); }
+$('dmType').onclick = e => { if (e.target.dataset.t && cur) setType(e.target.dataset.t); };
+const SK = [['flt', 's'], ['from', 's'], ['to_', 's'], ['std', 't'], ['sta', 't'], ['off', 't act'], ['to', 't act'], ['land', 't act'], ['on', 't act']];
+function drawSectors() {
+  $('secBody').innerHTML = cur.sectors.map((s, i) => `<tr><td>${i + 1}</td>` + SK.map(([k, c]) => `<td class="${c.includes('act') ? 'act' : ''}"><input class="${c.split(' ')[0]}" data-i="${i}" data-k="${k}" value="${s[k] || ''}" ${c[0] === 't' ? 'placeholder="hh:mm" inputmode="numeric"' : ''}></td>`).join('') +
+    `<td class="n" id="bl${i}"></td><td class="n" id="fl${i}"></td></tr>`).join('');
+  document.querySelectorAll('.act').forEach(e => e.classList.toggle('hide', cur.type !== 'actual'));
+}
+$('secBody').oninput = e => { const t = e.target; if (!cur || !t.dataset.k) return; cur.sectors[+t.dataset.i][t.dataset.k] = t.value; recalc(); };
+$('secBody').addEventListener('change', e => { const t = e.target; if (!cur || !t.dataset.k) return;
+  if (t.classList.contains('t')) { const v = Core.parseHM(t.value); if (v != null) t.value = H(v); } else t.value = t.value.toUpperCase();
+  cur.sectors[+t.dataset.i][t.dataset.k] = t.value; recalc(); });
+['dDate', 'dAc', 'dReg', 'dTfl'].forEach(i => $(i).oninput = () => { if (!cur) return; cur.date = $('dDate').value; cur.ac = $('dAc').value.toUpperCase(); cur.reg = $('dReg').value.toUpperCase(); cur.tfl = $('dTfl').value; recalc(); });
+function drawCrew() {
+  for (const [sel, rnk] of [['dCapt', 'CAPT'], ['dFo', 'FO'], ['dUt', 'UFO']]) { const key = RANKS[rnk].seat;
+    $(sel).innerHTML = '<option value="">— none —</option>' + DB.pilots.filter(p => p.rank === rnk && (p.active || p.id === cur[key])).map(p => `<option value="${p.id}">${p.code}${p.name ? ' — ' + p.name : ''}</option>`).join('');
+    $(sel).value = cur[key] || ''; $(sel).onchange = () => { cur[key] = $(sel).value; recalc(); }; }
+}
+function withCur() { const list = all().filter(x => x.d.id !== cur.id); const r = C(cur); if (r) list.push({ d: cur, r }); return list.sort((a, b) => a.r.report - b.r.report); }
+function recalc() {
+  if (!cur) return; const r = C(cur), s = S();
+  cur.sectors.forEach((_, i) => { $('bl' + i).textContent = ''; $('fl' + i).textContent = ''; });
+  if (r) { let j = 0; cur.sectors.forEach((sc, i) => { if ((sc.flt || sc.std) && r.sectors[j] && Core.parseHM(sc.std) != null) { $('bl' + i).textContent = H(r.sectors[j].block.total); $('fl' + i).textContent = H(r.sectors[j].flight.total); j++; } }); }
+  if (!r) { $('calc').innerHTML = '<div class="small">Enter at least one sector with STD and STA.</div>'; $('dWarn').innerHTML = ''; return; }
+  const sn = Core.sun(cur.date, s.lat, s.lon);
+  $('calc').innerHTML = `
+    <div><span class="small">${s.apt} sunrise / sunset</span><br><b>${H(sn.rise)}Z / ${H(sn.set)}Z</b></div>
+    <div><span class="small">Block total</span><br><b>${H(r.block.total)}</b><br><span class="d">D ${H(r.block.day)}</span> · <span class="nt">N ${H(r.block.night)}</span></div>
+    <div><span class="small">Flight total</span><br><b>${H(r.flight.total)}</b><br><span class="d">D ${H(r.flight.day)}</span> · <span class="nt">N ${H(r.flight.night)}</span></div>
+    <div><span class="small">Start of FDP (STD − ${s.reportCockpit}m)</span><br><b>${Core.dateOf(r.report)} ${CL(r.report)}Z</b></div>
+    <div><span class="small">End of FDP${cur.type === 'actual' ? ' (last chocks on)' : ' (last STA)'}</span><br><b>${CL(r.fdpEnd)}Z</b> · FDP <b>${H(r.fdp)}</b></div>
+    <div><span class="small">Total DP (FDP + ${s.postFlight}m)</span><br><b>${H(r.dp.total)}</b><br><span class="d">D ${H(r.dp.day)}</span> · <span class="nt">N ${H(r.dp.night)}</span></div>`;
+  const list = withCur(), w = [];
+  for (const k of SEATS) if (cur[k]) { const p = pilot(cur[k]); if (!p) continue; const ds = pilotDuties(cur[k], list); const i = ds.findIndex(x => x.d === cur);
+    if (i > 0) { const rest = r.report - ds[i - 1].r.dpEnd; w.push(`<li>${p.code}: previous rest <b>${H(rest)}</b>${rest < s.minRest ? ' <span class="tag e">below minimum</span>' : ''}</li>`); }
+    else w.push(`<li>${p.code}: previous rest — no earlier duty recorded</li>`);
+    checks(cur[k], list).filter(c => c.id === cur.id && !c.rest).forEach(c => w.push(`<li><span class="tag ${c.lvl}">${c.lvl === 'e' ? 'Over' : 'Near'}</span> ${p.code} ${c.msg}</li>`)); }
+  $('dWarn').innerHTML = w.join('');
+}
+function autoPick(rnk) {
+  if (!C(cur)) return alert('Enter sectors first'); const seat = RANKS[rnk].seat;
+  const cands = rank(cur, rnk, all().filter(x => x.d.id !== cur.id)); if (!cands.length) return alert('No active ' + RANKS[rnk].label);
+  const best = cands.find(c => c.ok); if (best) { cur[seat] = best.p.id; drawCrew(); }
+  $('candBox').innerHTML = `<table class="cand" style="margin-top:8px;max-width:760px"><tr><th>${RANKS[rnk].label} candidates</th><th class="n">Day ±</th><th class="n">Night ±</th><th class="n">Owed for this duty</th><th class="n">Rest before</th><th>Status</th></tr>` +
+    cands.map(c => `<tr class="${c === best ? 'best' : ''}"><td><b>${c.p.code}</b> ${c.p.name}</td><td class="n d">${H(c.devD)}</td><td class="n nt">${H(c.devN)}</td><td class="n">${H(-c.sc)}</td><td class="n">${c.restB == null ? '—' : H(c.restB)}</td><td>${c.over ? `<span class="tag w">over limit: ${c.over}</span> ` : ''}${c === best ? '<span class="tag ac">Picked</span>' : c.ok ? 'Available' : `<span class="tag e">${c.why}</span>`}</td></tr>`).join('') + '</table>';
+  if (!best) alert('No legal ' + RANKS[rnk].label + ' available'); recalc();
+}
+function saveDuty() {
+  cur.date = $('dDate').value; if (!cur.date) return alert('Date required');
+  const r = C(cur); if (!r) return alert('Enter at least one sector with STD and STA');
+  if (cur.type === 'actual' && r.sectors.some(s => s.off == null || s.on == null)) if (!confirm('Some chocks off/on times are missing. Save anyway?')) return;
+  const d = { ...cur, sectors: cur.sectors.filter(s => s.flt || s.std) };
+  if (d.id) DB.duties[DB.duties.findIndex(x => x.id === d.id)] = d; else { d.id = uid(); DB.duties.push(d); }
+  save(); closeDuty(); render();
+}
+function delDuty() { if (!confirm('Delete this duty permanently?')) return; DB.duties = DB.duties.filter(d => d.id !== cur.id); save(); closeDuty(); render(); }
+
+/* ===== DATA ===== */
+function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
+function exportJSON() { dl(`roster-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(DB, null, 1), 'application/json'); }
+function importJSON(inp) { const f = inp.files[0]; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (!d.pilots || !d.duties) throw 0;
+  if (!confirm(`Replace current data with backup (${d.pilots.length} pilots, ${d.duties.length} duties)?`)) return; d.settings = { ...DEF, ...d.settings }; d.acts = d.acts || []; d.tpls = d.tpls || []; d.form = d.form || {}; DB = d; save(); render(); }).catch(() => alert('Invalid backup file')); inp.value = ''; }
+function exportCSV() { const R = periodRange(), list = all();
+  const rows = [['Rank', 'Code', 'Name', 'Duties', 'Block day', 'Block night', 'Flight day', 'Flight night', 'DP day', 'DP night', 'DP total']];
+  DB.pilots.filter(p => p.active).forEach(p => { const st = stats(p.id, R.a, R.b, list); rows.push([RANKS[p.rank].label, p.code, p.name, st.n, H(st.blDay), H(st.blNight), H(st.flDay), H(st.flNight), H(st.dpDay), H(st.dpNight), H(st.dpDay + st.dpNight)]); });
+  dl(`roster-hours-${$('period').value}.csv`, '\ufeff' + rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n'), 'text/csv'); }
+function wipe() { if (!confirm('Delete ALL pilots, duties and settings in this browser? Export a backup first.')) return;
+  DB = { settings: { ...DEF }, pilots: [], duties: [], acts: [], tpls: [], form: {} }; save(); render(); }
+
+/* ===== init ===== */
+DB = load();
+function fillPeriods(sel) { const L = periodList(); (DB.customPeriods || []).forEach(c => { const i = L.findIndex(p => p.startsWith(c.slice(0, 7))); L.splice(i < 0 ? L.length : i + 2, 0, c); });
+  $('period').innerHTML = L.map(p => `<option value="${p}">${periodName(p)}${p.includes('-C') ? ' (custom)' : ''}</option>`).join('') + '<option value="custom">Custom range…</option>'; if (sel) $('period').value = sel; }
+fillPeriods();
+DB.customPeriods = DB.customPeriods || [];
+$('period').value = new Date().getUTCDate() <= 15 ? new Date().toISOString().slice(0, 7) + '-A' : new Date().toISOString().slice(0, 7) + '-B';
+let lastPeriod = $('period').value;
+$('period').onchange = () => { if ($('period').value === 'custom') { const v = prompt('Custom range in one month, e.g. 2026-12 15-30'); const m = v && v.match(/(\d{4})-(\d{2})\s+(\d{1,2})\s*-\s*(\d{1,2})/);
+    if (!m || +m[3] > +m[4] || +m[4] - +m[3] > 16) { alert('Format: 2026-12 15-30 (max 17 days)'); $('period').value = lastPeriod; return; }
+    const p = `${m[1]}-${m[2]}-C${+m[3]}_${+m[4]}`; if (!DB.customPeriods.includes(p)) DB.customPeriods.push(p); save(); fillPeriods(p); }
+  lastPeriod = $('period').value; render(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (cur) closeDuty(); $('cm').classList.remove('on'); $('sm').classList.remove('on'); } });
+$('sideLogo').src = LOGO_IMG;
+render();
+jlLoad();
+</script>
+</body>
+</html>
