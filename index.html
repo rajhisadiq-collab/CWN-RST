@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Crew Roster">
+<meta name="theme-color" content="#7a1f2b">
 <title>Crew Roster</title>
 <style>
 :root{--bg:#f4f1ec;--card:#fff;--ink:#1d2433;--mut:#6b7280;--line:#e3ddd3;--brand:#7a1f2b;--brand2:#a8343f;--day:#e8b44a;--night:#2f3e66;--ok:#1f8a5b;--warn:#c27c0e;--bad:#c0392b;--plan:#eef2fb;
@@ -27,8 +30,40 @@ main{padding:0 18px 18px;margin-left:232px;max-width:1500px}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
 .quick>*{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
 .quick>*:hover{border-color:var(--brand2)}.quick b{display:block}.quick span{font-size:12px;color:var(--mut)}.quick i{font-style:normal;font-size:22px}
-.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
 .fl{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+#sheet{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){
+ main{padding:0 10px 80px}
+ .topbar{gap:8px;padding:10px 0;padding-top:max(10px,env(safe-area-inset-top))}
+ .topbar h2{font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mcard{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+ .mcard .tg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+ .mcard .tg label{font-size:10px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+ .mcard .tg input{width:100%}
+ .mcard select{flex:1;min-width:0}
+ .topbar label{order:3;width:100%;display:flex;gap:8px;align-items:center}
+ .topbar label select{flex:1}
+ #sunToday{display:none}
+ .topbar .b.p{padding:6px 10px;font-size:13px}
+ input,select{font-size:16px}
+ .card{padding:12px;border-radius:12px}
+ .quick{grid-template-columns:1fr 1fr;gap:8px}
+ .quick>*{padding:10px;gap:8px}.quick i{font-size:18px}.quick span{display:none}
+ .kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:10px}.kpi b{font-size:18px}
+ .row{gap:8px}
+ th,td{padding:5px 6px;font-size:12px}
+ .bar{min-width:70px}
+ .sheet{min-width:1050px}
+ .modal{padding:0}.modal .box{border-radius:0;min-height:100%;padding:12px}
+ #sm .row>div[style*="flex:0 0 300px"]{flex:1 1 100%!important}
+ .calc{grid-template-columns:1fr 1fr}
+ .codes button{min-width:0;flex:1}
+ #fSearch{width:100%!important}
+ .seg button{padding:6px 8px;font-size:13px}
+ .hide-m{display:none}
+}
 @media (max-width:900px){#side{transform:translateX(-100%);transition:transform .2s}body.menu #side{transform:none}body.menu #shade{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30}main{margin-left:0}.burger{display:inline-block}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
 .card h2{margin:0 0 12px;font-size:15px;color:var(--brand)}
@@ -128,7 +163,7 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
     <label>Period <select id="period"></select></label>
     <span class="small" id="sunToday"></span>
     <span class="grow"></span>
-    <button class="b p" onclick="openDuty()">+ New flight duty</button>
+    <button class="b p" onclick="openDuty()">+<span class="hide-m"> New flight duty</span></button>
   </div>
   <div class="card noprint row hide"></div>
 
@@ -822,6 +857,7 @@ function ensureDuties(R) { let n = 0;
   return n; }
 function loadSchedule() { const n = ensureDuties(periodRange()); save(); $('fltOut').innerHTML = `<b>${n}</b> flights added from the schedule.`; render(); }
 function renderBoard() {
+  if (window.innerWidth < 700) return renderBoardM();
   const R = periodRange(), list = all().filter(x => inR(x, R.a, R.b));
   if (!list.length) { $('board').innerHTML = '<p class="small">No flights yet in this period. Press “Load flights from schedule”.</p>'; return; }
   const opt = (rnk, v) => '<option value=""></option>' + DB.pilots.filter(p => p.rank === rnk && (p.active || p.id === v)).map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${p.code}</option>`).join('');
@@ -840,6 +876,22 @@ function renderBoard() {
         `<td rowspan="${n}" class="n"><b>${H(x.r.dp.total)}</b><br><span class="d">${H(x.r.dp.day)}</span> / <span class="nt">${H(x.r.dp.night)}</span></td><td rowspan="${n}"><span class="tag ${act ? 'ac' : 'pl'}">${act ? 'Flown' : 'Planned'}</span><br><button class="b" style="padding:2px 8px;margin-top:3px" onclick="openDuty('${d.id}')">Open</button></td>`;
       h += '</tr>'; }); }
   $('board').innerHTML = h + '</table>';
+}
+function renderBoardM() {
+  const R = periodRange(), list = all().filter(x => inR(x, R.a, R.b)), DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  if (!list.length) { $('board').innerHTML = '<p class="small">No flights yet in this period. Press “Load flights from schedule”.</p>'; return; }
+  const opt = (rnk, v) => '<option value="">' + RANKS[rnk].label + '</option>' + DB.pilots.filter(p => p.rank === rnk && (p.active || p.id === v)).map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${p.code}</option>`).join('');
+  let h = '', last = '';
+  for (const x of list) { const d = x.d, act = d.type === 'actual';
+    if (d.date !== last) { h += `<h3 style="margin:14px 0 6px;font-size:14px;color:var(--brand)">${d.date.slice(8)}/${d.date.slice(5, 7)} ${DOW[new Date(d.date + 'T00:00:00Z').getUTCDay()]}</h3>`; last = d.date; }
+    h += `<div class="mcard"><div class="row"><b style="font-size:17px">${dutyLabel(x)}</b><span class="tag ${act ? 'ac' : 'pl'}">${act ? 'Flown' : 'Planned'}</span><span class="grow"></span><span class="small">DP <b>${H(x.r.dp.total)}</b> <span class="d">☀${H(x.r.dp.day)}</span> <span class="nt">☾${H(x.r.dp.night)}</span></span></div>
+      <div class="row" style="margin-top:6px">${['CAPT', 'FO', 'UFO'].map(rk => `<select class="bsel" data-id="${d.id}" data-seat="${RANKS[rk].seat}">${opt(rk, d[RANKS[rk].seat])}</select>`).join('')}</div>` +
+      x.r.sectors.map((sc, j) => { const raw = d.sectors[j] || {};
+        const inp = (k, l) => `<label>${l}<input class="t bin" data-id="${d.id}" data-j="${j}" data-k="${k}" value="${raw[k] || ''}" placeholder="—" inputmode="numeric"></label>`;
+        return `<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:6px"><div class="row small"><b>${sc.flt || ''}</b><span>${sc.from || ''}–${sc.to_ || ''}</span><span>STD ${raw.std || ''} · STA ${raw.sta || ''}</span><span class="grow"></span><span>Block <b>${H(sc.block.total)}</b></span></div>
+          <div class="tg">${inp('off', 'Chks off')}${inp('to', 'T/O')}${inp('land', 'Land')}${inp('on', 'Chks on')}</div></div>`; }).join('') +
+      `<div class="row" style="margin-top:8px"><span class="grow"></span><button class="b" onclick="openDuty('${d.id}')">Open</button></div></div>`; }
+  $('board').innerHTML = h;
 }
 $('board').addEventListener('change', e => { const t = e.target, d = DB.duties.find(x => x.id === t.dataset.id); if (!d) return;
   setTimeout(() => {
@@ -1293,6 +1345,7 @@ $('period').onchange = () => { if ($('period').value === 'custom') { const v = p
   lastPeriod = $('period').value; render(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (cur) closeDuty(); $('cm').classList.remove('on'); $('sm').classList.remove('on'); } });
 $('sideLogo').src = LOGO_IMG;
+let _rw = window.innerWidth < 700; window.addEventListener('resize', () => { const m = window.innerWidth < 700; if (m !== _rw) { _rw = m; if (view === 'flights') renderBoard(); } });
 render();
 jlLoad();
 </script>
