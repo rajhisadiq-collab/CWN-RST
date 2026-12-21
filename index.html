@@ -41,6 +41,7 @@ main{padding:0 18px 18px;margin-right:232px;max-width:1500px}
 .bigbtn{padding:12px 18px!important;font-size:15px!important;border-radius:10px!important;font-weight:600}
 .quick.big{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.quick.big>*{padding:18px}.quick.big b{font-size:16px}
 details>summary{cursor:pointer;color:var(--mut)}details.adv>summary{font-weight:600;color:var(--brand)}
+.nextc{border-right:4px solid var(--warn)!important}.nextc.ok{border-right-color:var(--ok)!important}
 .sech{margin:14px 0 8px;font-size:15px;color:var(--brand)}
 .crewgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
@@ -307,6 +308,7 @@ td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace}
       <button onclick="show('form')"><i>⚡</i><div><b>الروستر</b><span>شوفه، وزّعه، واطبعه</span></div></button>
       <button onclick="show('crew')"><i>👥</i><div><b>الطيارين وساعاتهم</b><span>نهار وليل، وشكون ليه وشكون عليه</span></div></button>
     </div>
+    <div id="nextBox"></div>
     <div class="today" id="todayBox"></div>
     <div class="card"><h2>تنبيهات</h2><ul class="warnlist" id="alerts"></ul></div>
   </section>
@@ -851,11 +853,36 @@ function rank(duty, rnk, others) {
     return { p, st, sc, devD: t.devD, devN: t.devN, restB, ok: !why, why, over };
   }).sort((a, b) => (b.ok - a.ok) || ((S().limitMode || 'fair') === 'warn' ? (!!a.over - !!b.over) : 0) || (a.sc - b.sc) || (a.devN - b.devN) || ((b.restB ?? 1e9) - (a.restB ?? 1e9)));
 }
+/* ===== roster deadline: 1–15 is prepared on the 25th of the month before, 16–end on the 10th ===== */
+function nextRoster(now = new Date()) {
+  const y = now.getUTCFullYear(), m = now.getUTCMonth(), d = now.getUTCDate();
+  let start, dl;
+  if (d < 16) { start = new Date(Date.UTC(y, m, 16)); dl = new Date(Date.UTC(y, m, 10)); }
+  else { start = new Date(Date.UTC(y, m + 1, 1)); dl = new Date(Date.UTC(y, m, 25)); }
+  const key = `${start.getUTCFullYear()}-${String(start.getUTCMonth() + 1).padStart(2, '0')}-${start.getUTCDate() === 1 ? 'A' : 'B'}`;
+  const deadline = dl.toISOString().slice(0, 10), today = now.toISOString().slice(0, 10);
+  return { key, deadline, today, daysLeft: Math.round((Date.parse(deadline) - Date.parse(today)) / 864e5), ready: (DB.ready || {})[key] };
+}
+function prepareRoster(key, auto) {
+  const keep = $('period').value; $('period').value = key; $('reassign').checked = true; generate(); $('reassign').checked = false;
+  DB.ready = DB.ready || {}; DB.ready[key] = new Date().toISOString().slice(0, 10); save();
+  $('period').value = keep; if (!auto) render();
+}
+/* on or after the deadline, the next roster is (re)built once with all the hours flown so far */
+function autoPrepare() { const n = nextRoster(); if (n.today >= n.deadline && !(n.ready && n.ready >= n.deadline)) { prepareRoster(n.key, true); render(); } }
+function renderNext() {
+  const n = nextRoster(), name = periodName(n.key), dd = n.deadline.slice(8) + '/' + n.deadline.slice(5, 7);
+  const done = n.ready && n.ready >= n.deadline;
+  $('nextBox').innerHTML = `<div class="card nextc ${done ? 'ok' : ''}"><div class="row"><div class="grow"><div class="small">الروستر الجاي</div><b style="font-size:17px">${name}</b>
+    <div class="small">${done ? `✓ تجهز يوم ${n.ready.slice(8)}/${n.ready.slice(5, 7)} بكل الساعات اللي طاروها لين توا. راجعه واطبعه.` : n.daysLeft > 0 ? `يتجهز أوتوماتيك يوم <b>${dd}</b> (باقي ${n.daysLeft} ${n.daysLeft === 1 ? 'يوم' : 'أيام'})، على حساب الرحلات اللي تطير لين وقتها.${n.ready ? ' فيه نسخة مبدئية.' : ''}` : `يتجهز توا…`}</div></div>
+    <button class="b ${done ? 'p' : ''}" onclick="$('period').value='${n.key}';show('form')">${done ? '🖨 افتحه واطبعه' : 'شوف النسخة المبدئية'}</button></div></div>`;
+}
 function doRoster() {
   if (!confirm('بنوزّع الرحلات المخططة في ' + periodName($('period').value) + ' بالعدل.\nالرحلات اللي طارت ما تتبدلش، والإجازات والأكواد اللي حطيتها بإيدك تقعد.\nنكمل؟')) return;
   $('rosterMsg').innerHTML = '⏳ قاعد نوزّع...';
   setTimeout(() => { $('reassign').checked = true; generate(); $('reassign').checked = false;
     const warn = $('genOut').querySelectorAll('li').length;
+    { const n = nextRoster(); if ($('period').value === n.key && n.today >= n.deadline) { DB.ready = DB.ready || {}; DB.ready[n.key] = n.today; save(); } }
     $('rosterMsg').innerHTML = `<span class="tag ac">✓ تم</span> الروستر توزع. ${warn ? `<span class="tag w">${warn} تنبيهات</span> شوفهم في الرئيسية.` : 'ما فيش تنبيهات.'}`; renderForm(); }, 30);
 }
 function generate() {
@@ -1164,6 +1191,7 @@ function renderCrew() {
   renderDash();
 }
 function renderDash() {
+  if ($('nextBox')) renderNext();
   { const t = new Date().toISOString().slice(0, 10), tm = Core.dateOf(Core.dayStart(t) + 1440); $('todayBox').innerHTML = dayCard(t, 'اليوم') + dayCard(tm, 'بكرة'); }
   const R = periodRange(), list = all(), m = list.filter(x => inR(x, R.a, R.b));
   const sum = k => m.reduce((a, x) => a + x.r[k].total, 0), sumN = k => m.reduce((a, x) => a + x.r[k].night, 0);
@@ -1495,6 +1523,7 @@ let _rw = window.innerWidth < 700; window.addEventListener('resize', () => { con
 render();
 jlLoad();
 if (FIRST_RUN || !DB.duties.length) loadPublished(true);
+setTimeout(autoPrepare, 2500);   /* after the schedule is read from CWN-JL */
 </script>
 </body>
 </html>
