@@ -868,9 +868,9 @@ function generate() {
       if (!tplOK(t)) { msgs.push(`${d}: flight ${no} has no STD/STA times`); continue; }
       const have = DB.duties.filter(x => x.date === d && x.tpl === no).length, need = want.filter(w => w === no).length;
       for (let k = have; k < need; k++) { DB.duties.push(makeDuty(d, t)); created++; } } }
-  if (re) DB.duties.forEach(d => { if (d.type === 'planned' && inR({ d }, R.a, R.b)) { d.capt = ''; d.fo = ''; d.ut = ''; } });
+  if (re) DB.duties.forEach(d => { if (d.type === 'planned' && !d.lock && inR({ d }, R.a, R.b)) { d.capt = ''; d.fo = ''; d.ut = ''; } });
   DB.acts = DB.acts.filter(a => !(a.auto && Core.dayStart(a.date) >= R.a && Core.dayStart(a.date) < R.b));
-  const todo = all().filter(x => x.d.type === 'planned' && inR(x, R.a, R.b));
+  const todo = all().filter(x => x.d.type === 'planned' && !x.d.lock && inR(x, R.a, R.b));
   const empty = []; todo.forEach(x => ['CAPT', 'FO'].forEach(rk => { const k = RANKS[rk].seat; if (!x.d[k]) empty.push([x.d, k, rk]); }));
   /* try several rosters (first one plain, then with small random tie-breaks) and keep the fairest */
   const objective = () => { const L = all(), W = balWin(R.b); let o = 0;
@@ -910,7 +910,9 @@ function autoCodes(R) {
   const working = (pid, k) => fly[pid].has(k) || (DB.acts.find(a => a.pid === pid && dayIdx(a.date) === k && ['RES', 'TRG', 'ECR'].includes(a.code)));
   const blocked = (pid, k) => fly[pid].has(k) || DB.acts.some(a => a.pid === pid && dayIdx(a.date) === k);
   DB.resGap = []; DB.offForced = 0;
+  const today = new Date().toISOString().slice(0, 10);
   for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440), k = dayIdx(d);
+    if (d < today) continue;   /* past days: keep what really happened, don't invent OFF/RES */
     for (const rnk of ['CAPT', 'FO']) {
       const free = DB.pilots.filter(p => p.rank === rnk && onDate(p, d) && !act(p.id, d) && !fly[p.id].has(k));
       const must = new Set(free.filter(p => {
@@ -941,7 +943,7 @@ function balance(R) {
       const rng = o => Math.max(...Object.values(o)) - Math.min(...Object.values(o));
       const spread = () => rng(dD) + rng(dN);
       const base = spread(); let best = null;
-      const mine = list.filter(x => x.d.type === 'planned' && inR(x, R.a, R.b) && x.d[seat] && dD[x.d[seat]] != null);
+      const mine = list.filter(x => x.d.type === 'planned' && !x.d.lock && inR(x, R.a, R.b) && x.d[seat] && dD[x.d[seat]] != null);
       for (const x of mine) { const from = x.d[seat], d = x.r.dp.day, n = x.r.dp.night;
         for (const c of rank({ ...x.d, [seat]: '' }, rnk, list.filter(y => y.d.id !== x.d.id))) { if (!c.ok || (c.over && (S().limitMode || 'fair') === 'warn') || c.p.id === from || dD[c.p.id] == null) continue;
           dD[from] -= d; dD[c.p.id] += d; dN[from] -= n; dN[c.p.id] += n; const ns = spread(); dD[from] += d; dD[c.p.id] -= d; dN[from] += n; dN[c.p.id] -= n;
