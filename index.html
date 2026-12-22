@@ -714,13 +714,16 @@ function solveRank(rk, R) {
   const tg = ps.map(p => { const k = T[p.id].av / (AV || 1); return { b: B * k, n: N * k, d: D * k }; });
   /* each half of the month (one printed sheet) should also come out even by itself */
   const hv = [0, 1].map(h => { const ds = daysOf(R).filter(d => (+d.slice(8) > 15 ? 1 : 0) === h); if (!ds.length) return null; const av = ps.map(p => availDays(p, rangeOf(ds[0], ds[ds.length - 1]))), t = av.reduce((a, b) => a + b, 0) || 1, es = ev.filter(e => e.hf === h), B2 = es.reduce((a, e) => a + e.bl, 0), N2 = es.reduce((a, e) => a + e.nt, 0); return av.map(v => ({ b: B2 * v / t, n: N2 * v / t })); });
-  const MIX = +s.mix || 16, L = runLimit(), mode = s.limitMode || 'fair', wl = mode === 'block' ? 1e5 : mode === 'warn' ? 60 : 1.5;
-  const cost = i => { if (i < 0) return 0; let c = 0, b = 0, n = 0, d = 0, hb = [0, 0], hn = [0, 0], prev = null, run = 0, same = 0; const q = [];
+  const MIX = +s.mix || 40, L = runLimit(), mode = s.limitMode || 'fair', wl = mode === 'block' ? 1e5 : mode === 'warn' ? 60 : 1.5;
+  const cost = i => { if (i < 0) return 0; let c = 0, b = 0, n = 0, d = 0, hb = [0, 0], hn = [0, 0], prev = null, run = 0, same = 0, lenB = 2; const q = [];
     for (const e of ev) { if (e.own !== i) continue;
       if (prev) { const rest = e.rep - prev.end; if (rest < s.minRest) c += 1e6 + (s.minRest - rest) * 100; }
       run = prev && e.k - prev.k <= 1 ? (e.k === prev.k ? run : run + 1) : 1; if (run > L) c += 1e6; 
-      /* mix: morning → evening → free day. Not more than 2 of the same kind in a row, not more than 3 flying days in a row */
-      same = prev && prev.am === e.am ? same + 1 : 1; if (e.hf >= 0) { if (same === 2) c += MIX; else if (same > 2) c += 1500 * (same - 2); if (run === 3) c += MIX; else if (run > 3) c += 1500 * (run - 3); if (prev && e.k - prev.k > 3) c += 300 * (e.k - prev.k - 3); }
+      /* the company's own style (roster 1–15 JUL 2026): short blocks of 2–3 flying days, up to 4, mornings first and evenings last, then one or two free days.
+         never more than 2 of the same kind in a row, never more than 4 days in a row */
+      same = prev && prev.am === e.am ? same + 1 : 1;
+      if (e.hf >= 0) { const free = prev ? e.k - prev.k - 1 : 0; if (same > 2) c += 1500 * (same - 2); if (run > 4) c += 1500 * (run - 4); else if (run === 4) c += 2.5 * MIX;
+        if (free === 1) { c += MIX; if (lenB === 1) c += 1.5 * MIX; } else if (free === 3) c += 5 * MIX; else if (free > 3) c += 1500 * (free - 3); lenB = free ? 1 : lenB + 1; }
       q.push(e); let v = 0, w = 0; for (let j = q.length - 1; j >= 0 && e.k - q[j].k < 28; j--) { v += q[j].bl; if (e.k - q[j].k < 7) w += q[j].dp; }
       if (v > s.bl28 * 60) c += wl * (v - s.bl28 * 60) / 60; if (w > s.dp7 * 60) c += 8 * wl * (w - s.dp7 * 60) / 60;
       if (e.hf >= 0) { hb[e.hf] += e.bl; hn[e.hf] += e.nt; } if (e.cnt) { b += e.bl; n += e.nt; d += e.dp; } prev = e; }
