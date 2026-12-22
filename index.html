@@ -343,45 +343,56 @@ input::placeholder{color:#b9b2b5}
 @media (max-width:900px){main{margin-right:0}#side{display:none}.gear2{display:block;border:0;background:none;color:var(--brand);font-weight:600;font-size:14px;min-height:40px}}
 @media (max-width:700px){
  .topbar{background:var(--bg)!important;color:var(--ink);box-shadow:none!important;border-radius:0!important;padding:calc(12px + env(safe-area-inset-top)) 16px 10px!important;flex-wrap:wrap}.topbar h2{color:var(--ink)!important;font-size:24px}.per{order:3;width:100%}.per select{flex:1;background:var(--card)!important;color:var(--ink)!important}
- #tabbar{grid-template-columns:repeat(4,1fr)!important}#tabbar button{font-size:13px;min-height:44px}
+ #tabbar{grid-template-columns:repeat(3,1fr)!important}#tabbar button{font-size:13px;min-height:44px}
  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
  #sh{align-items:flex-end;padding:0!important}.sheetbox{border-radius:22px 22px 0 0!important;padding:18px 16px calc(22px + env(safe-area-inset-bottom))!important;max-height:86vh;overflow:auto}
  .seg{width:100%}.seg button{flex:1;min-height:40px}.bigbtn{flex:1;text-align:center;justify-content:center}
  .sheet{min-width:1050px}
 }
 @media (prefers-color-scheme:dark){:root{--ink:#efeff3;--mut:#a5a2ab}.chip{background:#2c1d21}.chip.fo{background:#1c2736}.chip.ut{background:#212b40}.chip.none{background:#3d1b18}.al{background:#33270f}.al summary{color:#f3c26b!important}.al.bad{background:#3d1b18}.al.bad summary{color:#ff9a90!important}.opt{background:#232329}.opt em{color:#ff9a90}.mini{color:#1c1b1f}.topbar h2{color:var(--ink)!important}.gear2{color:#f1a7b0}.per button{color:#f1a7b0}input::placeholder{color:#5d5a63}}
-@media print{.onlyprint{display:block!important}#days,#tabbar,#toast,.modal,#side,.topbar{display:none!important}main{margin:0!important}.sheet{min-width:0;border-radius:0!important;box-shadow:none!important}.sheet:first-child{break-before:auto}body{direction:rtl;background:#fff}}
+@media print{.onlyprint{display:block!important}#tabbar,#toast,.modal,#side,.topbar{display:none!important}main{margin:0!important}.sheet{min-width:0;border-radius:0!important;box-shadow:none!important}.sheet:first-child{break-before:auto}body{direction:rtl;background:#fff}}
 label.b{display:inline-flex;align-items:center;cursor:pointer}.hello .b{margin-top:12px}
+
+/* ===== V3: one day at a time ===== */
+#strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;touch-action:pan-x}#strip::-webkit-scrollbar{display:none}
+.dy{flex:none;width:68px;border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:9px 0 13px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative}.dy small{font-size:11.5px;color:var(--mut)}.dy b{font-size:21px;line-height:1.25}
+.dy.today{box-shadow:inset 0 0 0 2px var(--brand2)}.dy.on{background:var(--brand);color:#fff}.dy.on small{color:#f3d9dc}.dy.late::after,.dy.done::after{content:"";position:absolute;bottom:6px;width:16px;height:3px;border-radius:3px;background:#d9902f}.dy.done::after{background:#2f9e68}
+.dayh{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin:4px 0 10px}.dayh h3{margin:0;font-size:19px}
+.fcard{padding:16px!important}.fh{display:flex;align-items:baseline;gap:10px}.fh b{font-size:20px}
+.tot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:15px;font-weight:600;color:var(--ink)}.tot small{display:block;font-weight:400;font-size:12px;color:var(--mut)}.tot input.t{width:132px;max-width:132px;min-height:52px;font-size:22px;font-weight:600;text-align:center;border-radius:14px}
+.fcard.ok .tot input{border-color:#2f9e68}.dn{display:flex;gap:16px;margin-top:12px;font-size:14px}.dn bdi{font-weight:600}.dn.pre{color:var(--mut)}
+.latep{margin-top:18px;line-height:2.6}.latep button{border:0;border-radius:10px;background:var(--card);color:var(--brand);font-weight:600;min-height:36px;padding:0 12px;margin-inline-start:6px;cursor:pointer}
+@media (prefers-color-scheme:dark){.latep button{color:#f1a7b0}}
+.fh span{white-space:nowrap}.tot input.t{font-family:inherit;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
 <aside id="side">
   <div class="brand"><img id="sideLogo" alt=""><div><b>روستر الطيارين</b><span>تاج للطيران · A320</span></div></div>
-  <nav id="nav"><button data-v="dash" class="on">الرئيسية</button><button data-v="form">الروستر</button><button data-v="flights">أوقات الرحلات</button><button data-v="crew">الطيارين</button><button data-v="settings">الإعدادات</button></nav>
+  <nav id="nav"><button data-v="dash" class="on">الرحلات</button><button data-v="crew">الطيارين</button><button data-v="form">الروستر</button><button data-v="settings">الإعدادات</button></nav>
 </aside>
 <main>
-  <div class="topbar noprint"><h2 id="pageTitle">الرئيسية</h2>
+  <div class="topbar noprint"><h2 id="pageTitle">الرحلات</h2>
     <div id="perBox" class="per hide"><button onclick="stepPeriod(-1)" aria-label="الشهر اللي قبل">‹</button><select id="period" onchange="render()" aria-label="الشهر"></select><button onclick="stepPeriod(1)" aria-label="الشهر اللي بعد">›</button></div>
     <button class="gear2" onclick="show('settings')">الإعدادات</button></div>
   <section id="v-dash"><div id="dashOut"></div></section>
-  <section id="v-form" class="hide"><div id="rosTop"></div><div id="days" class="grid3 noprint"></div><div id="sheet"></div></section>
-  <section id="v-flights" class="hide"><div id="fltOut"></div></section>
+  <section id="v-form" class="hide"><div id="rosTop"></div><div id="sheet"></div></section>
   <section id="v-crew" class="hide"><div id="crewOut"></div></section>
   <section id="v-file" class="hide"><div id="fileOut"></div></section>
   <section id="v-sched" class="hide"><button class="b back" onclick="show('settings')">رجوع للإعدادات</button><div class="card"><div class="row"><h2 class="grow" style="margin:0">الجدول من منظومة الجورني لوق</h2><button class="b" onclick="jlLoad()">حدّث</button></div><div id="schedOut" style="overflow:auto;margin-top:8px"></div></div></section>
   <section id="v-settings" class="hide">
-    <div class="card"><h2>البيانات</h2><p class="small">البيانات محفوظة في الجهاز هذا بس. باش تنقلها لجهاز ثاني: احفظ نسخة وافتحها هناك.</p>
-      <div class="row"><button class="b p" onclick="exportJSON()">احفظ نسخة</button><label class="b">افتح نسخة<input type="file" accept=".json,application/json" onchange="importJSON(this)" hidden></label><button class="b" onclick="exportCSV()">ساعات الشهر (Excel)</button></div></div>
-    <div class="card"><h2>قراءة الجورني لوق بالكاميرا</h2><div class="f"><label>الخدمة<select id="ai_provider"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select></label><label>الموديل<input id="ai_model" dir="ltr"></label><label>المفتاح<input id="ai_key" type="password" autocomplete="off" dir="ltr"></label></div><button class="b p" style="margin-top:12px" onclick="saveAI()">احفظ</button></div>
     <details class="card"><summary>قواعد التوزيع</summary><div class="f" style="margin-top:12px">
       <label>أقل راحة بين رحلتين (ساعة)<input class="t" id="s_minRestH"></label><label>يوم OFF على الأقل كل (يوم)<input class="t" id="s_offEvery"></label><label>أقصى أيام شغل ورا بعض<input class="t" id="s_maxConsec"></label>
       <label>كباتن ريسيرف في اليوم<input class="t" id="s_resCAPT"></label><label>F/O ريسيرف في اليوم<input class="t" id="s_resFO"></label><label>الحضور قبل STD (دقيقة)<input class="t" id="s_reportCockpit"></label><label>بعد آخر Chks on (دقيقة)<input class="t" id="s_postFlight"></label>
       <label>حد البلوك في 28 يوم (ساعة)<input class="t" id="s_bl28"></label><label>حد البلوك في السنة (ساعة)<input class="t" id="s_bl365"></label><label>حد الديوتي في 7 أيام (ساعة)<input class="t" id="s_dp7"></label>
       <label>لما يتعدى الحد<select id="s_limitMode"><option value="fair">العدل أولاً، ونبهني</option><option value="warn">حاول تقعد تحت الحد</option><option value="block">ممنوع يتعداه</option></select></label><label>العدل يتحسب من<input type="date" id="s_balanceStart"></label></div><button class="b p" style="margin-top:12px" onclick="saveSettings()">احفظ</button></details>
+    <details class="card"><summary>نسخة احتياطية</summary><p class="small" style="margin-top:12px">البيانات محفوظة في الجهاز هذا بس.</p><div class="row"><button class="b" onclick="exportJSON()">احفظ نسخة</button><label class="b">افتح نسخة<input type="file" accept=".json,application/json" onchange="importJSON(this)" hidden></label><button class="b" onclick="exportCSV()">ساعات الشهر (Excel)</button></div>
+      <div class="row" style="margin-top:12px"><input id="kIn" class="grow" dir="ltr" placeholder="الصق رابط الروستر" style="min-height:44px"><button class="b" onclick="pasteCode()">دخّله</button></div></details>
+    <details class="card"><summary>قراءة الجورني لوق بالكاميرا</summary><div class="f" style="margin-top:12px"><label>الخدمة<select id="ai_provider"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select></label><label>الموديل<input id="ai_model" dir="ltr"></label><label>المفتاح<input id="ai_key" type="password" autocomplete="off" dir="ltr"></label></div><div class="row" style="margin-top:12px"><button class="b" onclick="saveAI()">احفظ</button><label class="b p">صوّر الورقة<input type="file" accept="image/*" capture="environment" onchange="scanFile(this)" hidden></label></div><div id="fltOut"></div></details>
     <details class="card"><summary>أكثر</summary><div class="row" style="margin-top:12px"><button class="b" onclick="show('sched')">جدول كراون</button><button class="b" onclick="openDuty()">رحلة إضافية</button><button class="b x" onclick="wipe()">امسح كل البيانات</button></div></details>
   </section>
 </main>
-<nav id="tabbar"><button data-t="dash" class="on"><span>الرئيسية</span></button><button data-t="form"><span>الروستر</span></button><button data-t="flights"><span>الأوقات</span></button><button data-t="crew"><span>الطيارين</span></button></nav>
+<nav id="tabbar"><button data-t="dash" class="on"><span>الرحلات</span></button><button data-t="crew"><span>الطيارين</span></button><button data-t="form"><span>الروستر</span></button></nav>
 <div id="toast" role="status"></div>
 <div class="modal" id="sh" onclick="if(event.target===this)closeSheet()"><div class="box sheetbox"><div class="row"><h2 id="shTitle" class="grow"></h2><button class="b" onclick="closeSheet()">سكّر</button></div><div id="shBody"></div></div></div>
 <div class="modal" id="sm"><div class="box"><div class="row"><h2 class="grow" style="margin:0">راجع وأكّد</h2><button class="b" onclick="$('sm').classList.remove('on')">سكّر</button></div>
@@ -586,7 +597,7 @@ const pname = p => p ? (p.name || p.code) : '';
 /* published block time of a flight (BLOCK HRS column of the commercial schedule) */
 let PB = {}; const CC = new Map();
 function pubBlock(date, flt) { if (!PB[date]) { const m = PB[date] = {}; for (const o of [0, 1, 2, 3, 4, 5, 6]) for (const pr of schedRot(Core.dateOf(Core.dayStart(date) + o * 1440))) for (const l of pr) if (!m[l.n]) m[l.n] = Core.parseHM(l.b); } return PB[date][(flt || '').replace(/\D/g, '')] || 0; }
-function C(d) { const sig = d.type + d.date + JSON.stringify(d.sectors), h = CC.get(d.id); if (d.id && h && h.sig === sig) return h.r; const r = Core.compute({ ...d, sectors: (d.sectors || []).map(s => ({ ...s, pb: pubBlock(d.date, s.flt) })) }, S()); if (d.id) CC.set(d.id, { sig, r }); return r; }
+function C(d) { const sig = d.type + d.date + (d.tot || '') + JSON.stringify(d.sectors), h = CC.get(d.id); if (d.id && h && h.sig === sig) return h.r; const r = Core.compute({ ...d, sectors: (d.sectors || []).map(s => ({ ...s, pb: pubBlock(d.date, s.flt) })) }, S()); const tt = r && Core.parseHM(d.tot); if (tt) { const n = r.block.total ? Math.round(tt * r.block.night / r.block.total) : 0; r.block = { total: tt, night: n, day: tt - n }; } if (d.id) CC.set(d.id, { sig, r }); return r; }
 const tpl = no => DB.tpls.find(t => t.no === String(no).trim());
 function all() { return DB.duties.map(d => ({ d, r: C(d) })).filter(x => x.r).sort((a, b) => a.r.report - b.r.report); }
 const onDuty = (x, pid) => SEATS.some(k => x.d[k] === pid);
@@ -658,12 +669,12 @@ function checks(pid, list = all()) {
 const KINDS = { dp7: 'ديوتي في 7 أيام', dp14: 'ديوتي في 14 يوم', dp28: 'ديوتي في 28 يوم', bl28: 'بلوك في 28 يوم', bl365: 'بلوك في السنة' };
 
 /* ===== SCHEDULE → DUTIES ===== */
-function makeDuty(date, t) { return { id: uid(), type: 'planned', tpl: t.no, date, ac: 'A320', reg: '', tfl: '', capt: '', fo: '', ut: '', sectors: t.sectors.map(s => ({ ...s })) }; }
+function makeDuty(date, t) { return { id: uid(), type: 'planned', sch: true, tpl: t.no, date, ac: 'A320', reg: '', tfl: '', capt: '', fo: '', ut: '', sectors: t.sectors.map(s => ({ ...s })) }; }
 function ensureDuties(R) { let n = 0; DB.cxl = DB.cxl || [];
   for (const d of daysOf(R)) { if (d < (S().balanceStart || '2026-12-15')) continue;
     for (const pair of schedRot(d)) { const t = rotTpl(pair); if (!DB.cxl.includes(d + '|' + t.no) && !DB.duties.some(x => x.date === d && x.tpl === t.no)) { DB.duties.push(makeDuty(d, t)); n++; } } }
   if (n) save(); return n; }
-const seatLocked = (d, seat) => !!(d.lock || (d.lk && d.lk[seat]) || d.type === 'actual' || d.date < TODAY());
+const seatLocked = (d, seat) => !!(d.lock || (d.lk && d.lk[seat]) || d.tot || d.type === 'actual' || d.date < TODAY());
 function lockSeat(d, seat) { d.lk = d.lk || {}; d.lk[seat] = true; }
 
 /* ===== DISTRIBUTION on block time =====
@@ -736,7 +747,7 @@ function snap() { UNDO = JSON.stringify(DB); }
 function undo() { if (!UNDO) return; DB = JSON.parse(UNDO); UNDO = null; save(); render(); toast('رجّعناها كيف ما كانت'); }
 /* put pilot pid in a seat; if he already flies another flight that day the two pilots change places */
 function putPilot(d, seat, pid) {
-  const old = d[seat], other = pid && DB.duties.find(x => x.id !== d.id && x.date === d.date && x[seat] === pid && x.type !== 'actual');
+  const old = d[seat], other = pid && DB.duties.find(x => x.id !== d.id && x.date === d.date && x[seat] === pid);
   d[seat] = pid; lockSeat(d, seat);
   if (other) { other[seat] = old; lockSeat(other, seat); return; }
   if (pid) { const c = act(pid, d.date); if (c && c.auto) { DB.acts = DB.acts.filter(a => a !== c); if (old && !DB.duties.some(x => x.date === d.date && SEATS.some(k => x[k] === old)) && !act(old, d.date)) DB.acts.push({ ...c, id: uid(), pid: old }); } }
@@ -757,13 +768,31 @@ function putPilotTrial(id, seat, pid) { putPilot(DB.duties.find(x => x.id === id
 /* a flight lost its pilot (leave, last day): give it to the best available one */
 function refill(id, seat) { if (seat === 'ut') return ''; const c = candidates(DB.duties.find(x => x.id === id), seat).find(c => !c.why && !c.other); if (c) { const d = DB.duties.find(x => x.id === id); d[seat] = c.p.id; } return c ? c.p.code : ''; }
 function dropFrom(pid, test) { const log = []; for (const x of all()) if (x.d.type !== 'actual' && test(x.d.date)) for (const k of SEATS) { const d = DB.duties.find(z => z.id === x.d.id); if (d[k] !== pid) continue; d[k] = ''; if (d.lk) delete d.lk[k]; const to = refill(d.id, k); if (k !== 'ut') log.push(`${d.tpl} يوم ${dmy(d.date)} ← ${to || 'ما لقيناش بديل'}`); } return log; }
+
+/* ===== FLIGHTS AND CREW COME BY THEMSELVES ===== */
+/* times of coming flights follow the schedule in CWN-JL; a flight taken out of the schedule goes away */
+function syncSched() { const t = TODAY(); let n = 0; DB.duties = DB.duties.filter(d => { if (d.date < t || d.tot || d.type === 'actual' || d.extra) return true; const pr = schedRot(d.date).find(p => p[0].n === d.tpl); if (!pr) { if (d.sch) n++; return !d.sch; }
+    const s = rotTpl(pr).sectors, k = a => a.map(z => z.flt + z.std + z.sta).join(); if (k(s) !== k(d.sectors)) { d.sectors = s; n++; } return true; }); if (n) save(); }
+/* this month and next month always have crew; seats already filled are left alone */
+function autoCrew() { const t = TODAY(), m = t.slice(0, 7);
+  for (const p of [m, nextMonth(m)]) { const R = periodRange(p), a = p + '-01' > t ? p + '-01' : t; ensureDuties(R); const fut = () => DB.duties.filter(d => d.date >= a && Core.dayStart(d.date) < R.b);
+    if (!fut().some(d => d.capt || d.fo)) { distribute(rangeOf(a, lastDay(p))); continue; }
+    for (const id of fut().map(d => d.id)) for (const k of ['capt', 'fo']) { const d = DB.duties.find(x => x.id === id); if (!d[k] && !(d.lk && d.lk[k])) refill(id, k); } fillCodes(R); }
+  save(); }
+/* a ready roster can arrive inside the link (#k=…): start date, then per day the crew of each flight in schedule order */
+const KCODES = ['NAT', 'DAW', 'AME', 'AMZ', 'KHL', 'MKL', 'AAI'];
+function applyCode(txt) { const m = /k=(\d{8})\.([\d.]+)/.exec(txt || ''); if (!m) return 0; const s = m[1], a = Core.dayStart(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`); let n = 0;
+  m[2].split('.').forEach((q, i) => { const date = Core.dateOf(a + i * 1440), rot = schedRot(date); if (q.length !== rot.length * 2) return; ensureDuties(rangeOf(date, date));
+    rot.forEach((pr, j) => { const d = DB.duties.find(x => x.date === date && x.tpl === pr[0].n); if (!d || d.lock) return;
+      ['capt', 'fo'].forEach((k, z) => { const p = DB.pilots.find(p => p.code === KCODES[+q[j * 2 + z] - 1]); if (!p || (d.lk && d.lk[k]) || d[k] === p.id) return; d[k] = p.id; n++; }); }); });
+  save(); return n; }
 /* ===== VIEWS ===== */
-let view = 'dash', rosterMode = 'days', fileId = null;
-const TITLES = { dash: 'الرئيسية', flights: 'أوقات الرحلات', form: 'الروستر', crew: 'الطيارين', file: 'ملف الطيار', sched: 'جدول كراون', settings: 'الإعدادات' };
+let view = 'dash', fileId = null;
+const TITLES = { dash: 'الرحلات', form: 'الروستر', crew: 'الطيارين', file: 'ملف الطيار', sched: 'جدول كراون', settings: 'الإعدادات' };
 function show(v) { view = v; document.body.classList.remove('menu'); const tab = v === 'file' ? 'crew' : v === 'sched' ? 'settings' : v;
   document.querySelectorAll('#nav button,#tabbar button').forEach(b => b.classList.toggle('on', (b.dataset.v || b.dataset.t) === tab)); $('pageTitle').textContent = TITLES[v]; $('perBox').classList.toggle('hide', v === 'dash' || v === 'settings');
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + v)); window.scrollTo(0, 0); render(); }
-function render() { ensureDuties(periodRange()); ({ dash: renderDash, flights: renderFlights, form: renderRoster, crew: renderCrew, file: renderFile, sched: renderSched, settings: fillSettings })[view](); }
+function render() { ensureDuties(periodRange()); ({ dash: renderDash, form: renderRoster, crew: renderCrew, file: renderFile, sched: renderSched, settings: fillSettings })[view](); }
 function fillPeriods(sel) { const o = []; for (let i = 0; i < 16; i++) { const m = 11 + i; o.push(`${2026 + Math.floor(m / 12)}-${String(m % 12 + 1).padStart(2, '0')}`); }
   $('period').innerHTML = o.map(p => `<option value="${p}">${monthName(p)}</option>`).join(''); $('period').value = sel || (o.includes(TODAY().slice(0, 7)) ? TODAY().slice(0, 7) : o[0]); }
 function stepPeriod(n) { const s = $('period'); s.selectedIndex = Math.max(0, Math.min(s.options.length - 1, s.selectedIndex + n)); render(); }
@@ -772,29 +801,36 @@ let toastT; function toast(msg, canUndo) { const t = $('toast'); t.innerHTML = `
 function sheet(title, html) { $('toast').classList.remove('on'); $('shTitle').innerHTML = title; $('shBody').innerHTML = html; $('sh').classList.add('on'); }
 function closeSheet() { $('sh').classList.remove('on'); }
 const code = id => (pilot(id) || {}).code || '';
-const needData = () => !DB.duties.some(d => d.capt || d.fo);
-const dataBox = () => `<div class="card hello"><h2>هذا الجهاز ما فيهوش بيانات</h2><p class="small">اختار ملف البيانات (roster-backup) باش يطلعلك الروستر والطيارين.</p><label class="b p bigbtn">افتح ملف البيانات<input type="file" accept=".json,application/json" onchange="importJSON(this)" hidden></label></div>`;
-
-/* ---------- home ---------- */
-function flightLine(x) { const d = x.d, st = x.r.sectors[0].std;
-  return `<div class="fl"><div class="flh"><b>${dutyLabel(x)}</b><span dir="ltr">${[x.r.sectors[0].from, ...x.r.sectors.map(s => s.to_)].filter(Boolean).join(' – ')}</span><span class="grow"></span><span class="small" dir="ltr">${CL(st)}Z</span></div>
-    <div class="who">${chip(d, 'capt', 'كابتن')}${chip(d, 'fo', 'F/O')}${d.ut ? chip(d, 'ut', 'تدريب') : ''}</div></div>`; }
-function chip(d, seat, lab) { const p = pilot(d[seat]); return `<button class="chip ${p ? '' : 'none'} ${seat}" onclick="openSeat('${d.id}','${seat}')"><small>${lab}</small><b>${p ? p.code : 'فاضية'}</b></button>`; }
-function freeLine(date) { const g = { RES: [], OFF: [], X: [] };
-  for (const p of DB.pilots) { if (!onDate(p, date)) continue; const a = act(p.id, date); if (!a || !CODES[a.code]) continue; (g[a.code] || g.X).push(`<button class="mini c-${a.code}" onclick="openDay('${p.id}','${date}')">${p.code}${g[a.code] ? '' : ' · ' + CODES[a.code]}</button>`); }
-  return `<div class="free">${g.RES.length ? `<span>ريسيرف</span>${g.RES.join('')}` : ''}${g.OFF.length ? `<span>OFF</span>${g.OFF.join('')}` : ''}${g.X.join('')}</div>`; }
-function dayCard(date, label, list) { const xs = list.filter(x => x.d.date === date);
-  return `<div class="card day ${date === TODAY() ? 'now' : ''}"><div class="dh"><b>${label || DAR[dow(date)]}</b><span>${label ? DAR[dow(date)] + ' ' : ''}<bdi dir="ltr">${dmy(date)}</bdi></span></div>${xs.map(flightLine).join('') || '<p class="small">ما فيش رحلات</p>'}${freeLine(date)}</div>`; }
+/* ---------- home: the flights of one day ---------- */
+let SEL = '';
+const nextMonth = p => { const y = +p.slice(0, 4), m = +p.slice(5, 7); return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`; };
+const lastDay = p => Core.dateOf(periodRange(p).b - 1440);
+const flown = d => !!d.tot || realTimes(d);
+function pickDay(d) { SEL = d; renderDash(); }
+function goDay(d) { SEL = d; show('dash'); }
 function renderDash() {
-  if (needData()) { $('dashOut').innerHTML = dataBox(); return; }
-  const t = TODAY(), tm = Core.dateOf(Core.dayStart(t) + 1440); fillCodes(rangeOf(t, tm)); save(); const list = all();
-  const y = +t.slice(0, 4), m = +t.slice(5, 7), nk = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`, R = periodRange(nk), miss = missing(R, list), late = lateTimes(list).length;
-  const upd = (DB.ready || {})[nk], due = t.slice(8) >= '25' && !(upd && upd >= t.slice(0, 8) + '25');
-  $('dashOut').innerHTML = `<div class="card nextc ${miss || due ? '' : 'ok'}"><div class="grow"><small>الروستر الجاي</small><b>${monthName(nk)}</b><span class="small">${miss ? `فيه ${miss} رحلة بدون طاقم كامل` : due ? 'جاهز. حدّثه بالساعات اللي طارت لين اليوم قبل ما تطبعه' : 'جاهز، الرحلات كلها فيها طاقم'}</span></div>
-      <button class="b ${miss || due ? 'p' : ''}" onclick="${miss || due ? `$('period').value='${nk}';show('form');askDistribute()` : `openMonth('${nk}')`}">${miss ? 'وزّعه' : due ? 'حدّثه' : 'افتحه'}</button></div>
-    ${late ? `<div class="card nextc"><div class="grow"><b>${late} رحلات ناقصة أوقات</b><span class="small">توا محسوبة بالبلوك المجدول، صوّر الجورني لوق باش تولّي بالحقيقي</span></div><button class="b" onclick="show('flights')">شوفها</button></div>` : ''}
-    <div class="two">${dayCard(t, 'اليوم', list)}${dayCard(tm, 'بكرة', list)}</div>`;
+  const t = TODAY(), first = S().balanceStart || '2026-12-15', last = lastDay(nextMonth(t.slice(0, 7))); if (!SEL || SEL < first || SEL > last) SEL = t < first ? first : t;
+  ensureDuties(rangeOf(SEL, SEL)); const list = all(), late = lateTimes(list), lateD = [...new Set(late.map(x => x.d.date))], by = {}; for (const x of list) (by[x.d.date] = by[x.d.date] || []).push(x);
+  const xs = by[SEL] || [], keep = $('strip') ? $('strip').scrollLeft : null, moved = $('strip') && $('strip').dataset.sel === SEL;
+  const nk = nextMonth(t.slice(0, 7)), upd = (DB.ready || {})[nk], due = t.slice(8) >= '25' && !(upd && upd >= t.slice(0, 8) + '25');
+  $('dashOut').innerHTML = `<div id="strip" data-sel="${SEL}">${daysOf(rangeOf(first, last)).map(d => `<button class="dy ${d === SEL ? 'on' : ''} ${d === t ? 'today' : ''} ${lateD.includes(d) ? 'late' : by[d] && d <= t && by[d].every(x => flown(x.d)) ? 'done' : ''}" onclick="pickDay('${d}')"><small>${DAR[dow(d)]}</small><b>${+d.slice(8)}</b><small>${MAR[+d.slice(5, 7) - 1]}</small></button>`).join('')}</div>
+    <div class="dayh"><h3>${SEL === t ? 'اليوم، ' : ''}${DAR[dow(SEL)]} ${+SEL.slice(8)} ${MAR[+SEL.slice(5, 7) - 1]}</h3>${SEL !== t && t >= first ? `<button class="b" onclick="pickDay('${t}')">ارجع لليوم</button>` : ''}</div>
+    <div class="grid3">${xs.map(flightCard).join('') || '<p class="small">ما فيش رحلات في اليوم هذا.</p>'}</div>
+    ${due ? `<div class="card nextc"><span class="grow">روستر ${monthName(nk)}: عاود توزيعه على الساعات اللي طارت قبل ما تطبعه.</span><button class="b p" onclick="$('period').value='${nk}';show('form');askDistribute()">وزّع</button></div>` : ''}
+    ${lateD.length ? `<p class="small latep">أيام ناقصها توتال: ${lateD.map(d => `<button onclick="pickDay('${d}')"><bdi dir="ltr">${dmy(d)}</bdi></button>`).join('')}</p>` : ''}`;
+  const s = $('strip'), on = s.querySelector('.on'); if (moved) s.scrollLeft = keep; else if (on) s.scrollLeft += on.getBoundingClientRect().left - s.getBoundingClientRect().left - (s.clientWidth - on.offsetWidth) / 2;
 }
+function flightCard(x) { const d = x.d, r = x.r, a = r.sectors[0], z = r.sectors[r.sectors.length - 1], has = flown(d), sc = schedTotal(d);
+  return `<div class="card fcard ${has ? 'ok' : ''}"><div class="fh"><b dir="ltr">${d.tpl}${r.sectors[1] ? '/' + (r.sectors[1].flt || '').replace(/\D/g, '') : ''}</b><span dir="ltr">${a.from || ''} – ${a.to_ || ''}</span><span class="grow"></span><span class="small" dir="ltr">${CL(a.std)} – ${CL(z.sta)}Z</span></div>
+    <div class="who">${chip(d, 'capt', 'كابتن')}${chip(d, 'fo', 'F/O')}</div>${d.ut ? `<div class="who">${chip(d, 'ut', 'تدريب')}</div>` : ''}
+    <label class="tot"><span>توتال الساعات<small>الذهاب والعودة</small></span><input class="t" inputmode="numeric" data-tot="${d.id}" value="${has ? H(r.block.total) : ''}" placeholder="${H(sc)}" enterkeyhint="done"></label>
+    <div class="dn ${has ? '' : 'pre'}"><span>نهار <bdi dir="ltr">${H(r.block.day)}</bdi></span><span>ليل <bdi dir="ltr">${H(r.block.night)}</bdi></span><span class="grow"></span><span>${has ? 'محسوبة' : 'حسب الجدول'}</span></div></div>`; }
+const schedTotal = d => { const r = C({ ...d, id: '', tot: '', type: 'planned' }); return r ? r.block.total : 0; };
+$('dashOut').addEventListener('change', e => { const t = e.target; if (!t.dataset.tot) return; const d = DB.duties.find(x => x.id === t.dataset.tot), v = Core.parseHM(t.value);
+  if (t.value.trim() && !v) { toast('اكتبها زي 0550 يعني 5 ساعات و50 دقيقة'); return renderDash(); }
+  snap(); d.tot = v ? H(v) : ''; if (!v && d.type === 'actual') { d.type = 'planned'; d.sectors.forEach(s => { s.off = s.on = s.to = s.land = ''; }); } save(); renderDash();
+  const df = v ? Math.abs(v - schedTotal(d)) : 0; toast(!v ? 'انمسح التوتال' : df > 90 ? `تسجلت ${H(v)}، بعيدة على الجدول (${H(schedTotal(d))}). تأكد من الرقم` : 'تسجلت', true); });
+function chip(d, seat, lab) { const p = pilot(d[seat]); return `<button class="chip ${p ? '' : 'none'} ${seat}" onclick="openSeat('${d.id}','${seat}')"><small>${lab}</small><b>${p ? p.code : 'اختار'}</b></button>`; }
 const missing = (R, list = all()) => { ensureDuties(R); return all().filter(x => inR(x, R.a, R.b) && x.d.date >= TODAY() && (!x.d.capt || !x.d.fo)).length; };
 
 /* ---------- roster ---------- */
@@ -805,14 +841,10 @@ function alertsOf(R, list = all()) { const rows = [];
   for (const x of list) if (inR(x, R.a, R.b) && x.d.date >= TODAY() && (!x.d.capt || !x.d.fo)) rows.push(['e', x.d.tpl || '', `يوم ${dmy(x.d.date)} ناقصها ${[!x.d.capt && 'كابتن', !x.d.fo && 'F/O'].filter(Boolean).join(' و')}`]);
   const seen = {}; return rows.filter(r => { const k = r.join('|'); return seen[k] ? false : seen[k] = 1; }); }
 function renderRoster() {
-  const p = $('period').value, R = periodRange(); if (needData()) { $('rosTop').innerHTML = dataBox(); $('days').innerHTML = $('sheet').innerHTML = ''; return; }
-  fillCodes(R); save(); const list = all(), al = alertsOf(R, list), bad = al.filter(a => a[0] === 'e').length, ms = missing(R, list);
-  $('rosTop').innerHTML = `<div class="card noprint"><div class="row"><button class="b p bigbtn" onclick="askDistribute()">${ms ? 'وزّع الرحلات' : 'عاود التوزيع'}</button><button class="b bigbtn" onclick="printForm()">اطبع الفورم</button><span class="grow"></span>
-      <div class="seg"><button class="${rosterMode === 'days' ? 'on' : ''}" onclick="rosterMode='days';renderRoster()">بالأيام</button><button class="${rosterMode === 'form' ? 'on' : ''}" onclick="rosterMode='form';renderRoster()">الفورم</button></div></div>
-      <p class="small hint">${rosterMode === 'days' ? 'اضغط على اسم أي طيار باش تبدّله.' : 'اضغط على أي خانة باش تبدّلها.'}</p>
+  const p = $('period').value, R = periodRange(); fillCodes(R); save(); const list = all(), al = alertsOf(R, list), bad = al.filter(a => a[0] === 'e').length, ms = missing(R, list);
+  $('rosTop').innerHTML = `<div class="card noprint"><div class="row"><button class="b p bigbtn" onclick="askDistribute()">${ms ? 'وزّع الرحلات' : 'عاود التوزيع'}</button><button class="b bigbtn" onclick="printForm()">اطبع</button></div>
+      <p class="small hint">اضغط على أي خانة باش تبدّلها.</p>
       ${al.length ? `<details class="al ${bad ? 'bad' : ''}"><summary>${al.length === 1 ? 'تنبيه واحد' : al.length + ' تنبيهات'}</summary><ul>${al.map(a => `<li><b>${a[1]}</b> ${a[2]}</li>`).join('')}</ul></details>` : ''}</div>`;
-  $('days').classList.toggle('hide', rosterMode !== 'days'); $('sheet').classList.toggle('onlyprint', rosterMode === 'days');
-  if (rosterMode === 'days') $('days').innerHTML = daysOf(R).filter(d => d >= (S().balanceStart || '')).map(d => dayCard(d, '', list)).join('');
   renderForm();
 }
 function printForm() { renderForm(); window.print(); }
@@ -825,11 +857,11 @@ function askDistribute() { const p = $('period').value, t = TODAY(), last = Core
 function runDistribute(a, b) { if (!a || a > b) return; $('shBody').innerHTML = '<p>لحظة، قاعد نوزّع…</p>'; setTimeout(() => { snap(); const bad = distribute(rangeOf(a, b)); DB.ready = DB.ready || {}; DB.ready[$('period').value] = TODAY(); save(); closeSheet(); render(); toast(bad ? `توزع، وفيه ${bad} رحلات ما لقيناش ليها طاقم` : 'تم التوزيع', true); }, 40); }
 
 /* ---------- tap a name: change / swap ---------- */
-function openSeat(id, seat) { const d = DB.duties.find(x => x.id === id); if (!d) return; const lab = { capt: 'الكابتن', fo: 'الـ F/O', ut: 'المتدرب' }[seat], cs = candidates(d, seat), un = d.type === 'actual';
-  sheet(`${d.tpl} · ${DAR[dow(d.date)]} <bdi dir="ltr">${dmy(d.date)}</bdi>`, `<p class="small">${un ? 'الرحلة هذي طارت. بدّل ' + lab + ' بس لو المسجل غلط.' : 'اختار ' + lab + '. الرقم هو بلوك الطيار في الشهر.'}</p>
+function openSeat(id, seat) { const d = DB.duties.find(x => x.id === id); if (!d) return; const lab = { capt: 'الكابتن', fo: 'الـ F/O', ut: 'المتدرب' }[seat], cs = candidates(d, seat), un = d.date < TODAY();
+  sheet(`${d.tpl} · ${DAR[dow(d.date)]} <bdi dir="ltr">${dmy(d.date)}</bdi>`, `<p class="small">${un ? 'اختار ' + lab + ' اللي طار فعلاً.' : 'اختار ' + lab + '. الرقم هو بلوك الطيار في الشهر.'}</p>
     <div class="opts">${cs.map(c => `<button class="opt ${c.now ? 'sel' : ''}" onclick="doSeat('${id}','${seat}','${c.p.id}',${c.why ? 1 : 0})"><b>${c.p.code}</b><span class="grow small">${c.now ? 'الحالي' : c.why ? `<em>${c.why}</em>` : c.other ? `عنده ${c.other}، يتبادلوا` : 'متاح'}</span><bdi dir="ltr">${H(c.bl)}</bdi></button>`).join('') || '<p class="small">ما فيش حد متاح.</p>'}
       ${d[seat] ? `<button class="opt" onclick="doSeat('${id}','${seat}','',0)"><b>خليها فاضية</b></button>` : ''}</div>
-    <div class="row" style="margin-top:14px">${seat !== 'ut' && !d.ut && DB.pilots.some(p => isTrain(p, d.date)) ? `<button class="b" onclick="openSeat('${id}','ut')">زيد متدرب للرحلة</button>` : ''}<button class="b" onclick="closeSheet();openDuty('${id}')">تفاصيل الرحلة</button>${un ? '' : `<button class="b x" onclick="cancelFlight('${id}')">الرحلة ملغية</button>`}</div>`); }
+    <div class="row" style="margin-top:14px">${seat !== 'ut' && !d.ut && DB.pilots.some(p => isTrain(p, d.date)) ? `<button class="b" onclick="openSeat('${id}','ut')">زيد متدرب للرحلة</button>` : ''}<button class="b x" onclick="cancelFlight('${id}')">الرحلة ملغية</button></div>`); }
 function doSeat(id, seat, pid, warn) { const d = DB.duties.find(x => x.id === id); if (d[seat] === pid) return closeSheet(); if (warn && !confirm('فيه مشكلة في الاختيار هذا (مكتوبة جنب اسمه). نحطوه على كل حال؟')) return;
   snap(); putPilot(d, seat, pid); fillCodes(periodRange(d.date.slice(0, 7))); save(); closeSheet(); render(); toast(pid ? `${code(pid)} على رحلة ${d.tpl}` : 'المكان فاضي', true); }
 function cancelFlight(id) { const d = DB.duties.find(x => x.id === id); if (!confirm(`نلغوا رحلة ${d.tpl} يوم ${dmy(d.date)}؟`)) return; snap(); DB.cxl.push(d.date + '|' + d.tpl); DB.duties = DB.duties.filter(x => x.id !== id); fillCodes(periodRange(d.date.slice(0, 7))); save(); closeSheet(); render(); toast('الرحلة تلغت', true); }
@@ -839,19 +871,9 @@ function openDay(pid, date) { const p = pilot(pid), xs = all().filter(x => x.d.d
     <p class="small" style="margin-top:14px">أو حطله:</p><div class="row">${['OFF', 'RES', 'AL', 'SICK', 'TRG', 'ECR'].map(c => `<button class="mini big c-${c}" onclick="doCode('${pid}','${date}','${c}')">${{ OFF: 'OFF', RES: 'ريسيرف', AL: 'إجازة', SICK: 'مرض', TRG: 'تدريب', ECR: 'ECR' }[c]}</button>`).join('')}${a ? `<button class="b" onclick="doCode('${pid}','${date}','')">امسح</button>` : ''}</div>`); }
 function doCode(pid, date, c) { snap(); DB.acts = DB.acts.filter(a => !(a.pid === pid && a.date === date)); if (c) DB.acts.push({ id: uid(), pid, date, code: c }); save(); closeSheet(); render(); toast('تم', true); }
 
-/* ---------- flight times ---------- */
-const lateTimes = (list = all()) => list.filter(x => x.r.dpEnd < Date.now() / 60000 && !realTimes(x.d));
+/* ---------- totals ---------- */
 const realTimes = d => d.type === 'actual' && !d.sectors.every(s => s.off === s.std && s.on === s.sta && !s.to && !s.land);
-function timesCard(x) { const d = x.d; return `<div class="card tcard"><div class="flh"><b>${dutyLabel(x)}</b><span>${DAR[dow(d.date)]} <bdi dir="ltr">${dmy(d.date)}</bdi></span><span class="grow"></span><span class="small">${code(d.capt)} · ${code(d.fo)}</span></div>
-  ${x.r.sectors.map((sc, j) => { const raw = d.sectors[j] || {}, real = realTimes(d); const inp = (k, l) => `<label>${l}<input class="t bin" data-id="${d.id}" data-j="${j}" data-k="${k}" value="${real ? raw[k] || '' : ''}" placeholder="${k === 'off' ? raw.std || '' : k === 'on' ? raw.sta || '' : ''}" inputmode="numeric"></label>`;
-    return `<div class="sec"><div class="small row"><bdi dir="ltr">${sc.flt || ''} ${sc.from || ''}–${sc.to_ || ''}</bdi><span class="grow"></span><span>بلوك <b><bdi dir="ltr">${H(sc.block.total)}</bdi></b></span></div><div class="tg">${inp('off', 'Chks off')}${inp('to', 'T/O')}${inp('land', 'Land')}${inp('on', 'Chks on')}</div></div>`; }).join('')}</div>`; }
-function renderFlights() { if (needData()) { $('fltOut').innerHTML = dataBox(); return; } const list = all(), R = periodRange(), late = lateTimes(list), done = list.filter(x => realTimes(x.d) && inR(x, R.a, R.b)).reverse();
-  $('fltOut').innerHTML = `<div class="card noprint"><label class="b p bigbtn">صوّر الجورني لوق<input type="file" accept="image/*" capture="environment" onchange="scanFile(this)" hidden></label><p class="small hint">أو اكتب الأوقات بإيدك تحت (UTC). المجدول مكتوب بالفاتح.</p></div>
-    <h3 class="sech">ناقصة أوقات (${late.length})</h3><div class="grid3">${late.reverse().map(timesCard).join('') || '<p class="small">ما فيش، كلها مسجلة.</p>'}</div>
-    ${done.length ? `<details class="more"><summary>مسجلة في ${monthName($('period').value)} (${done.length})</summary><div class="grid3">${done.map(timesCard).join('')}</div></details>` : ''}`; }
-$('fltOut').addEventListener('change', e => { const t = e.target; if (!t.classList.contains('bin')) return; const d = DB.duties.find(x => x.id === t.dataset.id), v = Core.parseHM(t.value); if (t.value && v == null) { t.value = ''; return toast('الوقت لازم يكون زي 0615'); }
-  if (d.type === 'actual' && !realTimes(d)) d.sectors.forEach(s => { s.off = s.on = ''; }); d.sectors[+t.dataset.j][t.dataset.k] = v == null ? '' : H(v); t.value = v == null ? '' : H(v);
-  const full = d.sectors.every(s => s.off && s.on), was = d.type; d.type = full ? 'actual' : 'planned'; save(); if (full && was !== 'actual') { toast(`رحلة ${d.tpl} تسجلت`); renderFlights(); } });
+const lateTimes = (list = all()) => list.filter(x => x.r.dpEnd < Date.now() / 60000 && !flown(x.d));
 
 /* ---------- crew ---------- */
 const owe = t => !t ? '' : Math.abs(t.dev) < 90 ? '<span class="tag ac">متساوي</span>' : t.dev < 0 ? `<span class="tag w">ناقصه <bdi dir="ltr">${H(-t.dev)}</bdi></span>` : `<span class="tag pl">زايد <bdi dir="ltr">${H(t.dev)}</bdi></span>`;
@@ -879,7 +901,7 @@ function renderFile() { const p = pilot(fileId); if (!p) return show('crew'); co
   $('fileOut').innerHTML = `<button class="b back" onclick="show('crew')">رجوع للطيارين</button>
    <div class="card"><div class="row"><b class="code" style="font-size:26px">${p.code}</b><span class="grow">${p.name || ''}</span><span class="tag ${train ? 'pl' : 'ac'}">${p.rank === 'CAPT' ? 'كابتن' : 'F/O'}${train ? ' · تدريب' : ''}</span></div>
      <div class="big3"><div><b><bdi dir="ltr">${H(st.bl)}</bdi></b><span>بلوك</span></div><div><b><bdi dir="ltr">${H(st.day)}</bdi></b><span>نهار</span></div><div><b><bdi dir="ltr">${H(st.night)}</bdi></b><span>ليل</span></div><div><b>${st.n}</b><span>رحلة</span></div><div><b>${n('OFF')}</b><span>OFF</span></div><div><b>${n('RES')}</b><span>ريسيرف</span></div></div>${T ? owe(T) : ''}</div>
-   ${train ? `<div class="card"><h2>الترقية</h2><p class="small">${p.lineFrom ? `يترقى يوم <bdi dir="ltr">${dmy(p.lineFrom)}</bdi>، ومن وقتها يدخل في التوزيع.` : 'توا متدرب: تحطه بإيدك على الرحلات من الروستر، وما ياخذش مكان حد. لما يكمّل اختار تاريخ الترقية.'}</p><div class="row"><input type="date" id="upD" value="${p.lineFrom || t}"><button class="b p" onclick="upgrade()">رقّيه</button>${p.lineFrom ? '<button class="b" onclick="upgrade(true)">ألغي التاريخ</button>' : ''}</div></div>` : ''}
+   ${train ? `<div class="card"><h2>الترقية</h2><p class="small">${p.lineFrom ? `يترقى يوم <bdi dir="ltr">${dmy(p.lineFrom)}</bdi>، ومن وقتها يدخل في التوزيع.` : 'توا متدرب: تحطه بإيدك من صفحة الرحلات، وما ياخذش مكان حد. لما يكمّل اختار تاريخ الترقية.'}</p><div class="row"><input type="date" id="upD" value="${p.lineFrom || t}"><button class="b p" onclick="upgrade()">رقّيه</button>${p.lineFrom ? '<button class="b" onclick="upgrade(true)">ألغي التاريخ</button>' : ''}</div></div>` : ''}
    <div class="card"><h2>إجازة أو تدريب</h2><div class="f2"><select id="lvCode"><option value="AL">إجازة</option><option value="SICK">مرض</option><option value="TRG">تدريب</option><option value="OFF">OFF</option></select><label>من<input type="date" id="lvFrom"></label><label>لين<input type="date" id="lvTo"></label><button class="b p" onclick="addLeave()">حط</button></div><p class="small hint">الرحلات اللي عنده في الأيام هذي تمشي لغيره بروحها.</p><div id="lvOut" class="small"></div>
      ${rs.map(r => `<div class="li"><span class="mini c-${r.code}">${CODES[r.code]}</span><span class="grow">من <bdi dir="ltr">${dmy(r.from)}</bdi> لين <bdi dir="ltr">${dmy(r.to)}</bdi></span><button class="b x" onclick="delLeave('${r.code}','${r.from}','${r.to}')">امسح</button></div>`).join('')}</div>
    <div class="card"><h2>رحلاته في ${monthName($('period').value)}</h2>${mine.map(x => `<div class="li"><b>${dutyLabel(x)}</b><span class="grow">${DAR[dow(x.d.date)]} <bdi dir="ltr">${dmy(x.d.date)}</bdi>${x.d.ut === p.id ? ' · متدرب' : ''}</span><bdi dir="ltr">${H(x.r.block.total)}</bdi></div>`).join('') || '<p class="small">ما عندوش رحلات</p>'}</div>
@@ -1003,7 +1025,7 @@ function confirmScan() {
   if (!d) { d = makeDuty(s.date, tplFor(s.no, s.date) || { no: s.no, sectors: [] }); DB.duties.push(d); }
   d.sectors = s.secs.map(x => ({ flt: x.flt, from: x.from, to_: x.to_, std: x.std || (d.sectors.find(y => y.flt === x.flt) || {}).std || '', sta: x.sta || (d.sectors.find(y => y.flt === x.flt) || {}).sta || '', off: x.off, to: x.to, land: x.land, on: x.on }));
   d.type = 'actual'; d.reg = s.reg; d.ac = s.ac || d.ac; d.tfl = s.tfl; if (s.capt) d.capt = s.capt; if (s.fo) d[s.foSeat] = s.fo;
-  save(); $('sm').classList.remove('on'); show('flights'); toast(`رحلة ${s.no} تسجلت`);
+  save(); $('sm').classList.remove('on'); goDay(s.date); toast(`رحلة ${s.no} تسجلت`);
 }
 
 /* ===== LIVE LINK TO CWN-JL (Crown Journey Log) =====
@@ -1069,16 +1091,17 @@ function curDuty() { const sec = cur.sectors.filter(s => s.flt || s.std), full =
   const flown = !full && was && was.type === 'actual' && !realTimes(was); return { ...cur, date: $('dDate').value, tpl: $('dTpl').value.trim() || (sec[0] ? (sec[0].flt || '').replace(/\D/g, '') : ''), reg: $('dReg').value.toUpperCase(), tfl: $('dTfl').value, type: full || flown ? 'actual' : 'planned', sectors: flown ? sec.map(s => ({ ...s, off: s.std, on: s.sta })) : sec }; }
 function calcDuty() { const r = C(curDuty()); $('calc').innerHTML = r ? `بلوك <b><bdi dir="ltr">${H(r.block.total)}</bdi></b> (ليل <bdi dir="ltr">${H(r.block.night)}</bdi>) · الحضور <bdi dir="ltr">${CL(r.report)}Z</bdi> · نهاية الديوتي <bdi dir="ltr">${CL(r.dpEnd)}Z</bdi> · ديوتي <bdi dir="ltr">${H(r.dp.total)}</bdi>` : 'اكتب STD و STA لسكتور واحد على الأقل.'; }
 $('secBody').addEventListener('change', e => { const t = e.target; if (!cur || !t.dataset.k) return; if (t.classList.contains('t')) { const v = Core.parseHM(t.value); t.value = v == null ? '' : H(v); } else t.value = t.value.toUpperCase(); cur.sectors[+t.dataset.i][t.dataset.k] = t.value; calcDuty(); });
-function saveDuty() { const d = curDuty(); if (!d.date || !C(d)) return toast('اكتب التاريخ و STD و STA'); snap(); if (d.id) DB.duties[DB.duties.findIndex(x => x.id === d.id)] = d; else { d.id = uid(); DB.duties.push(d); } save(); closeDuty(); const m = d.date.slice(0, 7); if ([...$('period').options].some(o => o.value === m)) $('period').value = m; show('form'); toast('تسجلت', true); }
+function saveDuty() { const d = curDuty(); if (!d.date || !C(d)) return toast('اكتب التاريخ و STD و STA'); snap(); if (d.id) DB.duties[DB.duties.findIndex(x => x.id === d.id)] = d; else { d.id = uid(); d.extra = true; DB.duties.push(d); } save(); closeDuty(); const m = d.date.slice(0, 7); if ([...$('period').options].some(o => o.value === m)) $('period').value = m; goDay(d.date); toast('تسجلت', true); }
 
 /* ===== DATA ===== */
 function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
 function exportJSON() { dl(`roster-backup-${TODAY()}.json`, JSON.stringify(DB, null, 1), 'application/json'); }
 function importJSON(inp) { const f = inp.files[0]; inp.value = ''; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (!d.pilots || !d.duties) throw 0;
-  if (!needData() && !confirm('نبدلوا البيانات اللي في الجهاز هذا باللي في الملف؟')) return; snap(); DB = migrate(d); save(); show('dash'); toast('البيانات دخلت', true); }).catch(() => toast('الملف هذا مش ملف بيانات الروستر')); }
+  if (!confirm('نبدلوا البيانات اللي في الجهاز هذا باللي في الملف؟')) return; snap(); DB = migrate(d); save(); show('dash'); toast('البيانات دخلت', true); }).catch(() => toast('الملف هذا مش ملف بيانات الروستر')); }
 function exportCSV() { const R = periodRange(), list = all(), rows = [['Rank', 'Code', 'Name', 'Flights', 'Block', 'Block day', 'Block night', 'Duty']];
   DB.pilots.filter(p => inWin(p, R.a, R.b)).forEach(p => { const s = stats(p.id, R.a, R.b, list); if (s.n) rows.push([RANKS[p.rank].label, p.code, p.name, s.n, H(s.bl), H(s.day), H(s.night), H(s.dp)]); }); dl(`block-hours-${$('period').value}.csv`, '\ufeff' + rows.map(r => r.map(v => `"${v || ''}"`).join(',')).join('\n'), 'text/csv'); }
-function wipe() { if (!confirm('نمسحوا كل البيانات من الجهاز هذا؟ احفظ نسخة قبل.')) return; snap(); DB = migrate(seed()); save(); show('dash'); toast('تمسحت', true); }
+function wipe() { if (!confirm('نمسحوا كل البيانات من الجهاز هذا؟ احفظ نسخة قبل.')) return; snap(); DB = migrate(seed()); autoCrew(); show('dash'); toast('تمسحت', true); }
+function pasteCode() { const v = $('kIn').value; snap(); const n = applyCode(v); if (!/k=\d/.test(v)) return toast('الرابط هذا ما فيهوش روستر'); $('kIn').value = ''; autoCrew(); show('dash'); toast(n ? 'الروستر دخل' : 'الروستر موجود من قبل'); }
 /* ===== SETTINGS ===== */
 const SF = ['limitMode', 'balanceStart', 'maxConsec', 'offEvery', 'resCAPT', 'resFO', 'reportCockpit', 'postFlight', 'dp7', 'bl28', 'bl365'];
 function fillSettings() { fillAI(); const s = S(); SF.forEach(k => $('s_' + k).value = s[k]); $('s_minRestH').value = s.minRest / 60; }
@@ -1092,9 +1115,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (view === 'form') renderForm(); }, 200); });
 window.addEventListener('beforeprint', () => { if (view === 'form') document.querySelectorAll('#sheet .sheet').forEach(e => e.style.zoom = ''); }); window.addEventListener('afterprint', () => { if (view === 'form') renderForm(); });
-show('dash'); jlLoad().then(() => { CC.clear(); PB = {}; render();
-  /* from the 25th on, a next month that has no crew yet is distributed by itself */
-  const t = TODAY(), y = +t.slice(0, 4), m = +t.slice(5, 7), nk = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`, R = periodRange(nk); if (t.slice(8) >= '25' && !needData()) { ensureDuties(R); if (!all().some(x => inR(x, R.a, R.b) && (x.d.capt || x.d.fo))) { distribute(R); DB.ready = { ...(DB.ready || {}), [nk]: t }; save(); render(); toast(`${monthName(nk)} توزع بروحه`); } } });
+async function start() { const h = location.hash; if (h) history.replaceState(null, '', location.pathname); await jlLoad(true); CC.clear(); PB = {}; syncSched(); const n = applyCode(h); autoCrew(); render(); if (n) toast('الروستر دخل'); }
+show('dash'); start(); window.addEventListener('hashchange', () => { if (/k=\d/.test(location.hash)) start(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'dash' && !document.activeElement.matches('input')) { if (window.__d !== TODAY()) { SEL = ''; window.__d = TODAY(); } renderDash(); } }); window.__d = TODAY();
 </script>
 </body>
 </html>
