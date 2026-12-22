@@ -303,263 +303,94 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
  td{border-color:#24232a}
  @media (max-width:700px){#tabbar{background:rgba(26,26,31,.92)}#tabbar button.on{background:#2c1d21;color:#f1a7b0}}
 }
+/* ===== V2 simple layout ===== */
+:root{--ink:#1c1b1f;--mut:#6f6a70;--sh:0 1px 3px rgba(60,20,25,.07)}
+.hide{display:none!important}
+button{font-family:inherit}
+.topbar{border:0;min-height:44px}.topbar h2{font-size:22px}
+.per{display:flex;align-items:center;gap:6px}.per button{width:40px;height:40px;border-radius:12px;border:0;background:var(--card);color:var(--brand);font-size:22px;line-height:1;cursor:pointer}.per select{height:40px;min-width:150px;text-align:center;font-weight:600;background:var(--card);border:0;color:var(--ink)}
+.gear2{display:none}
+.card h2{font-size:16px;margin:0 0 10px}.hint{margin:10px 0 0}.back{margin-bottom:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:14px;align-items:start}.grid3 .card{margin:0}
+.nextc{display:flex!important;align-items:center;gap:14px}.nextc small{color:var(--mut)}.nextc b{display:block;font-size:19px}.nextc .b{flex:none}
+.day{padding:14px 16px}.day.now{outline:2px solid var(--brand2)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.dh b{font-size:17px}.dh span{color:var(--mut)}
+.fl{background:none!important;border-radius:0!important;border-top:1px solid var(--line)!important;padding:10px 0!important}
+.flh{display:flex;gap:10px;align-items:baseline}.flh b{font-size:17px}
+.who{display:flex;gap:8px;margin-top:8px}
+.chip{flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer;font-size:14px}.chip small{color:var(--mut);font-size:11.5px}.chip b{font-size:16px;letter-spacing:.3px}
+.chip.fo{background:#e9eff7}.chip.ut{background:#dfe8f7}.chip.none{background:#fdeceb}.chip.none b{color:var(--bad);font-size:13px}
+.free{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--mut)}.free span{margin-inline-start:4px}
+.mini{border:0;border-radius:10px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;font-weight:600;font-size:13px;cursor:pointer;background:#eee;color:#1c1b1f}.mini.big{min-height:44px;padding:0 16px}
+.c-RES{background:#ffec80}.c-OFF{background:#f6c9c6}.c-AL,.c-SICK{background:#ffd980}.c-TRG{background:#c3d3f0}.c-ECR{background:#d8e4bc}
+.al{margin-top:10px;border-radius:12px;background:#fdf3df;padding:10px 14px}.al.bad{background:#fdeceb}.al summary{font-weight:600;color:#7a5206!important}.al.bad summary{color:var(--bad)!important}.al ul{margin:8px 0 0;padding-inline-start:18px;line-height:1.8}
+.opts{display:grid;gap:8px}.opt{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 16px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;text-align:right}.opt b{font-size:16px}.opt em{font-style:normal;color:var(--bad)}.opt.sel{outline:2px solid var(--brand2)}.opt:hover{background:var(--soft)}
+.sheetbox{max-width:480px!important;border-radius:22px!important;min-height:0!important}
+#sh{align-items:center}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}.f label,.f2 label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut)}.f input,.f select{width:100%;min-height:44px}.f2{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.f2 input,.f2 select,.f2 .b{min-height:44px}
+input.t{width:100%;max-width:120px}.tg input.t,.f input.t{max-width:none}
+.li{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--line)}
+.crewgrid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}.pc{text-align:right;color:var(--ink);font-size:14px;padding:16px}.pc .code{font-size:20px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin:12px 0 6px}.big3 b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.big3 span{font-size:12px;color:var(--mut)}
+.tcard .sec{border-top:1px solid var(--line);padding:10px 0}.tcard .tg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;direction:ltr}.tcard .tg label{font-size:11px;color:var(--mut);display:flex;flex-direction:column;gap:3px}.tcard .tg input{width:100%;padding:8px 2px;min-height:42px}
+.more{margin-top:18px}.more>summary{padding:10px 0;font-weight:600}
+input::placeholder{color:#b9b2b5}
+#toast{position:fixed;inset-inline:16px;bottom:24px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#241d1f;color:#fff;border-radius:14px;padding:12px 18px;display:flex;gap:16px;align-items:center;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1;pointer-events:auto}#toast button{border:0;background:none;color:#ffb8c1;font-weight:700;font-size:15px;min-height:32px;cursor:pointer}
+.onlyprint{display:none}#sheet{overflow:visible}
+#v-form,#v-settings,#v-sched{direction:rtl}#schedOut{direction:ltr}#dm .box,#sm .box{direction:rtl}
+.nextc::before{display:none}
+@media (max-width:900px){main{margin-right:0}#side{display:none}.gear2{display:block;border:0;background:none;color:var(--brand);font-weight:600;font-size:14px;min-height:40px}}
+@media (max-width:700px){
+ .topbar{background:var(--bg)!important;color:var(--ink);box-shadow:none!important;border-radius:0!important;padding:calc(12px + env(safe-area-inset-top)) 16px 10px!important;flex-wrap:wrap}.topbar h2{color:var(--ink)!important;font-size:24px}.per{order:3;width:100%}.per select{flex:1;background:var(--card)!important;color:var(--ink)!important}
+ #tabbar{grid-template-columns:repeat(4,1fr)!important}#tabbar button{font-size:13px;min-height:44px}
+ #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+ #sh{align-items:flex-end;padding:0!important}.sheetbox{border-radius:22px 22px 0 0!important;padding:18px 16px calc(22px + env(safe-area-inset-bottom))!important;max-height:86vh;overflow:auto}
+ .seg{width:100%}.seg button{flex:1;min-height:40px}.bigbtn{flex:1;text-align:center;justify-content:center}
+ .sheet{min-width:1050px}
+}
+@media (prefers-color-scheme:dark){:root{--ink:#efeff3;--mut:#a5a2ab}.chip{background:#2c1d21}.chip.fo{background:#1c2736}.chip.ut{background:#212b40}.chip.none{background:#3d1b18}.al{background:#33270f}.al summary{color:#f3c26b!important}.al.bad{background:#3d1b18}.al.bad summary{color:#ff9a90!important}.opt{background:#232329}.opt em{color:#ff9a90}.mini{color:#1c1b1f}.topbar h2{color:var(--ink)!important}.gear2{color:#f1a7b0}.per button{color:#f1a7b0}input::placeholder{color:#5d5a63}}
+@media print{.onlyprint{display:block!important}#days,#tabbar,#toast,.modal,#side,.topbar{display:none!important}main{margin:0!important}.sheet{min-width:0;border-radius:0!important;box-shadow:none!important}.sheet:first-child{break-before:auto}body{direction:rtl;background:#fff}}
+label.b{display:inline-flex;align-items:center;cursor:pointer}.hello .b{margin-top:12px}
 </style>
 </head>
 <body>
 <aside id="side">
   <div class="brand"><img id="sideLogo" alt=""><div><b>روستر الطيارين</b><span>تاج للطيران · A320</span></div></div>
-  <nav id="nav">
-    <button data-v="dash" class="on">الرئيسية</button>
-    <button data-v="flights">الرحلات</button>
-    <button data-v="form">الروستر</button>
-    <button data-v="crew">الطيارين وساعاتهم</button>
-    <div class="grp">متقدم</div>
-    <button data-v="sched">جدول الرحلات</button>
-    <button data-v="duties">كل الديوتيات</button>
-    <button data-v="plan">برنامج الفترة</button>
-    <button data-v="pilots">إضافة وتعديل الطيارين</button>
-    <button data-v="settings">الإعدادات</button>
-  </nav>
+  <nav id="nav"><button data-v="dash" class="on">الرئيسية</button><button data-v="form">الروستر</button><button data-v="flights">أوقات الرحلات</button><button data-v="crew">الطيارين</button><button data-v="settings">الإعدادات</button></nav>
 </aside>
-<div id="shade" onclick="document.body.classList.remove('menu')"></div>
 <main>
-  <div class="topbar noprint">
-    <button class="b burger" onclick="document.body.classList.toggle('menu')">☰</button>
-    <h2 id="pageTitle">الرئيسية</h2>
-    <label>الفترة <select id="period"></select></label>
-    <span class="small hide-m" id="sunToday"></span>
-    <button class="b gear" onclick="document.body.classList.toggle('menu')" title="القائمة"><span></span><span></span><span></span></button>
-  </div>
-  <div class="card noprint row hide"></div>
-
-  <!-- FLIGHTS BOARD -->
-  <section id="v-flights" class="hide">
-    <div class="card noprint">
-      <div class="row">
-        <label class="b p bigbtn" style="cursor:pointer">صوّر الجورني لوق<input type="file" accept="image/*" capture="environment" onchange="scanFile(this)" hidden></label>
-        <button class="b bigbtn" onclick="openDuty()">رحلة إضافية</button>
-      </div>
-      <p class="small" style="margin:8px 0 0">الرحلات جاية من جدول كراون. بعد كل رحلة صوّر الجورني لوق، أو اكتب الأوقات بإيدك. لما تكمل الأوقات الرحلة تولّي <span class="tag ac">Flown</span>.</p>
-      <details style="margin-top:6px"><summary class="small">أدوات إضافية</summary><div class="row" style="margin-top:6px">
-        <button class="b" onclick="loadSchedule()">رجّع رحلات الجدول</button>
-        <button class="b" onclick="importDR()">جيب الطاقم من Daily Rotation</button></div></details>
-      <div id="fltOut" class="small"></div>
-    </div>
-    <div class="card"><div id="board"></div></div>
-  </section>
-
-  <!-- SCHEDULE -->
-  <section id="v-sched" class="hide">
-    <div class="card"><div class="row"><h2 style="margin:0">Crown flight schedule (from CWN-JL)</h2><span class="grow"></span><button class="b" onclick="jlLoad()">↻ Reload from CWN-JL</button></div>
-      <div id="schedOut" style="overflow:auto;margin-top:8px"></div></div>
-  </section>
-
-  <!-- ROSTER FORM -->
-  <section id="v-form" class="hide">
-    <div class="card noprint">
-      <div class="row">
-        <button class="b p bigbtn" onclick="doRoster()">وزّع الروستر</button>
-        <button class="b bigbtn" onclick="window.print()">اطبع</button>
-      </div>
-      <div id="rosterMsg" class="small" style="margin-top:8px"></div>
-      <p class="small" style="margin:8px 0 0">اضغط على أي خانة باش تحط رحلة أو OFF أو RES أو إجازة. الإطار الأحمر يعني الراحة أقل من 10 ساعات.</p>
-      <details style="margin-top:8px"><summary class="small">خيارات الفورم</summary>
-        <div class="row" style="margin-top:8px"><label>Issue <input class="s" id="fIssue" style="width:50px"></label><label>Issue date <input type="date" id="fDate"></label>
-        <label class="small"><input type="checkbox" id="autoOR" checked onchange="renderForm()"> عبّي الأيام الفاضية بـ OFF و RES</label></div>
-      </details>
-    </div>
-    <div id="sheet"></div>
-  </section>
-
-  <!-- PLAN PERIOD -->
-  <section id="v-plan" class="hide">
-    <div class="card">
-      <h2>Daily flight program for this period</h2>
-      <p class="small">Each day is pre-filled from the Crown schedule (same as the Journey Log). Change a day only if the program changes (remove a flight, or add an extra flight number from Settings).</p>
-      <div class="row" style="margin-bottom:10px">
-        <button class="b g" onclick="resetProgram()">Reset to schedule</button>
-        <label class="small"><input type="checkbox" id="reassign"> Re-pick crew for planned (not flown) duties</label>
-        <span class="grow"></span>
-        <button class="b x" onclick="clearPlanned()">Delete planned duties in period</button>
-        <button class="b p" onclick="generate()">Create duties &amp; assign crew fairly</button>
-      </div>
-      <div id="progTable"></div>
-      <div id="genOut" class="small" style="margin-top:10px"></div>
-    </div>
-  </section>
-
-  <!-- HOME -->
-  <section id="v-dash">
-    <div class="quick big noprint">
-      <label><div><b>صوّر الجورني لوق</b><span>بعد كل رحلة، والساعات تتحسب بروحها</span></div><input type="file" accept="image/*" capture="environment" onchange="show('flights');scanFile(this)" hidden></label>
-      <button onclick="show('form')"><div><b>الروستر</b><span>شوفه، وزّعه، واطبعه</span></div></button>
-      <button onclick="show('crew')"><div><b>الطيارين وساعاتهم</b><span>نهار وليل، وشكون ليه وشكون عليه</span></div></button>
-    </div>
-    <div id="nextBox"></div>
-    <div class="today" id="todayBox"></div>
-    <div class="card"><h2>تنبيهات</h2><ul class="warnlist" id="alerts"></ul></div>
-  </section>
-
-  <!-- CREW -->
-  <section id="v-crew" class="hide">
-    <div id="crewOut"></div>
-    <details class="card adv"><summary>تفاصيل العدل (جداول كاملة)</summary>
-      <div class="kpis" id="kpis" style="margin-top:12px"></div>
-      <h2>Captains</h2><div id="tblCAPT"></div>
-      <h2 style="margin-top:14px">First Officers</h2><div id="tblFO"></div>
-      <h2 style="margin-top:14px">U/T First Officers</h2><div id="tblUFO"></div>
-    </details>
-  </section>
-
-  <!-- DUTIES -->
-  <section id="v-duties" class="hide">
-    <div class="card"><h2>Flight duties in this period</h2><div id="dutyList"></div></div>
-  </section>
-
-  <!-- PILOT FILE -->
-  <section id="v-file" class="hide">
-    <div class="card noprint row">
-      <label>Pilot <input id="fSearch" list="fList" placeholder="Type name or code" style="width:260px"></label><datalist id="fList"></datalist>
-      <div class="seg" id="fScope"><button data-s="period" class="on">This period</button><button data-s="month">This month</button><button data-s="year">This year</button></div>
-    </div>
-    <div id="fileOut"></div>
-  </section>
-
-  <!-- PILOTS -->
-  <section id="v-pilots" class="hide">
-    <div class="card">
-      <h2>Add pilot</h2>
-      <div class="row">
-        <select id="pRank"><option value="CAPT">CAPT</option><option value="FO">F/O</option><option value="UFO">U/FO</option></select>
-        <input id="pCode" class="s" placeholder="Code (DAW)">
-        <input id="pName" placeholder="Full name (optional)" style="width:220px">
-        <input id="pId" class="s" placeholder="ID No">
-        <button class="b p" onclick="addPilot()">Add</button>
-      </div>
-    </div>
-    <div class="card"><div class="row"><h2 style="margin:0">Pilots</h2><span class="grow"></span><button class="b" onclick="jlSyncPilots()">↻ Sync names from CWN-JL</button><button class="b" onclick="jlUseActive()">Roster = active crew in CWN-JL</button></div><div id="pilotList" style="margin-top:8px"></div></div>
-  </section>
-
-  <!-- SETTINGS -->
+  <div class="topbar noprint"><h2 id="pageTitle">الرئيسية</h2>
+    <div id="perBox" class="per hide"><button onclick="stepPeriod(-1)" aria-label="الشهر اللي قبل">‹</button><select id="period" onchange="render()" aria-label="الشهر"></select><button onclick="stepPeriod(1)" aria-label="الشهر اللي بعد">›</button></div>
+    <button class="gear2" onclick="show('settings')">الإعدادات</button></div>
+  <section id="v-dash"><div id="dashOut"></div></section>
+  <section id="v-form" class="hide"><div id="rosTop"></div><div id="days" class="grid3 noprint"></div><div id="sheet"></div></section>
+  <section id="v-flights" class="hide"><div id="fltOut"></div></section>
+  <section id="v-crew" class="hide"><div id="crewOut"></div></section>
+  <section id="v-file" class="hide"><div id="fileOut"></div></section>
+  <section id="v-sched" class="hide"><button class="b back" onclick="show('settings')">رجوع للإعدادات</button><div class="card"><div class="row"><h2 class="grow" style="margin:0">الجدول من منظومة الجورني لوق</h2><button class="b" onclick="jlLoad()">حدّث</button></div><div id="schedOut" style="overflow:auto;margin-top:8px"></div></div></section>
   <section id="v-settings" class="hide">
-    <div class="card">
-      <h2>Extra flights (charters / ad-hoc)</h2>
-      <p class="small">Scheduled flights come automatically from the Crown winter schedule. Add here only extra rotations (e.g. a charter) so you can use their number in “Plan period”. Times in UTC.</p>
-      <div id="tplTable"></div>
-      <div class="row" style="margin-top:8px"><button class="b" onclick="addTpl()">+ Add flight</button><button class="b p" onclick="saveTpls()">Save flights</button></div>
-    </div>
-    <div class="card">
-      <h2>Rules</h2>
-      <table style="max-width:760px">
-        <tr><td>Report time before first STD (cockpit)</td><td><input class="t" id="s_reportCockpit"> min</td></tr>
-        <tr><td>Post-flight duty after last chocks-on (DP = FDP + this)</td><td><input class="t" id="s_postFlight"> min</td></tr>
-        <tr><td>Minimum rest between duties</td><td><input class="t" id="s_minRestH"> hours</td></tr>
-        <tr><td>Fairness counted from (day &amp; night hours carry over to the next rosters)</td><td><input type="date" id="s_balanceStart"></td></tr>
-        <tr><td>Short crew mode</td><td><select id="s_resMode"><option value="res">Reserve first — free pilot is RES unless he needs his OFF</option><option value="off">OFF first — RES only if someone else stays OFF</option></select></td></tr>
-        <tr><td>Max working days in a row (flights + RES)</td><td><input class="t" id="s_maxConsec"> days</td></tr>
-        <tr><td>At least 1 OFF in any</td><td><input class="t" id="s_offEvery"> days</td></tr>
-        <tr><td>Reserve (RES) per day — Captains / F/O</td><td><input class="t" id="s_resCAPT"> <input class="t" id="s_resFO"></td></tr>
-        <tr><td>Hours shown in roster form D / N columns</td><td><select id="s_formHours"><option value="dp">Duty (DP)</option><option value="block">Block</option><option value="flight">Flight</option></select></td></tr>
-        <tr><td>Day/night reference airport</td><td><input class="s" id="s_apt"> lat <input class="t" id="s_lat" style="width:80px"> lon <input class="t" id="s_lon" style="width:80px"></td></tr>
-        <tr><td>When a duty/block limit is passed</td><td><select id="s_limitMode"><option value="fair">Fairness first — warn only (pilot agrees with the company)</option><option value="warn">Stay under the limit when possible — warn only</option><option value="block">Block — never roster over the limit</option></select></td></tr>
-        <tr><td>Duty (DP) limit in any 7 / 14 / 28 days</td><td><input class="t" id="s_dp7"> <input class="t" id="s_dp14"> <input class="t" id="s_dp28"> h</td></tr>
-        <tr><td>Block limit in any 28 / 365 days</td><td><input class="t" id="s_bl28"> <input class="t" id="s_bl365"> h</td></tr>
-      </table>
-      <div class="row" style="margin-top:12px"><button class="b p" onclick="saveSettings()">Save rules</button><span class="small">Change these to match the company operations manual.</span></div>
-    </div>
-    <div class="card">
-      <h2>Journey log scanner (AI)</h2>
-      <p class="small">The photo of the journey log is read by an AI model, then you check and confirm. The key is saved only on this device (not in backups). For Gemini, restrict the key to your GitHub Pages address in Google AI Studio / Cloud Console.</p>
-      <div class="row"><select id="ai_provider"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select>
-        <label>Model <input id="ai_model" style="width:200px"></label><label>API key <input id="ai_key" type="password" style="width:260px" autocomplete="off"></label>
-        <button class="b p" onclick="saveAI()">Save</button></div>
-    </div>
-    <div class="card">
-      <h2>Sunrise / sunset at reference airport</h2>
-      <div class="row"><input type="date" id="sunDate"><span id="sunOut" class="small"></span></div>
-    </div>
-    <div class="card">
-      <h2>Data</h2>
-      <p class="small">Data is saved in this browser. Export a backup regularly and import it on another device.</p>
-      <div class="row">
-        <button class="b p" onclick="loadPublished(false)">⬇ Load published roster</button>
-        <button class="b" onclick="exportJSON()">Export backup (.json)</button>
-        <label class="b g" style="cursor:pointer;padding:7px 14px;border-radius:6px;border:1px solid var(--line)">Import backup <input type="file" accept=".json" onchange="importJSON(this)" hidden></label>
-        <button class="b" onclick="exportCSV()">Export period hours (.csv)</button>
-        <span class="grow"></span>
-        <button class="b x" onclick="wipe()">Delete all data</button>
-      </div>
-    </div>
+    <div class="card"><h2>البيانات</h2><p class="small">البيانات محفوظة في الجهاز هذا بس. باش تنقلها لجهاز ثاني: احفظ نسخة وافتحها هناك.</p>
+      <div class="row"><button class="b p" onclick="exportJSON()">احفظ نسخة</button><label class="b">افتح نسخة<input type="file" accept=".json,application/json" onchange="importJSON(this)" hidden></label><button class="b" onclick="exportCSV()">ساعات الشهر (Excel)</button></div></div>
+    <div class="card"><h2>قراءة الجورني لوق بالكاميرا</h2><div class="f"><label>الخدمة<select id="ai_provider"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select></label><label>الموديل<input id="ai_model" dir="ltr"></label><label>المفتاح<input id="ai_key" type="password" autocomplete="off" dir="ltr"></label></div><button class="b p" style="margin-top:12px" onclick="saveAI()">احفظ</button></div>
+    <details class="card"><summary>قواعد التوزيع</summary><div class="f" style="margin-top:12px">
+      <label>أقل راحة بين رحلتين (ساعة)<input class="t" id="s_minRestH"></label><label>يوم OFF على الأقل كل (يوم)<input class="t" id="s_offEvery"></label><label>أقصى أيام شغل ورا بعض<input class="t" id="s_maxConsec"></label>
+      <label>كباتن ريسيرف في اليوم<input class="t" id="s_resCAPT"></label><label>F/O ريسيرف في اليوم<input class="t" id="s_resFO"></label><label>الحضور قبل STD (دقيقة)<input class="t" id="s_reportCockpit"></label><label>بعد آخر Chks on (دقيقة)<input class="t" id="s_postFlight"></label>
+      <label>حد البلوك في 28 يوم (ساعة)<input class="t" id="s_bl28"></label><label>حد البلوك في السنة (ساعة)<input class="t" id="s_bl365"></label><label>حد الديوتي في 7 أيام (ساعة)<input class="t" id="s_dp7"></label>
+      <label>لما يتعدى الحد<select id="s_limitMode"><option value="fair">العدل أولاً، ونبهني</option><option value="warn">حاول تقعد تحت الحد</option><option value="block">ممنوع يتعداه</option></select></label><label>العدل يتحسب من<input type="date" id="s_balanceStart"></label></div><button class="b p" style="margin-top:12px" onclick="saveSettings()">احفظ</button></details>
+    <details class="card"><summary>أكثر</summary><div class="row" style="margin-top:12px"><button class="b" onclick="show('sched')">جدول كراون</button><button class="b" onclick="openDuty()">رحلة إضافية</button><button class="b x" onclick="wipe()">امسح كل البيانات</button></div></details>
   </section>
 </main>
-
-<nav id="tabbar">
-  <button data-t="dash" class="on"><span>الرئيسية</span></button>
-  <button data-t="flights"><span>الرحلات</span></button>
-  <label class="scanbtn"><span>صوّر</span><input type="file" accept="image/*" capture="environment" onchange="show('flights');scanFile(this)" hidden></label>
-  <button data-t="form"><span>الروستر</span></button>
-  <button data-t="crew"><span>الطيارين</span></button>
-</nav>
-
-<!-- SCAN MODAL -->
-<div class="modal" id="sm"><div class="box">
-  <div class="row"><h2 style="margin:0;color:var(--brand)">Journey log — check &amp; confirm</h2><span class="grow"></span><button class="b" onclick="$('sm').classList.remove('on')">✕</button></div>
-  <div class="row" style="align-items:flex-start;margin-top:10px">
-    <div style="flex:0 0 300px;max-width:100%"><img id="smImg" style="width:100%;border:1px solid var(--line);border-radius:8px;cursor:zoom-in" onclick="if(this.src)window.open(this.src)"></div>
-    <div class="grow" style="min-width:300px;overflow:auto" id="smBody"></div>
-  </div>
-  <div class="row" style="margin-top:12px"><span class="grow"></span><button class="b" onclick="$('sm').classList.remove('on')">Cancel</button><button class="b p" onclick="confirmScan()">✓ Confirm &amp; save hours</button></div>
-</div></div>
-
-<!-- CELL MENU -->
-<div class="modal" id="cm"><div class="box" style="max-width:520px">
-  <div class="row"><h2 style="margin:0;color:var(--brand)" id="cmTitle"></h2><span class="grow"></span><button class="b" onclick="$('cm').classList.remove('on')">✕</button></div>
-  <div id="cmDuties" style="margin:10px 0"></div>
-  <div class="row"><button class="b p" onclick="cmNewDuty()">+ Flight duty</button><select id="cmTpl"></select></div>
-  <p class="small" style="margin:12px 0 6px">Or set a code for this day:</p>
-  <div class="row codes">
-    <button class="b" style="background:var(--OFF);color:#fff" onclick="setCode('OFF')">OFF</button>
-    <button class="b" style="background:var(--AL)" onclick="setCode('AL')">A/L</button>
-    <button class="b" style="background:var(--TRG)" onclick="setCode('TRG')">TRG</button>
-    <button class="b" style="background:var(--RES)" onclick="setCode('RES')">RES</button>
-    <button class="b" style="background:var(--ECR)" onclick="setCode('ECR')">ECR</button>
-    <button class="b x" onclick="setCode('')">Clear code</button>
-  </div>
-</div></div>
-
-<!-- DUTY MODAL -->
-<div class="modal" id="dm"><div class="box">
-  <div class="row" style="margin-bottom:10px">
-    <h2 style="margin:0;color:var(--brand)" id="dmTitle">Duty</h2>
-    <div class="seg" id="dmType"><button data-t="planned">Planned</button><button data-t="actual">Flown (journey log)</button></div>
-    <span class="grow"></span><button class="b" onclick="closeDuty()">✕</button>
-  </div>
-  <div class="row">
-    <label>Date <input type="date" id="dDate"></label>
-    <label>Flight <select id="dTpl"></select></label>
-    <label>A/C <input class="s" id="dAc" placeholder="A320"></label>
-    <label>REG <input class="s" id="dReg" placeholder="5A-TAJ"></label>
-    <label>TFL page <input class="s" id="dTfl"></label>
-  </div>
-  <div style="overflow:auto;margin-top:10px">
-  <table class="sectors"><thead><tr><th>#</th><th>FLT No</th><th>From</th><th>To</th><th>STD</th><th>STA</th>
-    <th class="act">Chks off</th><th class="act">T/O</th><th class="act">Land</th><th class="act">Chks on</th><th>Block</th><th>Flight</th></tr></thead>
-    <tbody id="secBody"></tbody></table>
-  </div>
-  <div class="row" style="margin-top:12px">
-    <label>CAPT <select id="dCapt"></select></label><button class="b g" onclick="autoPick('CAPT')">Fair pick</button>
-    <label>F/O <select id="dFo"></select></label><button class="b g" onclick="autoPick('FO')">Fair pick</button>
-    <label>U/FO <select id="dUt"></select></label><button class="b g" onclick="autoPick('UFO')">Fair pick</button>
-  </div>
-  <div id="candBox" class="small"></div>
-  <div class="calc" id="calc"></div>
-  <ul class="warnlist" id="dWarn"></ul>
-  <div class="row" style="margin-top:12px">
-    <button class="b x" id="dDel" onclick="delDuty()">Delete</button><span class="grow"></span>
-    <button class="b" onclick="closeDuty()">Cancel</button><button class="b p" onclick="saveDuty()">Save duty</button>
-  </div>
-</div></div>
-
+<nav id="tabbar"><button data-t="dash" class="on"><span>الرئيسية</span></button><button data-t="form"><span>الروستر</span></button><button data-t="flights"><span>الأوقات</span></button><button data-t="crew"><span>الطيارين</span></button></nav>
+<div id="toast" role="status"></div>
+<div class="modal" id="sh" onclick="if(event.target===this)closeSheet()"><div class="box sheetbox"><div class="row"><h2 id="shTitle" class="grow"></h2><button class="b" onclick="closeSheet()">سكّر</button></div><div id="shBody"></div></div></div>
+<div class="modal" id="sm"><div class="box"><div class="row"><h2 class="grow" style="margin:0">راجع وأكّد</h2><button class="b" onclick="$('sm').classList.remove('on')">سكّر</button></div>
+  <div class="row" style="align-items:flex-start;margin-top:10px"><div style="flex:0 0 300px;max-width:100%"><img id="smImg" alt="صورة الجورني لوق" style="width:100%;border-radius:12px"></div><div class="grow" style="min-width:min(300px,100%);overflow:auto" id="smBody"></div></div>
+  <div class="row" style="margin-top:12px"><button class="b p bigbtn" onclick="confirmScan()">أكّد واحفظ الساعات</button></div></div></div>
+<div class="modal" id="dm"><div class="box"><div class="row"><h2 class="grow" style="margin:0" id="dmTitle"></h2><button class="b" onclick="closeDuty()">سكّر</button></div>
+  <div class="f" style="margin-top:12px"><label>التاريخ<input type="date" id="dDate"></label><label>رقم الرحلة<input id="dTpl" dir="ltr"></label><label>الطيارة<input id="dReg" dir="ltr" placeholder="5A-TAJ"></label><label>TFL<input id="dTfl" dir="ltr"></label></div>
+  <div style="overflow:auto;margin-top:10px" dir="ltr"><table class="sectors"><thead><tr><th>FLT</th><th>From</th><th>To</th><th>STD</th><th>STA</th><th>Chks off</th><th>T/O</th><th>Land</th><th>Chks on</th></tr></thead><tbody id="secBody"></tbody></table></div><div id="calc" class="small" style="margin-top:10px"></div>
+  <div class="row" style="margin-top:12px"><button class="b p bigbtn" onclick="saveDuty()">احفظ</button></div></div></div>
 <script>/* ===== CWN-RST core: time, sun, duty calculations ===== */
 const Core = (() => {
   const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
@@ -645,6 +476,9 @@ const Core = (() => {
       const bA = actual ? off : std, bB = actual ? on : sta;
       const fA = actual ? to : std, fB = actual ? land : sta;
       const block = split(bA, bB, lat, lon), flight = split(fA, fB, lat, lon);
+      /* no real chocks times yet → use the published block time, day/night in the same proportion */
+      const real = actual && !(sc.off === sc.std && sc.on === sc.sta && !sc.to && !sc.land);
+      if (!real && sc.pb && block.total) { block.night = Math.round(sc.pb * block.night / block.total); block.total = sc.pb; block.day = sc.pb - block.night; }
       secs.push({ ...sc, std, sta, off, to, land, on, block, flight });
       ref = bB ?? std;
     }
@@ -714,19 +548,20 @@ const FO_LIST=[["AYOUB SEKLANI","SKL","173"],["OMAR HAQQANI","OMR","172"],["AHME
 const KEY = 'cwn_rst_v3';
 const RANKS = { CAPT: { seat: 'capt', label: 'CAPT', sec: 'CAPTIANS', min: 6 }, FO: { seat: 'fo', label: 'F/O', sec: 'FIRST OFFICERS', min: 7 }, UFO: { seat: 'ut', label: 'U/FO', sec: 'U/T FIRST OFFICER', min: 7 } };
 const CODES = { AL: 'A/L', TRG: 'TRG', OFF: 'OFF', RES: 'RES', ECR: 'ECR', SICK: 'SICK', NONE: '' };
-const DEF = { limitMode: 'fair', balanceStart: '2026-12-15', resMode: 'res', maxConsec: 13, offEvery: 14, resCAPT: 1, resFO: 1, lat: 32.8941, lon: 13.2760, apt: 'HLLM', reportCockpit: 90, postFlight: 30, minRest: 600, nightWeight: 1.5, formHours: 'dp',
+const DEF = { limitMode: 'fair', balanceStart: '2026-12-15', resMode: 'res', maxConsec: 13, offEvery: 14, resCAPT: 1, resFO: 1, lat: 32.8941, lon: 13.2760, apt: 'HLLM', reportCockpit: 90, postFlight: 30, minRest: 600, nightWeight: 1.5, formHours: 'block',
   dp7: 60, dp14: 110, dp28: 190, bl28: 100, bl365: 900 };
-let DB, cur = null, cmCtx = null;
+let DB;
 const LOGO_IMG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAA0JCgsKCA0LCwsPDg0QFCEVFBISFCgdHhghMCoyMS8qLi00O0tANDhHOS0uQllCR05QVFVUMz9dY1xSYktTVFH/2wBDAQ4PDxQRFCcVFSdRNi42UVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVH/wAARCAC9AMoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD06iiigAooooAKKKKACiisvU9Yis12oQ8noO1JtLccYuTsjRlljhQtI4Ue9ZN34htociP94faufmuL3U5sDc2ewrSsfDbNh7lsf7NZc7l8Jv7OMPjZWn8RXkhxENn4VFJfavMAd0qj/YYiuog0uzgXasQP1q0I4wMBFx9KOST3Ye1ivhRxaPrDg4muuP8Apo1M+0aup/1tySPWRq7gKo6KPyo2J/cH5U/ZeYe38jizrWqwMvmEgDsc81dtvFLb8Txce1dHJawS/fiU/hWXe+HLW4y0fyMaXLNbMFOnL4kXbPVbS8A8uQBj2NXa4a+0a809jJHkqO61Y0rxDLAwjuvmj6Z7imqnSQSo3V4O52NFQ21xFdRCSFwympa1OfYWiiigAooooAKKKKACiiigAooooAKKKoateiytCwPzngUm7ajSu7Io65q/kg28B+c9W9Kx9O02bUZCxJCd2NMs7abUbwd8nLGuzt4Ut4VijAAArFL2ju9jpk1SVluRWVjDZxBI1Ge5q1Uc0ghheQjO0ZrCWbULxHvIZlSNOiHvWt7aGCTlqzoaKpaVem+td7LhlODVz2pp31Jas7GV/ass08kdrAXEZwTVnTtQW9VwV2SIcFTWPercaPctJbuCs7YwexrW0uxFtGZWO6WTljUJu5pJJK5fopKw7m5vL2+e0tpFiCckmrbsZxVzcZQwwwBB9a57WtASVGntRtcclfWrWlX05u3srkhnT+Id62KlpTRScqb0OB0zUp9LucHOzOGQ9q7e0uoruBZYmBB/SsXxHpCSxNdQrh1+8B3rI8O6kbK6EL52OcfSs03B2ZvOKqx5ludxRSZBAI6Glrc5QooooAKKKKACiiigAooooAK4/Xrs3F6VU5VOK6u5k8q2kfHQZriY/wB/fggZDPkisar6HRQWrk+h0+hWYtrMOfvPzmtSmRqEiVQMACn1qlZWMJO7uNkVWRlf7pHNYkulW5lzFd7Iz1UNWvd/8ekv+6a4zT7SW/uZIlmZSORzUTdrKxrTjdN3OztYYoIQkWNvqO9VNS1aDT1wx3P2Arm7l7/TJBG1xuI6DNVopVkvhLfBih55qXU6ItUb+83oWZ5dQ1d/OSMlEOQKu6fr8sMgt75Mds+lb1jLaPAPspXZ6CsPxFNpzjbgGcdCtDTiua4KSm+Vo6OKWOZA8bhlPcVl6jplvNP5q3Hkynrg4zXJxXd3bJtR2VT61ow6VeXsRuJLo7QMjBo5+bSwOlyatnQaXZWtoTslEkrdWJya0q4zw2X/ALYZTIzBRjk12dXB3RlVjyytcRlDKVIyDXB67afYtRbZwGO4H0rva53xdbb7VZ842nFKqrq5VCVpWL+gXn2zTkJ+8nymtOuT8HSuXkjz8vXFdZTg7xuTVjyzaCiiirMwooooAKKKKACiiigCvf8A/HjN/u1yejc6mufWuuvEMlpIi9StcZaM1vqCY+8GwaxqbpnTR+Fo7mikU7kB9RS1scxDd/8AHpL/ALprjdNuxZTzS/xEECuyvP8Aj0l/3TXBJGZrnygMlmxWFV2aOqgk00zV0ixk1S6N1cklQc810F7ptpcwbZEChR1HaprG3W1tUiUYwOayPEuo+RF9mjPzv1IqrKMdTPmc52ic/M7WVxJFazEp0yK1dA022u8zzP5jj+E1Z0PRozZF7hctIOM1lyJLoerLtY+UT+lZpW957G7kpJxW50mp6ZDdWRiRFVgPlwK53Sb6WweaxuM7cEc118EqzwrKnRhmuZ8VWQR1uk4zwa0mre8jGk7vkkVvDv8AyHJMdK7OuK8M/wDIV/4DXa0UvhDEfGFYvir/AJBf/Aq2q5/xbcKlksJHLHNVP4WZ09ZozfCBIvHA6Yrsq5Hwcp8+Q44x1rrqVL4TSu/fCiiitDAKKKKACiiigAooooAQjIx61xmsQG11BtoIBOQa7OsvXbA3Vt5iffTms6kbo1pT5ZEujXYurFf7y8GtCuM0i+NjdfP9w8EeldjHIsqB0IKnoacJXQVYcsiO7/49Jf8AdNcjoUSS6oS7BQpzzXYTJ5kLx5xuGK57/hGZAxZbnaSe1TNO6aKpSSi03udC00QBO9ePeuOcjUNe+ZsIG71o/wDCN3B/5fG/Om/8IxIORcYPqKUuaXQcOSF9ToVkhRAgdQAMdaxvE8cM1j5gYF1PGDUH/CN3H/P4350h8Mztw12SPem3Jq1hRUYu/MWfDF1v08rK4G04GTVrWzDNpsg3KxAyOayx4YmXhboqPag+GLg9bxiPTNJc3Law2oc3MmUPC/8AyFPwrtqwtK0FrC888yhuMYrdqqaaVmRWkpSugrhvEt79qvii8rHx+NdFr+pixtii8yuMD2rl9GsW1HUBuyVB3Mamo7+6jWhHl99nT+GbX7PpoY9X5rYpqIsaBFGFAwKdWsVZWOeT5ncKKKKZIUUUUAFFFFABRRRQAUHkYNFFAHN65o+M3NuvH8S1U0fVns5BFKSYie/auuwCMHpWDqmgiVmmtuG67fWsZRafNE6IVFJcszciljmQPGwYH0p9cPBdXuly7fmX1U1vWPiC3mAWb923qaqNRPcmVFrVao2qKjjnilAKODn3qStDEKKKKACikLADJIAqndapaWq5eUE+gpN2Gk3sXKzNU1mCwBQHfLjgCsXUfEskymO2UqDxmqNhpV3qcm9shc8s1ZOpfSJvGjbWZAxutXvehZmP5Cu20uwSwtFjUDd/EadYafBYxBI1G7HLVbqoQtq9yalXm0WwUUUVoYhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAFa6sre7XEsYJ9aw7zw0clrd/wNdLRUuKe5cako7HEtY6nZyfIHJ9QeKINW1G2c5yx9CK7U89RTPIhJyYlz9Kj2dtmae2T+JHJ/8JDqP9z9Ka+v6i6FdmM+1dabaD/nkn5UfZ4P+eSflRyS7h7SH8pxCzapdAqu9h3xU1toF9dENKSqn+9XZrHGn3EVfoKfR7K+4e3a+FWMWx8OWtsd0n7xh+VbCIqLtRQo9BTqK0SS2MpSctwooopkhRRRQAUUUUAFFFFABSVFc3CW0LSyHAFYcVxd6xOVjfyol71LlbQqMW9TdNxCpIMgyPek+0wf89F/OqsOkwRnczMzd8mmzaNbSknLg+xo1CyNEMGGVIIpawrS2ubPVBEZGaEjitm4l8iIyFcgdcUJ9wlG2xJRWXDrcM7bYkZmHaiTWoYZAkyMhPrRzIOR7GpRUcM0c6B42DKfSpKokKKpXep29swQtukP8IqpNqt2G/dWTsvrSckUotmxRWMNeSLat1C0TH1rUt7iK5j3wuGHtQmmJxaJaKqX96ljF5kikr6im6dqUGoKzQ9qLq9g5Xa5dooqqt/bteG1DjzAM4ouKzZaooqjqGpw2DIsoJLnAxQ3YaV9i9RTFfdCJAOoziqNjq8F3NJCSEkQ4we9F0CTZo0UUdqYgorMi1iKS/NmEPmCtOkmmNprc53xLPllhB9yKv6DCIrEHjLc1S8SW5O2dV9ial8O3SvAYWb5h0rL7epu1ekrG1S0lLWxziYGc45qK7/49Zf901IWUEAnBNR3f/HrL/umkxrc5zw0o+3ynArR8SRRHTy7KNwPBrF0hLmS8cWzhG75qfUnure5QX58yH2rFP3bHTKN6l0y/wCFVkFkxfOCeM1Z129+x2TbT87cCrdlLBLbI1vjZjoO1Yviu3do0mB+UcYq3pDQzj71TUPDVmkkbXc37yQnHzc4roenQVieF5UayaMH5gelblOHwk1fjZUv7GG9t2SRAWxwcc1ydjczaVqfkljs3YIrt64W9jM+utGnJL1FTSzRpR1Ti9jr76FL6wZcZDLla5bw9MbLVWt3GAflxXYQIY4EQ9QMVyXiC3az1SO5X7hOTinPS0hUne8O51N9craWjyseg49zXFStcWl7HqEmR5h3fhW1dXH9rS21tEfl4Z6va1pyXOmGNBzGMrRL3ldDg1B2fUv2s63NukqnhhmsEp/aniHJ+aGDt71T0XVDa2E9vMTuUHbWz4etPJtDO3LzHdQnz2JcfZ3NVhhDj0rg5LG4mmubu2J3RvyBXeSHETH2rB8M/NJeZ5Bc05rmaQU5OKbQzQ/EKSoLe7OyUcZPeuiBBAIOQe9c3rXhtZS1zafLJ12iqmi6/JZv9jvgRg4DHtSUnHSQ5QU1zQLtkoPiqY4GdtdHXOabIkviSWSNtylODXR1cTOe5HNEk8TRuMg1z1xo9zZzCa0YkDsK6SihxTCM3HYxotXnhAW7t2DeoqQ65F2hfNajIj/eQH6im+TF/wA81/Kiz7hzR7GbYtcXl2Zp4zGij5RV2+ci1cIu5iMAVYxxgUY9qdtLCb1uc3oVrcwXzSTRlFIrbvrOK+tzHIPoatUlJRsrDlNt3OXtbfUdJuyI0MkJPIrfdEv7QpKhUMOh7VapMUKNtAlPmd+pyv8AZ1/pN15tqPMj9B6VopryAbZYHVx14raqMwxE5Mak/Sko22G583xIyp9SuLm3K2cDbm43HtSaRov2WQ3Nw2+Zv0rYVVQYVQB7CnU+XW7FzWVkFZfiC0N1pzbBlk5FalIabV1YmLs7ow/DFgba1M0oxI3r2rc4PBoAA6cUUJWVhyk5O7ORv9Hf+3UCA+U53HFdbGgjjVF4CjApcAnOBn1pcUlFLYcpuSVyK4JFvJgZOOBWJ4bjuIJp1nhKb2yCa36XHtQ1d3EpWTQlZWr6Jb6hExVQsvUMK1qKbSejEpOLujk/DNlc2WqSR3CEfLwT3rrKTAznAz60tKMeXQc5czuyC4uorfHmNjNSo6yIHQ5U9DVS7sBcsTuxkYNOhtHgiEccnyjpmnrcWli3RVbyZv8AnrR5M3/PWgCzRVbyZv8AnrUsSOg+dt1AiSoZpXQqFQtk847U6fPkPt644qvpsoktuWyynBzQPzJLifbE/lMDIozilt5t9skshwSOay4YpHv7qRclSpA+tT3R8jTI0fhicYpXKt0NEyIACWAB6VXvL0WrRqULbzj6VVvRI1tbCNSxUgnBp2o28l0YNowM5b2obEkupfEsfHzDmquq3b2VusiDJLYpL63IsiIAS68j3qtfw3N1pMK7D5wILChsEupJe6jLbx2rKufNIBrSLAJuY4GKyL20nuIrNVXBjILVo3PleUElbAPFCbG0rIkWWNiAGHPSqtzcyxX0cYx5bVDqaNHBF9lGXVhgDuKdcpNJLbybD/tD0ouJIkD3S3e1pF2HoO9Xqzp7eWTVo5Vz5arzWjTQmFFV3ilZsiTA9KTyZ/8AnrQIs0VW8mf/AJ60eTP/AM9RQAs93DA4V25NTqwZQynIIyDWfNpjSuzmT5mG0n2q7bxCC3ihByI0C5+gxQrjdiSiiimIKKKKACiiigAxUawou7aMbuuKkooAakaxjCjFQtaI8/mv82OgPSrFFAFb7Ggk3hmHOcZqzRRQAYooooAKbJGkgw4yKdRQAzyk3A9x0p9FFABRRRQAUUUUAFFFFABRRRQB/9k=';
 const $ = id => document.getElementById(id);
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const H = Core.hm, CL = Core.clock;
 const SEATS = ['capt', 'fo', 'ut'];
 
-function load() {
-  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.pilots) { d.settings = { ...DEF, ...d.settings }; d.acts = d.acts || []; d.tpls = d.tpls || []; d.form = d.form || {}; return d; } } catch (e) {}
-  return seed();
-}
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.pilots) return migrate(d); } catch (e) {} return migrate(seed()); }
+/* bring data saved by older versions up to date */
+function migrate(d) { d.settings = { ...DEF, ...d.settings }; for (const k of ['acts', 'tpls', 'cxl']) d[k] = d[k] || []; d.form = d.form || {}; d.ready = d.ver >= 2 ? d.ready || {} : {};
+  if (!(d.ver >= 2)) { d.settings.formHours = 'block'; for (const x of d.duties) if (x.date <= '2026-12-31' && (x.capt || x.fo)) x.lock = true;   /* the December roster stays as it was issued */
+    const nat = d.pilots.find(p => p.code === 'NAT'); if (nat && !nat.until) nat.until = '2026-12-31'; d.ver = 2; } return d; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { alert('Could not save in this browser'); } }
 function seed() {
   const P = (rank, code, name = '', staffId = '', active = true) => ({ id: uid(), name, code, staffId, rank, active });
@@ -748,9 +583,11 @@ const schedNos = date => schedRot(date).map(p => p[0].n).join(', ');
 const S = () => DB.settings;
 const pilot = id => DB.pilots.find(p => p.id === id);
 const pname = p => p ? (p.name || p.code) : '';
-const C = d => Core.compute(d, S());
+/* published block time of a flight (BLOCK HRS column of the commercial schedule) */
+let PB = {}; const CC = new Map();
+function pubBlock(date, flt) { if (!PB[date]) { const m = PB[date] = {}; for (const o of [0, 1, 2, 3, 4, 5, 6]) for (const pr of schedRot(Core.dateOf(Core.dayStart(date) + o * 1440))) for (const l of pr) if (!m[l.n]) m[l.n] = Core.parseHM(l.b); } return PB[date][(flt || '').replace(/\D/g, '')] || 0; }
+function C(d) { const sig = d.type + d.date + JSON.stringify(d.sectors), h = CC.get(d.id); if (d.id && h && h.sig === sig) return h.r; const r = Core.compute({ ...d, sectors: (d.sectors || []).map(s => ({ ...s, pb: pubBlock(d.date, s.flt) })) }, S()); if (d.id) CC.set(d.id, { sig, r }); return r; }
 const tpl = no => DB.tpls.find(t => t.no === String(no).trim());
-const tplOK = t => t && t.sectors.length && t.sectors.every(s => Core.parseHM(s.std) != null && Core.parseHM(s.sta) != null);
 function all() { return DB.duties.map(d => ({ d, r: C(d) })).filter(x => x.r).sort((a, b) => a.r.report - b.r.report); }
 const onDuty = (x, pid) => SEATS.some(k => x.d[k] === pid);
 function pilotDuties(pid, list = all()) { return list.filter(x => onDuty(x, pid)); }
@@ -758,391 +595,323 @@ const act = (pid, date) => DB.acts.find(a => a.pid === pid && a.date === date);
 const blockAct = (pid, date) => { const a = act(pid, date); return a && !a.auto && a.code !== 'ECR' ? a : null; };
 const dutyLabel = x => x.d.tpl || x.r.flts || '•';
 
-/* ----- periods: 1-15 and 16-end of month ----- */
-function periodList() {
-  const out = []; const now = new Date();
-  for (let i = 0; i < 30; i++) { const y = 2026 + Math.floor((11 + Math.floor(i / 2)) / 12), m = (11 + Math.floor(i / 2)) % 12, half = i % 2;
-    out.push(`${y}-${String(m + 1).padStart(2, '0')}-${half ? 'B' : 'A'}`); }
-  return out;
-}
-function periodRange(p = $('period').value) {
-  const [y, m, h] = p.split('-'); const Y = +y, M = +m;
-  const last = new Date(Date.UTC(Y, M, 0)).getUTCDate();
-  let d1 = h === 'A' ? 1 : 16, d2 = h === 'A' ? 15 : last;
-  if (h[0] === 'C') { const [x, z] = h.slice(1).split('_').map(Number); d1 = x; d2 = Math.min(z, last); }
-  const a = Date.UTC(Y, M - 1, d1) / 60000, b = Date.UTC(Y, M - 1, d2 + 1) / 60000;
-  return { a, b, days: d2 - d1 + 1, d1, d2, Y, M, mA: Date.UTC(Y, M - 1, 1) / 60000, mB: Date.UTC(Y, M, 1) / 60000 };
-}
+/* ===== PERIOD = one month; the printed form is split 1–15 / 16–end ===== */
 const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-const periodName = p => { const R = periodRange(p); return `${String(R.d1).padStart(2, '0')}–${R.d2} ${MON[R.M - 1]} ${R.Y}`; };
-const inR = (x, a, b) => { const t = Core.dayStart(x.d.date); return t >= a && t < b; };
-const score = st => st.dpDay + st.dpNight * (+S().nightWeight);
-/* ===== FAIRNESS: equal DAY hours and equal NIGHT hours, carried over from the start date =====
-   target = rank average per available day × the pilot's available days (leave / sick / training days don't count)
-   deviation = actual − target  → negative = owed hours, he gets the next duties of that kind */
-function balWin(endM) { const a = Core.dayStart(S().balanceStart || '2026-12-15'); return { a, b: Math.max(endM, a + 1440) }; }
-const LEAVE = ['AL', 'SICK', 'TRG'];
-/* employment dates: a pilot can be rostered only between "from" and "until" (e.g. retirement) */
-const onDate = (p, d) => p.active && (!p.from || d >= p.from) && (!p.until || d <= p.until);
-const inWin = (p, a, b) => p.active && (!p.from || Core.dayStart(p.from) < b) && (!p.until || Core.dayStart(p.until) >= a);
-function availDays(pid, W) { const p = pilot(pid); let n = 0; for (let m = W.a; m < W.b; m += 1440) { const d = Core.dateOf(m); if (p && !onDate(p, d)) continue; const a = act(pid, d); if (!(a && !a.auto && LEAVE.includes(a.code))) n++; } return n; }
-function targets(rnk, W, list) {
-  const ps = DB.pilots.filter(p => p.rank === rnk && inWin(p, W.a, W.b)); const out = {}; let TD = 0, TN = 0, AV = 0;
-  for (const p of ps) { const st = stats(p.id, W.a, W.b, list), av = availDays(p.id, W); out[p.id] = { d: st.dpDay, n: st.dpNight, av, st }; TD += st.dpDay; TN += st.dpNight; AV += av; }
-  for (const id in out) { const o = out[id]; o.td = AV ? TD * o.av / AV : 0; o.tn = AV ? TN * o.av / AV : 0; o.devD = o.d - o.td; o.devN = o.n - o.tn; }
-  return out;
+const MAR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const DAR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const TODAY = () => new Date().toISOString().slice(0, 10);
+const dayIdx = d => Core.dayStart(d) / 1440;
+const dow = d => new Date(d + 'T00:00:00Z').getUTCDay();
+const dmy = d => `${+d.slice(8)}/${+d.slice(5, 7)}`;
+function rangeOf(a, b) { return { a: Core.dayStart(a), b: Core.dayStart(b) + 1440, days: dayIdx(b) - dayIdx(a) + 1 }; }
+function periodRange(p = $('period').value) {
+  const [Y, M, h] = p.split('-'); const last = new Date(Date.UTC(+Y, +M, 0)).getUTCDate();
+  const d1 = h === 'B' ? 16 : 1, d2 = h === 'A' ? 15 : last, z = n => String(n).padStart(2, '0');
+  return { ...rangeOf(`${Y}-${M}-${z(d1)}`, `${Y}-${M}-${z(d2)}`), d1, d2, Y: +Y, M: +M };
 }
-let JIT = 0;   /* random tie-break used for the multi-try roster search */
-/* fairness window = previous half-month + current half-month of the given date */
-function fairWin(date) { const [y, m, d] = date.split('-').map(Number); const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  if (d <= 15) return { a: Date.UTC(y, m - 2, 16) / 60000, b: Date.UTC(y, m - 1, 16) / 60000 };
-  return { a: Date.UTC(y, m - 1, 1) / 60000, b: Date.UTC(y, m - 1, last + 1) / 60000 }; }
+const monthName = p => `${MAR[+p.slice(5, 7) - 1]} ${p.slice(0, 4)}`;
+const inR = (x, a, b) => { const t = Core.dayStart(x.d.date); return t >= a && t < b; };
+function daysOf(R) { const o = []; for (let m = R.a; m < R.b; m += 1440) o.push(Core.dateOf(m)); return o; }
 
+/* ===== PILOT STATUS: on roster / training / line ===== */
+const LEAVE = ['AL', 'SICK', 'TRG'];
+const onDate = (p, d) => p.active && (!p.from || d >= p.from) && (!p.until || d <= p.until);
+const isLine = (p, d) => onDate(p, d) && p.rank !== 'UFO' && (!p.train || !!(p.lineFrom && d >= p.lineFrom));
+const isTrain = (p, d) => onDate(p, d) && !isLine(p, d);
+const inWin = (p, a, b) => p.active && (!p.from || Core.dayStart(p.from) < b) && (!p.until || Core.dayStart(p.until) >= a);
+const lineIn = (p, R) => daysOf(R).some(d => isLine(p, d));
+
+/* ===== HOURS (block time) ===== */
 function stats(pid, a, b, list = all()) {
-  const st = { n: 0, blDay: 0, blNight: 0, flDay: 0, flNight: 0, dpDay: 0, dpNight: 0, planned: 0 };
-  for (const x of pilotDuties(pid, list)) if (inR(x, a, b)) {
-    st.n++; if (x.d.type === 'planned') st.planned++;
-    st.blDay += x.r.block.day; st.blNight += x.r.block.night; st.flDay += x.r.flight.day; st.flNight += x.r.flight.night;
-    st.dpDay += x.r.dp.day; st.dpNight += x.r.dp.night;
-  }
+  const st = { n: 0, bl: 0, day: 0, night: 0, dp: 0 };
+  for (const x of pilotDuties(pid, list)) if (inR(x, a, b)) { st.n++; st.bl += x.r.block.total; st.day += x.r.block.day; st.night += x.r.block.night; st.dp += x.r.dp.total; }
   return st;
 }
-function checks(pid, list = all()) {
-  const out = []; const ds = pilotDuties(pid, list); const s = S();
-  const fd = new Set(ds.map(y => dayIdx(y.d.date))), L = runLimit();
-  for (let i = 0; i < ds.length; i++) {
-    const x = ds[i];
-    { const k = dayIdx(x.d.date); let r = 1; for (let j = k - 1; fd.has(j); j--) r++; for (let j = k + 1; fd.has(j); j++) r++;
-      if (r > L) out.push({ id: x.d.id, lvl: 'e', msg: `${r} flying days in a row on ${x.d.date} (max ${L})` }); }
-    if (i > 0) { const rest = x.r.report - ds[i - 1].r.dpEnd;
-      if (rest < 0) out.push({ id: x.d.id, lvl: 'e', rest: true, msg: `overlapping duties on ${x.d.date}` });
-      else if (rest < s.minRest) out.push({ id: x.d.id, lvl: 'e', rest: true, msg: `rest ${H(rest)} before ${x.d.date} (min ${H(s.minRest)})` }); }
-    const a = blockAct(pid, x.d.date); if (a) out.push({ id: x.d.id, lvl: 'e', msg: `flying on a ${CODES[a.code]} day ${x.d.date}` });
-    const end = x.r.dpEnd;
-    const win = (days, key) => ds.reduce((acc, y) => { const lo = end - days * 1440;
-      if (key === 'dp') return acc + Math.max(0, Math.min(end, y.r.dpEnd) - Math.max(lo, y.r.report));
-      return acc + y.r.sectors.reduce((b, sc) => { const A = sc.off ?? sc.std, B = sc.on ?? sc.sta; return b + Math.max(0, Math.min(end, B) - Math.max(lo, A)); }, 0); }, 0);
-    for (const [days, key, lim, lab] of [[7, 'dp', s.dp7, 'duty / 7 days'], [14, 'dp', s.dp14, 'duty / 14 days'], [28, 'dp', s.dp28, 'duty / 28 days'], [28, 'bl', s.bl28, 'block / 28 days'], [365, 'bl', s.bl365, 'block / 365 days']]) {
-      const v = win(days, key); if (v > lim * 60) out.push({ id: x.d.id, lvl: 'e', msg: `${lab} ${H(v)} > ${lim}h on ${x.d.date}` });
-      else if (v > lim * 60 * 0.9) out.push({ id: x.d.id, lvl: 'w', msg: `${lab} ${H(v)} (near ${lim}h) on ${x.d.date}` });
-    }
-  }
+/* fair share since the start date: rank block hours per available day × his available days (leave and training days are not counted) */
+function availDays(p, W) { return daysOf(W).filter(d => { const a = blockAct(p.id, d); return isLine(p, d) && !(a && LEAVE.includes(a.code)); }).length; }
+function balWin(b) { const a = Core.dayStart(S().balanceStart || '2026-12-15'); return { a, b: Math.max(b, a + 1440) }; }
+function targets(rk, R, list = all()) {
+  const W = balWin(R.b), seat = RANKS[rk].seat, out = {}; let B = 0, N = 0, D = 0, AV = 0;
+  for (const p of DB.pilots) { if (p.rank !== rk || !lineIn(p, R)) continue;
+    const o = { bl: 0, nt: 0, dp: 0, av: availDays(p, W) };
+    for (const x of list) if (x.d[seat] === p.id && inR(x, W.a, W.b)) { o.bl += x.r.block.total; o.nt += x.r.block.night; o.dp += x.r.dp.total; }
+    out[p.id] = o; B += o.bl; N += o.nt; D += o.dp; AV += o.av; }
+  for (const o of Object.values(out)) { const k = AV ? o.av / AV : 0; o.tb = B * k; o.tn = N * k; o.dev = o.bl - o.tb; }
   return out;
 }
 
-/* ---------- views ---------- */
-let view = 'dash';
-const TABS = ['dash', 'flights', 'form', 'crew'];
-const TITLES = { dash: 'الرئيسية', flights: 'الرحلات', crew: 'الطيارين وساعاتهم', sched: 'جدول الرحلات', form: 'الروستر', plan: 'برنامج الفترة', duties: 'كل الديوتيات', file: 'ملف الطيار', pilots: 'إضافة وتعديل الطيارين', settings: 'الإعدادات' };
-function show(v) { view = v; document.body.classList.remove('menu'); document.querySelectorAll('#tabbar [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === v)); window.scrollTo(0, 0); $('pageTitle').textContent = TITLES[v] || ''; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + v)); render(); }
-$('nav').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.v) show(b.dataset.v); };
-function render() {
-  const s = S(), today = new Date().toISOString().slice(0, 10), sn = Core.sun(today, s.lat, s.lon);
-  $('sunToday').textContent = `معيتيقة اليوم: شروق ${H(sn.rise)}Z · غروب ${H(sn.set)}Z`;
-  ({ crew: renderCrew, sched: renderSched, file: renderFile, flights: renderBoard, form: renderForm, plan: renderPlan, dash: renderDash, duties: renderDuties, pilots: renderPilots, settings: fillSettings })[view]();
-}
-
-/* ===== ROSTER FORM (CWN/FO/F-11) ===== */
-function renderForm() {
-  if ($('autoOR').checked) { autoCodes(periodRange()); save(); }
-  const p = $('period').value, R = periodRange(), list = all(), F = DB.form[p] || {};
-  $('fIssue').value = F.issue || '01'; $('fDate').value = F.date || new Date().toISOString().slice(0, 10);
-  const restBad = new Set(), overLim = new Set(); DB.pilots.forEach(pl => checks(pl.id, list).forEach(c => { if (c.rest) restBad.add(pl.id + c.id); if (c.lvl === 'e' && c.msg.includes(' / ')) overLim.add(pl.id + c.id); }));
-  const hk = S().formHours, ncol = 17; const days = [];
-  for (let i = 0; i < ncol; i++) days.push(i < R.days ? Core.dateOf(R.a + i * 1440) : null);
-  const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-  const title = `FLIGHT CREW ROSTER EFFECT FROM ${String(R.d1).padStart(2, '0')} ${MON[R.M - 1]} TILL ${R.d2} ${MON[R.M - 1]} ${R.Y} ISSUE ${F.issue || '01'}`;
-  const head = `<div class="logo"><img src="${LOGO_IMG}" alt=""></div><h3>${title}</h3>`;
-  const colgroup = `<colgroup><col style="width:62px"><col style="width:56px">${days.map((d, i) => i === ncol - 1 ? '<col style="width:44px">' : '<col>').join('')}<col style="width:44px"><col style="width:44px"></colgroup>`;
-  const hdr = `<tr><td class="hl" colspan="2">DATE</td>${days.map(d => `<td class="hd">${d ? d.slice(8) : ''}</td>`).join('')}<td class="hd" colspan="2">HOURS</td></tr>
-    <tr><td class="hl" colspan="2">DAY</td>${days.map(d => `<td class="hd">${d ? DOW[new Date(d + 'T00:00:00Z').getUTCDay()] : ''}</td>`).join('')}<td class="hd">D</td><td class="hd">N</td></tr>`;
-  const block = rank => {
-    const ps = DB.pilots.filter(x => x.rank === rank && inWin(x, R.a, R.b)); const rows = Math.max(7, ps.length);
-    let h = `<tr class="sec"><td colspan="${ncol + 4}">${RANKS[rank].sec}</td></tr>`;
-    for (let i = 0; i < rows; i++) {
-      const pl = ps[i]; const cls = (rank === 'UFO' ? 'ufo ' : '') + (i % 2 ? 'grey' : '');
-      let top = '', bot = '';
-      let hD = 0, hN = 0;
-      if (pl) for (const x of pilotDuties(pl.id, list)) if (inR(x, R.a, R.b)) { hD += x.r[hk].day; hN += x.r[hk].night; }
-      days.forEach(d => {
-        if (!pl || !d || !onDate(pl, d)) { top += `<td class="c"></td>`; bot += `<td class="c sub"></td>`; return; }
-        const xs = pilotDuties(pl.id, list).filter(x => x.d.date === d); const a = act(pl.id, d);
-        const bad = xs.some(x => restBad.has(pl.id + x.d.id)), ovr = xs.some(x => overLim.has(pl.id + x.d.id));
-        const t = xs.length ? dutyLabel(xs[0]) : a ? CODES[a.code] : '';
-        const tip = xs.map(x => `${x.r.sectors.map(s => s.flt).join('/')} report ${CL(x.r.report)}Z DP ${H(x.r.dp.total)} (N ${H(x.r.dp.night)})`).join(' | ');
-        top += `<td class="c ${a ? 'code-' + a.code : ''} ${bad ? 'rest' : ''} ${ovr ? 'over' : ''}" title="${ovr ? 'OVER LIMIT · ' : ''}${tip}" onclick="cell('${pl.id}','${d}')">${t}</td>`;
-        bot += `<td class="c sub ${a ? 'code-' + a.code : ''}" onclick="cell('${pl.id}','${d}')">${xs[1] ? dutyLabel(xs[1]) : ''}</td>`;
-      });
-      const lab = rank === 'CAPT' && i === rows - 1 && !pl ? '' : `${i + 1}<br>${RANKS[rank].label}`;
-      h += `<tr class="${cls}"><td class="rk" rowspan="2">${lab}</td><td class="cd" rowspan="2" ${pl ? `style="cursor:pointer" onclick="openFile('${pl.id}')" title="Open pilot file"` : ''}>${pl ? pl.code : ''}</td>${top}
-        <td class="hr">${pl && (hD || hN) ? H(hD) : ''}</td><td class="hr">${pl && (hD || hN) ? H(hN) : ''}</td></tr><tr class="${cls}">${bot}<td class="hr" colspan="2"></td></tr>`;
-    }
-    return h;
-  };
-  const foot = `<div class="leg"><div style="background:var(--AL)">ALNUAL A/L</div><div style="background:var(--TRG)">TRAINING</div><div style="background:var(--OFF)">OFF</div><div style="background:var(--org)">CAPT</div><div style="background:#fac090">F/O</div><div style="background:var(--ECR)">ECR FLTS</div><div style="background:var(--RES);border:0">RES</div></div>
-    <div class="sigs"><span>PREPARE BY: SHCEDULING.M: ……………………………</span><span>DATE: ${(F.date || new Date().toISOString().slice(0, 10)).split('-').reverse().join(' / ')}</span><span>APPROVED BY OPS.M: ……………………</span></div>
-    <div class="foot"><span>ISSUE 00</span><span style="text-align:right">REV 00.FEB 22<br>CWN/FO/F-11</span></div>`;
-  $('sheet').innerHTML = `<div class="sheet">${head}<table class="ft">${colgroup}${hdr}${block('CAPT')}${block('FO')}</table>${foot}</div>
-    <div class="sheet pb">${head}<table class="ft">${colgroup}${hdr}${block('UFO')}</table>${foot}</div>`;
-  if (window.innerWidth < 700) document.querySelectorAll('#sheet .sheet').forEach(el => el.style.zoom = ((window.innerWidth - 28) / 1050).toFixed(3)); else document.querySelectorAll('#sheet .sheet').forEach(el => el.style.zoom = '');
-}
-['fIssue', 'fDate'].forEach(i => $(i).onchange = () => { const p = $('period').value; DB.form[p] = { issue: $('fIssue').value, date: $('fDate').value }; save(); renderForm(); });
-
-/* cell menu */
-function cell(pid, date) {
-  cmCtx = { pid, date }; const pl = pilot(pid), list = all();
-  $('cmTitle').textContent = `${pl.code} · ${date}`;
-  const xs = pilotDuties(pid, list).filter(x => x.d.date === date);
-  $('cmDuties').innerHTML = xs.map(x => `<div class="row" style="margin-bottom:6px"><button class="b" onclick="$('cm').classList.remove('on');openDuty('${x.d.id}')">Open ${dutyLabel(x)} · ${x.r.sectors.map(s => s.flt).join('/')} · report ${CL(x.r.report)}Z</button></div>`).join('');
-  $('cmTpl').innerHTML = [...schedRot(date).map(rotTpl), ...DB.tpls].map(t => `<option value="${t.no}">${t.no} ${t.sectors.map(x => x.from).concat(t.sectors.slice(-1).map(x => x.to_)).join('-')}${tplOK(t) ? '' : ' (no times)'}</option>`).join('') + '<option value="">— manual —</option>';
-  $('cm').classList.add('on');
-}
-function setCode(code) { const { pid, date } = cmCtx; DB.acts = DB.acts.filter(a => !(a.pid === pid && a.date === date));
-  if (code) DB.acts.push({ id: uid(), pid, date, code });
-  if (!code) DB.acts.push({ id: uid(), pid, date, code: 'NONE' }); save(); $('cm').classList.remove('on'); render(); }
-function cmNewDuty() { $('cm').classList.remove('on'); openDuty(null, cmCtx.date, cmCtx.pid, $('cmTpl').value); }
-
-/* ===== PLAN PERIOD ===== */
-function renderPlan() {
-  const p = $('period').value, R = periodRange(), list = all();
-  DB.prog = DB.prog || {}; const prog = DB.prog[p] || {};
-  let h = `<table style="max-width:900px"><tr><th>Date</th><th>Day</th><th>Flights to operate</th><th>Duties now in roster</th></tr>`;
-  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440);
-    const ex = list.filter(x => x.d.date === d).map(x => `<span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${dutyLabel(x)} ${pilot(x.d.capt)?.code || '?'}/${pilot(x.d.fo)?.code || '?'}${x.d.ut ? '/' + (pilot(x.d.ut)?.code || '') : ''}</span>`).join(' ');
-    h += `<tr><td>${d}</td><td>${new Date(d + 'T00:00:00Z').toUTCString().slice(0, 3)}</td><td><input data-d="${d}" class="prog" value="${prog[d] ?? schedNos(d)}" style="width:200px" placeholder="750, 790"></td><td>${ex}</td></tr>`; }
-  $('progTable').innerHTML = h + '</table>';
-  document.querySelectorAll('.prog').forEach(i => i.onchange = () => { DB.prog[p] = DB.prog[p] || {}; DB.prog[p][i.dataset.d] = i.value; save(); });
-}
-function resetProgram() { const p = $('period').value; DB.prog = DB.prog || {}; delete DB.prog[p]; save(); renderPlan(); }
-function clearPlanned() { const R = periodRange(); const n = DB.duties.filter(d => d.type === 'planned' && inR({ d }, R.a, R.b)).length;
-  if (!n || !confirm(`Delete ${n} planned duties in ${periodName($('period').value)}? Flown duties are kept.`)) return;
-  DB.duties = DB.duties.filter(d => !(d.type === 'planned' && inR({ d }, R.a, R.b))); save(); render(); }
-function makeDuty(date, t) { return { id: uid(), type: 'planned', tpl: t.no, date, ac: 'A320', reg: '', tfl: '', capt: '', fo: '', ut: '', sectors: t.sectors.map(s => ({ ...s })) }; }
-/* candidate ranking shared by Fair pick and the generator */
-function rank(duty, rnk, others) {
-  const r = C(duty), s = S(), seat = RANKS[rnk].seat; const PR = periodRange(), BW = balWin(Math.max(PR.b, Core.dayStart(duty.date) + 1440)), mA = BW.a, mB = BW.b;
-  const T = targets(rnk, BW, others), fd = r.dp.total ? r.dp.day / r.dp.total : 1, fn = 1 - fd;
-  return DB.pilots.filter(p => p.rank === rnk && onDate(p, duty.date) && !SEATS.some(k => k !== seat && duty[k] === p.id)).map(p => {
-    const st = stats(p.id, mA, mB, others); const ds = pilotDuties(p.id, others);
-    const prev = ds.filter(x => x.r.report < r.report).pop(), next = ds.find(x => x.r.report >= r.report);
-    const restB = prev ? r.report - prev.r.dpEnd : null, restA = next ? next.r.report - r.dpEnd : null;
-    const trial = [...others, { d: { ...duty, [seat]: p.id }, r }].sort((a, b) => a.r.report - b.r.report);
-    const lim = checks(p.id, trial).filter(c => c.lvl === 'e' && !c.rest && !c.msg.startsWith('flying'));
-    const hourLim = lim.filter(c => c.msg.includes(' / ')), hard = lim.filter(c => !c.msg.includes(' / '));
-    const warnOnly = (s.limitMode || 'fair') !== 'block';
-    const a = blockAct(p.id, duty.date);
-    let why = '', over = '';
-    if (a) why = CODES[a.code];
-    else if (restB != null && restB < s.minRest) why = `rest before ${H(restB)}`; else if (restA != null && restA < s.minRest) why = `rest after ${H(restA)}`; else if (hard.length) why = hard[0].msg;
-    else if (hourLim.length) { if (warnOnly) over = hourLim[0].msg; else why = hourLim[0].msg; }
-    const t = T[p.id] || { devD: 0, devN: 0 }; const sc = t.devD * fd + t.devN * fn + (JIT ? Math.random() * JIT : 0);   /* most owed (most negative) first */
-    return { p, st, sc, devD: t.devD, devN: t.devN, restB, ok: !why, why, over };
-  }).sort((a, b) => (b.ok - a.ok) || ((S().limitMode || 'fair') === 'warn' ? (!!a.over - !!b.over) : 0) || (a.sc - b.sc) || (a.devN - b.devN) || ((b.restB ?? 1e9) - (a.restB ?? 1e9)));
-}
-/* ===== roster deadline: 1–15 is prepared on the 25th of the month before, 16–end on the 10th ===== */
-function nextRoster(now = new Date()) {
-  const y = now.getUTCFullYear(), m = now.getUTCMonth(), d = now.getUTCDate();
-  let start, dl;
-  if (d < 16) { start = new Date(Date.UTC(y, m, 16)); dl = new Date(Date.UTC(y, m, 10)); }
-  else { start = new Date(Date.UTC(y, m + 1, 1)); dl = new Date(Date.UTC(y, m, 25)); }
-  const key = `${start.getUTCFullYear()}-${String(start.getUTCMonth() + 1).padStart(2, '0')}-${start.getUTCDate() === 1 ? 'A' : 'B'}`;
-  const deadline = dl.toISOString().slice(0, 10), today = now.toISOString().slice(0, 10);
-  return { key, deadline, today, daysLeft: Math.round((Date.parse(deadline) - Date.parse(today)) / 864e5), ready: (DB.ready || {})[key] };
-}
-function prepareRoster(key, auto) {
-  const keep = $('period').value; $('period').value = key; $('reassign').checked = true; generate(); $('reassign').checked = false;
-  DB.ready = DB.ready || {}; DB.ready[key] = new Date().toISOString().slice(0, 10); save();
-  $('period').value = keep; if (!auto) render();
-}
-/* on or after the deadline, the next roster is (re)built once with all the hours flown so far */
-function autoPrepare() { const n = nextRoster(); if (n.today >= n.deadline && !(n.ready && n.ready >= n.deadline)) { prepareRoster(n.key, true); render(); } }
-function renderNext() {
-  const n = nextRoster(), name = periodName(n.key), dd = n.deadline.slice(8) + '/' + n.deadline.slice(5, 7);
-  const done = n.ready && n.ready >= n.deadline;
-  $('nextBox').innerHTML = `<div class="card nextc ${done ? 'ok' : ''}"><div class="row"><div class="grow"><div class="small">الروستر الجاي</div><b style="font-size:17px">${name}</b>
-    <div class="small">${done ? `✓ تجهز يوم ${n.ready.slice(8)}/${n.ready.slice(5, 7)} بكل الساعات اللي طاروها لين توا. راجعه واطبعه.` : n.daysLeft > 0 ? `يتجهز أوتوماتيك يوم <b>${dd}</b> (باقي ${n.daysLeft} ${n.daysLeft === 1 ? 'يوم' : 'أيام'})، على حساب الرحلات اللي تطير لين وقتها.${n.ready ? ' فيه نسخة مبدئية.' : ''}` : `يتجهز توا…`}</div></div>
-    <button class="b ${done ? 'p' : ''}" onclick="$('period').value='${n.key}';show('form')">${done ? 'افتح واطبع' : 'شوف النسخة المبدئية'}</button></div></div>`;
-}
-function doRoster() {
-  if (!confirm('بنوزّع الرحلات المخططة في ' + periodName($('period').value) + ' بالعدل.\nالرحلات اللي طارت ما تتبدلش، والإجازات والأكواد اللي حطيتها بإيدك تقعد.\nنكمل؟')) return;
-  $('rosterMsg').innerHTML = '⏳ قاعد نوزّع...';
-  setTimeout(() => { $('reassign').checked = true; generate(); $('reassign').checked = false;
-    const warn = $('genOut').querySelectorAll('li').length;
-    { const n = nextRoster(); if ($('period').value === n.key && n.today >= n.deadline) { DB.ready = DB.ready || {}; DB.ready[n.key] = n.today; save(); } }
-    $('rosterMsg').innerHTML = `<span class="tag ac">✓ تم</span> الروستر توزع. ${warn ? `<span class="tag w">${warn} تنبيهات</span> شوفهم في الرئيسية.` : 'ما فيش تنبيهات.'}`; renderForm(); }, 30);
-}
-function generate() {
-  const p = $('period').value, R = periodRange(), prog = (DB.prog || {})[p] || {}, msgs = [], re = $('reassign').checked;
-  let created = 0;
-  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440);
-    const want = (prog[d] ?? schedNos(d)).split(/[,\s/]+/).map(s => s.trim()).filter(Boolean);
-    for (const no of want) { const t = tplFor(no, d);
-      if (!t) { msgs.push(`${d}: flight ${no} not in schedule or Settings → Extra flights`); continue; }
-      if (!tplOK(t)) { msgs.push(`${d}: flight ${no} has no STD/STA times`); continue; }
-      const have = DB.duties.filter(x => x.date === d && x.tpl === no).length, need = want.filter(w => w === no).length;
-      for (let k = have; k < need; k++) { DB.duties.push(makeDuty(d, t)); created++; } } }
-  if (re) DB.duties.forEach(d => { if (d.type === 'planned' && !d.lock && inR({ d }, R.a, R.b)) { d.capt = ''; d.fo = ''; d.ut = ''; } });
-  DB.acts = DB.acts.filter(a => !(a.auto && Core.dayStart(a.date) >= R.a && Core.dayStart(a.date) < R.b));
-  const todo = all().filter(x => x.d.type === 'planned' && !x.d.lock && inR(x, R.a, R.b));
-  const empty = []; todo.forEach(x => ['CAPT', 'FO'].forEach(rk => { const k = RANKS[rk].seat; if (!x.d[k]) empty.push([x.d, k, rk]); }));
-  /* try several rosters (first one plain, then with small random tie-breaks) and keep the fairest */
-  const objective = () => { const L = all(), W = balWin(R.b); let o = 0;
-    for (const rk of ['CAPT', 'FO']) { const T = targets(rk, W, L), v = Object.entries(T).filter(([id, t]) => t.av > 0 && inWin(pilot(id), R.a, R.b)).map(e => e[1]); if (v.length > 1) { const r = k => Math.max(...v.map(t => t[k])) - Math.min(...v.map(t => t[k])); o += r('devD') + r('devN'); } }
-    for (const p of DB.pilots) for (const c of checks(p.id, L)) if (c.lvl === 'e' && c.msg.includes(' / ')) { const x = L.find(y => y.d.id === c.id); if (x && inR(x, R.a, R.b)) o += 60; }
-    o += 100000 * empty.filter(([d, k]) => !d[k]).length; return o; };
-  let best = null, filled = 0, moves = 0; const tries = empty.length ? 10 : 1;
-  for (let t = 0; t < tries; t++) {
-    empty.forEach(([d, k]) => d[k] = ''); JIT = t ? 120 : 0; let f = 0;
-    for (const [d, k, rk] of empty) { if (d[k]) continue; const others = all().filter(y => y.d.id !== d.id); const c = rank(d, rk, others).find(c => c.ok); if (c) { d[k] = c.p.id; f++; } }
-    JIT = 0; const mv = balance(R); const ob = objective();
-    if (!best || ob < best.ob) best = { ob, f, mv, snap: empty.map(([d, k]) => d[k]) }; }
-  empty.forEach(([d, k], i) => d[k] = best.snap[i]); filled = best.f; moves = best.mv;
-  empty.forEach(([d, k, rk]) => { if (!d[k]) msgs.push(`${d.date} ${d.tpl}: no legal ${RANKS[rk].label}`); });
-  autoCodes(R);
-  { const L = all(); for (const p of DB.pilots) for (const c of checks(p.id, L)) { const x = L.find(y => y.d.id === c.id); if (x && inR(x, R.a, R.b) && c.lvl === 'e' && c.msg.includes(' / ')) msgs.push(`⚠ <b>${p.code}</b> over the limit: ${c.msg}`); } }
-  save();
-  $('genOut').innerHTML = `<b>${created}</b> duties created, <b>${filled}</b> seats assigned, <b>${moves}</b> swaps to even out hours.` + (msgs.length ? `<ul class="warnlist">${msgs.map(m => `<li><span class="tag w">Check</span> ${m}</li>`).join('')}</ul>` : '');
-  renderPlan();
-}
-
-/* fill every non-flying day: RES for N pilots per rank (fair by RES count), OFF for the others. Manual codes are kept. */
-/* short-crew rules */
-const dayIdx = d => Core.dayStart(d) / 1440;
+/* ===== CHECKS: rest, days in a row, hour limits ===== */
 const runLimit = () => Math.min(+S().maxConsec || 13, (+S().offEvery || 14) - 1);
-/* fill every non-flying day with OFF or RES.
-   1) OFF is forced when the pilot needs it: max days in a row (flights + RES) or no OFF for too long.
-   2) RES for N pilots per rank, fairly (fewest RES first).  3) everybody else OFF.  Manual codes are kept. */
-function autoCodes(R) {
-  DB.acts = DB.acts.filter(a => !(a.auto && Core.dayStart(a.date) >= R.a && Core.dayStart(a.date) < R.b));
-  const list = all(), s = S(), maxC = +s.maxConsec || 13, gap = +s.offEvery || 14, resFirst = (s.resMode || 'res') === 'res';
-  const fly = {}, resN = {}, offN = {}, lastOff = {};
-  for (const p of DB.pilots) { fly[p.id] = new Set(pilotDuties(p.id, list).map(x => dayIdx(x.d.date)));
-    resN[p.id] = DB.acts.filter(a => a.pid === p.id && a.code === 'RES').length; offN[p.id] = DB.acts.filter(a => a.pid === p.id && a.code === 'OFF').length;
-    const prev = DB.acts.filter(a => a.pid === p.id && ['OFF', 'AL', 'SICK'].includes(a.code) && Core.dayStart(a.date) < R.a).map(a => dayIdx(a.date));
-    lastOff[p.id] = prev.length ? Math.max(...prev) : R.a / 1440 - 1; }
-  const working = (pid, k) => fly[pid].has(k) || (DB.acts.find(a => a.pid === pid && dayIdx(a.date) === k && ['RES', 'TRG', 'ECR'].includes(a.code)));
-  const blocked = (pid, k) => fly[pid].has(k) || DB.acts.some(a => a.pid === pid && dayIdx(a.date) === k);
-  DB.resGap = []; DB.offForced = 0;
-  const today = new Date().toISOString().slice(0, 10);
-  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440), k = dayIdx(d);
-    if (d < today) continue;   /* past days: keep what really happened, don't invent OFF/RES */
-    for (const rnk of ['CAPT', 'FO']) {
-      const free = DB.pilots.filter(p => p.rank === rnk && onDate(p, d) && !act(p.id, d) && !fly[p.id].has(k));
-      const must = new Set(free.filter(p => {
-        if (k - lastOff[p.id] >= gap) return true;                                   /* too long without OFF */
-        let nf = k + 1; while (nf < k + 15 && blocked(p.id, nf)) nf++;               /* next free day */
-        if (nf - lastOff[p.id] > gap) return true;                                   /* next chance comes too late */
-        let before = 0; for (let j = k - 1; working(p.id, j); j--) before++;
-        let after = 0; for (let j = k + 1; fly[p.id].has(j); j++) after++;
-        return before + 1 + after > maxC;                                            /* RES today would make too many days in a row */
-      }).map(p => p.id));
-      const want = +s['res' + rnk] || 0;
-      const cands = free.filter(p => !must.has(p.id) && !pilotDuties(p.id, list).some(x => x.d.date < d && Core.dateOf(x.r.dpEnd) === d && x.r.dpEnd % 1440 > 120))
-        .sort((a, b) => resN[a.id] - resN[b.id] || offN[b.id] - offN[a.id] || DB.pilots.indexOf(a) - DB.pilots.indexOf(b));
-      const n = resFirst ? Math.min(want, cands.length) : Math.min(want, cands.length, Math.max(0, free.length - 1));
-      if (n < want) DB.resGap.push(`${d.slice(8)}/${d.slice(5, 7)} ${RANKS[rnk].label}`);
-      const res = new Set(cands.slice(0, n).map(p => p.id));
-      for (const p of free) { const code = res.has(p.id) ? 'RES' : 'OFF'; DB.acts.push({ id: uid(), pid: p.id, date: d, code, auto: true });
-        if (code === 'RES') resN[p.id]++; else { offN[p.id]++; lastOff[p.id] = k; if (must.has(p.id)) DB.offForced++; } } } }
+function checks(pid, list = all()) {
+  const out = [], ds = pilotDuties(pid, list), s = S(), L = runLimit(), fd = new Set(ds.map(y => dayIdx(y.d.date)));
+  ds.forEach((x, i) => { const k = dayIdx(x.d.date), add = (kind, lvl, v, lim) => out.push({ id: x.d.id, date: x.d.date, kind, lvl, v, lim });
+    let r = 1; for (let j = k - 1; fd.has(j); j--) r++; for (let j = k + 1; fd.has(j); j++) r++;
+    if (r > L) add('run', 'e', r, L);
+    if (i > 0) { const rest = x.r.report - ds[i - 1].r.dpEnd; if (rest < s.minRest) add('rest', 'e', rest, s.minRest); }
+    const a = blockAct(pid, x.d.date); if (a) add('code', 'e', a.code);
+    for (const [kind, n, key, lim] of [['dp7', 7, 'dp', s.dp7], ['dp14', 14, 'dp', s.dp14], ['dp28', 28, 'dp', s.dp28], ['bl28', 28, 'block', s.bl28], ['bl365', 365, 'block', s.bl365]]) {
+      let v = 0; for (let j = i; j >= 0 && k - dayIdx(ds[j].d.date) < n; j--) v += ds[j].r[key].total;
+      if (v > lim * 60) add(kind, 'h', v, lim * 60); }
+  });
+  return out;
+}
+const KINDS = { dp7: 'ديوتي في 7 أيام', dp14: 'ديوتي في 14 يوم', dp28: 'ديوتي في 28 يوم', bl28: 'بلوك في 28 يوم', bl365: 'بلوك في السنة' };
+
+/* ===== SCHEDULE → DUTIES ===== */
+function makeDuty(date, t) { return { id: uid(), type: 'planned', tpl: t.no, date, ac: 'A320', reg: '', tfl: '', capt: '', fo: '', ut: '', sectors: t.sectors.map(s => ({ ...s })) }; }
+function ensureDuties(R) { let n = 0; DB.cxl = DB.cxl || [];
+  for (const d of daysOf(R)) { if (d < (S().balanceStart || '2026-12-15')) continue;
+    for (const pair of schedRot(d)) { const t = rotTpl(pair); if (!DB.cxl.includes(d + '|' + t.no) && !DB.duties.some(x => x.date === d && x.tpl === t.no)) { DB.duties.push(makeDuty(d, t)); n++; } } }
+  if (n) save(); return n; }
+const seatLocked = (d, seat) => !!(d.lock || (d.lk && d.lk[seat]) || d.type === 'actual' || d.date < TODAY());
+function lockSeat(d, seat) { d.lk = d.lk || {}; d.lk[seat] = true; }
+
+/* ===== DISTRIBUTION on block time =====
+   Every open seat is given to a pilot so that block hours come out equal, night block equal, and duty hours close.
+   Never broken: rest, leave, max days in a row. Seats fixed by hand, flown flights and past days are not touched. */
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function solveRank(rk, R) {
+  const seat = RANKS[rk].seat, s = S(), ps = DB.pilots.filter(p => p.rank === rk && lineIn(p, R)); if (!ps.length) return;
+  for (const d of DB.duties) if (inR({ d }, R.a, R.b) && !seatLocked(d, seat)) d[seat] = '';
+  const list = all(), W = balWin(R.b), T = targets(rk, R, list), ix = Object.fromEntries(ps.map((p, i) => [p.id, i]));
+  const ev = [], slots = [];
+  for (const x of list) { const open = inR(x, R.a, R.b) && !seatLocked(x.d, seat); const base = { rep: x.r.report, end: x.r.dpEnd, k: dayIdx(x.d.date), bl: x.r.block.total, nt: x.r.block.night, dp: x.r.dp.total, cnt: inR(x, W.a, W.b), d: x.d };
+    if (open) { base.free = true; base.own = -1; base.el = ps.map(p => isLine(p, x.d.date) && !blockAct(p.id, x.d.date) && !SEATS.some(q => q !== seat && x.d[q] === p.id)); slots.push(base); ev.push(base); }
+    else for (const q of SEATS) if (x.d[q] && ix[x.d[q]] != null) ev.push({ ...base, own: ix[x.d[q]], cnt: base.cnt && q === seat }); }
+  if (!slots.length) return;
+  /* the rank totals including the open flights, shared by available days */
+  let B = 0, N = 0, D = 0, AV = 0; for (const p of ps) { const t = T[p.id]; B += t.bl; N += t.nt; D += t.dp; AV += t.av; } for (const e of slots) { B += e.bl; N += e.nt; D += e.dp; }
+  const tg = ps.map(p => { const k = T[p.id].av / (AV || 1); return { b: B * k, n: N * k, d: D * k }; });
+  const L = runLimit(), mode = s.limitMode || 'fair', wl = mode === 'block' ? 1e5 : mode === 'warn' ? 60 : 1.5;
+  const cost = i => { if (i < 0) return 0; let c = 0, b = 0, n = 0, d = 0, prev = null, run = 0; const q = [];
+    for (const e of ev) { if (e.own !== i) continue;
+      if (prev) { const rest = e.rep - prev.end; if (rest < s.minRest) c += 1e6 + (s.minRest - rest) * 100; }
+      run = prev && e.k - prev.k <= 1 ? (e.k === prev.k ? run : run + 1) : 1; if (run > L) c += 1e6; else if (run > 5) c += 25 * (run - 5);
+      q.push(e); let v = 0, w = 0; for (let j = q.length - 1; j >= 0 && e.k - q[j].k < 28; j--) { v += q[j].bl; if (e.k - q[j].k < 7) w += q[j].dp; }
+      if (v > s.bl28 * 60) c += wl * (v - s.bl28 * 60) / 60; if (w > s.dp7 * 60) c += 8 * wl * (w - s.dp7 * 60) / 60;
+      if (e.cnt) { b += e.bl; n += e.nt; d += e.dp; } prev = e; }
+    return c + 12 * ((b - tg[i].b) / 60) ** 2 + 4 * ((n - tg[i].n) / 60) ** 2 + 0.4 * ((d - tg[i].d) / 60) ** 2; };
+  const P = ps.length, EMPTY = 2e5, rnd = rng(R.a + (rk === 'FO' ? 7 : 3)); let best = null;
+  for (let t = 0; t < 3; t++) { slots.forEach(e => e.own = -1); const cs = ps.map((_, i) => cost(i)); let tot = cs.reduce((a, b) => a + b, 0) + slots.length * EMPTY;
+    const IT = 45000;
+    for (let it = 0; it < IT; it++) { const temp = 400 * (1 - it / IT) ** 3 + 0.05, e = slots[(rnd() * slots.length) | 0], o1 = e.own;
+      let f = null, n1; if (rnd() < 0.5 && slots.length > 1) { f = slots[(rnd() * slots.length) | 0]; if (f === e || f.own === e.own) continue; n1 = f.own; if ((n1 >= 0 && !e.el[n1]) || (o1 >= 0 && !f.el[o1])) continue; }
+      else { n1 = (rnd() * P) | 0; if (n1 === o1 || !e.el[n1]) continue; }
+      e.own = n1; if (f) f.own = o1; const c1 = o1 >= 0 ? cost(o1) : 0, c2 = n1 >= 0 ? cost(n1) : 0;
+      const dl = c1 + c2 - (o1 >= 0 ? cs[o1] : 0) - (n1 >= 0 ? cs[n1] : 0) + (f ? 0 : (o1 < 0 ? -EMPTY : 0));
+      if (dl <= 0 || rnd() < Math.exp(-dl / temp)) { if (o1 >= 0) cs[o1] = c1; if (n1 >= 0) cs[n1] = c2; tot += dl; } else { e.own = o1; if (f) f.own = n1; }
+      if (it > IT * 0.6 && (!best || tot < best.tot - 1e-6)) best = { tot, own: slots.map(z => z.own) }; } }
+  slots.forEach((e, i) => { e.d[seat] = best.own[i] >= 0 ? ps[best.own[i]].id : ''; });
+}
+function distribute(R) {
+  ensureDuties(R); solveRank('CAPT', R); solveRank('FO', R); fillCodes(R, true); save();
+  const L = all().filter(x => inR(x, R.a, R.b)); return L.filter(x => !x.d.capt || !x.d.fo).length;
 }
 
-/* move planned duties from the most-loaded to the least-loaded pilot while it narrows the gap and stays legal */
-function balance(R) {
-  const W = balWin(R.b); let moves = 0;
-  for (const rnk of ['CAPT', 'FO']) { const seat = RANKS[rnk].seat;
-    for (let it = 0; it < 300; it++) {
-      const list = all(), T = targets(rnk, W, list), ids = Object.keys(T).filter(id => inWin(pilot(id), R.a, R.b)); if (ids.length < 2) break;
-      const dD = {}, dN = {}; ids.forEach(id => { dD[id] = T[id].devD; dN[id] = T[id].devN; });
-      const rng = o => Math.max(...Object.values(o)) - Math.min(...Object.values(o));
-      const spread = () => rng(dD) + rng(dN);
-      const base = spread(); let best = null;
-      const mine = list.filter(x => x.d.type === 'planned' && !x.d.lock && inR(x, R.a, R.b) && x.d[seat] && dD[x.d[seat]] != null);
-      for (const x of mine) { const from = x.d[seat], d = x.r.dp.day, n = x.r.dp.night;
-        for (const c of rank({ ...x.d, [seat]: '' }, rnk, list.filter(y => y.d.id !== x.d.id))) { if (!c.ok || (c.over && (S().limitMode || 'fair') === 'warn') || c.p.id === from || dD[c.p.id] == null) continue;
-          dD[from] -= d; dD[c.p.id] += d; dN[from] -= n; dN[c.p.id] += n; const ns = spread(); dD[from] += d; dD[c.p.id] -= d; dN[from] += n; dN[c.p.id] -= n;
-          if (ns < base - 1 && (!best || ns < best.ns)) best = { d: x.d, to: c.p.id, ns }; } }
-      if (!best) for (const x of mine) for (const y of mine) { const A = x.d[seat], B = y.d[seat]; if (x === y || A === B) continue;
-        const ed = y.r.dp.day - x.r.dp.day, en = y.r.dp.night - x.r.dp.night; if (Math.abs(ed) + Math.abs(en) < 5) continue;
-        dD[A] += ed; dD[B] -= ed; dN[A] += en; dN[B] -= en; const ns = spread(); dD[A] -= ed; dD[B] += ed; dN[A] -= en; dN[B] += en;
-        if (ns < base - 1 && (!best || ns < best.ns)) { x.d[seat] = B; y.d[seat] = A; const L2 = all();
-          const hardOnly = (S().limitMode || 'fair') !== 'block';
-          const legal = [A, B].every(pid => !checks(pid, L2).some(c => c.lvl === 'e' && !(hardOnly && c.msg.includes(' / '))) && !blockAct(pid, (pid === A ? y : x).d.date));
-          x.d[seat] = A; y.d[seat] = B; if (legal) best = { swap: [x.d, y.d, A, B], ns }; } }
-      if (!best) break;
-      if (best.swap) { const [dx, dy, A, B] = best.swap; dx[seat] = B; dy[seat] = A; } else best.d[seat] = best.to; moves++; } }
-  return moves;
+/* ===== free days: RES or OFF. clear = redo the automatic ones (from today on) ===== */
+function fillCodes(R, clear) {
+  const list = all(), s = S(), today = TODAY(), gap = +s.offEvery || 14, maxC = +s.maxConsec || 13, fly = {}, resN = {}, offN = {}, lastOff = {}, start = Math.max(R.a, Core.dayStart(today));
+  for (const p of DB.pilots) fly[p.id] = new Set(pilotDuties(p.id, list).map(x => dayIdx(x.d.date)));
+  DB.acts = DB.acts.filter(a => { if (!a.auto) return true; if (fly[a.pid] && fly[a.pid].has(dayIdx(a.date))) return false; const p = pilot(a.pid); if (!p || !isLine(p, a.date)) return false; const m = Core.dayStart(a.date); return !(clear && m >= start && m < R.b); });
+  for (const p of DB.pilots) { const mine = DB.acts.filter(a => a.pid === p.id); resN[p.id] = mine.filter(a => a.code === 'RES').length; offN[p.id] = mine.filter(a => a.code === 'OFF').length;
+    const prev = mine.filter(a => ['OFF', 'AL', 'SICK'].includes(a.code) && Core.dayStart(a.date) < start).map(a => dayIdx(a.date)); lastOff[p.id] = prev.length ? Math.max(...prev) : start / 1440 - 1; }
+  const codeAt = (pid, k) => DB.acts.find(a => a.pid === pid && dayIdx(a.date) === k);
+  const work = (pid, k) => fly[pid].has(k) || ['RES', 'TRG', 'ECR'].includes((codeAt(pid, k) || {}).code);
+  for (const d of daysOf(R)) { if (d < today) continue; const k = dayIdx(d);
+    for (const rk of ['CAPT', 'FO']) {
+      const line = DB.pilots.filter(p => p.rank === rk && isLine(p, d));
+      line.forEach(p => { const c = codeAt(p.id, k); if (c && ['OFF', 'AL', 'SICK'].includes(c.code)) lastOff[p.id] = k; });
+      const free = line.filter(p => !act(p.id, d) && !fly[p.id].has(k)); if (!free.length) continue;
+      const must = p => { if (k - lastOff[p.id] >= gap) return true; let nf = k + 1; while (nf < k + 15 && (fly[p.id].has(nf) || codeAt(p.id, nf))) nf++; if (nf - lastOff[p.id] > gap) return true;
+        let n = 1; for (let j = k - 1; work(p.id, j); j--) n++; for (let j = k + 1; fly[p.id].has(j); j++) n++; return n > maxC; };
+      const have = line.filter(p => (codeAt(p.id, k) || {}).code === 'RES').length, want = Math.max(0, (+s['res' + rk] || 0) - have);
+      const late = p => pilotDuties(p.id, list).some(x => x.d.date < d && Core.dateOf(x.r.dpEnd) === d);
+      const res = new Set(free.filter(p => !must(p) && !late(p)).sort((a, b) => resN[a.id] - resN[b.id] || offN[b.id] - offN[a.id]).slice(0, want).map(p => p.id));
+      for (const p of free) { const code = res.has(p.id) ? 'RES' : 'OFF'; DB.acts.push({ id: uid(), pid: p.id, date: d, code, auto: true }); if (code === 'RES') resN[p.id]++; else { offN[p.id]++; lastOff[p.id] = k; } } } }
 }
 
-/* ===== FLIGHTS BOARD ===== */
-function ensureDuties(R) { let n = 0;
-  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440);
-    for (const pair of schedRot(d)) { const t = rotTpl(pair); if (!DB.duties.some(x => x.date === d && x.tpl === t.no)) { DB.duties.push(makeDuty(d, t)); n++; } } }
-  return n; }
-function loadSchedule() { const n = ensureDuties(periodRange()); save(); $('fltOut').innerHTML = `<b>${n}</b> flights added from the schedule.`; render(); }
-function renderBoard() {
-  if (ensureDuties(periodRange())) save();
-  if (window.innerWidth < 700) return renderBoardM();
-  const R = periodRange(), list = all().filter(x => inR(x, R.a, R.b));
-  if (!list.length) { $('board').innerHTML = '<p class="small">No flights yet in this period. Press “Load flights from schedule”.</p>'; return; }
-  const opt = (rnk, v) => '<option value=""></option>' + DB.pilots.filter(p => p.rank === rnk && (p.active || p.id === v)).map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${p.code}</option>`).join('');
-  const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-  let h = `<table class="sectors" style="font-size:13px"><tr><th>Date</th><th>No</th><th>FLT</th><th>Route</th><th>STD</th><th>STA</th><th>Chks off</th><th>T/O</th><th>Land</th><th>Chks on</th><th>Block</th><th>Flight</th><th>CAPT</th><th>F/O</th><th>U/FO</th><th>DP · day / night</th><th></th></tr>`;
-  let lastDate = '';
-  for (const x of list) { const n = x.r.sectors.length, d = x.d, act = d.type === 'actual';
-    x.r.sectors.forEach((sc, j) => { const raw = d.sectors[j] || {};
-      const inp = k => `<td><input class="t bin" data-id="${d.id}" data-j="${j}" data-k="${k}" value="${raw[k] || ''}" placeholder="—" inputmode="numeric"></td>`;
-      const newDay = j === 0 && d.date !== lastDate;
-      h += `<tr style="${newDay ? 'border-top:2px solid #b9ae9c' : ''}">`;
-      if (j === 0) { h += `<td rowspan="${n}">${newDay ? `<b>${d.date.slice(8)}/${d.date.slice(5, 7)}</b> ${DOW[new Date(d.date + 'T00:00:00Z').getUTCDay()]}` : ''}</td><td rowspan="${n}"><b>${dutyLabel(x)}</b></td>`; lastDate = d.date; }
-      h += `<td>${sc.flt || ''}</td><td>${sc.from || ''}-${sc.to_ || ''}</td><td>${raw.std || ''}</td><td>${raw.sta || ''}</td>${inp('off')}${inp('to')}${inp('land')}${inp('on')}`;
-      h += `<td class="n">${act ? `<b>${H(sc.block.total)}</b>` : `<span class="small">${H(sc.block.total)}</span>`}</td><td class="n">${act && sc.to != null && sc.land != null ? H(sc.flight.total) : ''}</td>`;
-      if (j === 0) h += ['CAPT', 'FO', 'UFO'].map(rk => `<td rowspan="${n}"><select class="bsel" data-id="${d.id}" data-seat="${RANKS[rk].seat}">${opt(rk, d[RANKS[rk].seat])}</select></td>`).join('') +
-        `<td rowspan="${n}" class="n"><b>${H(x.r.dp.total)}</b><br><span class="d">${H(x.r.dp.day)}</span> / <span class="nt">${H(x.r.dp.night)}</span></td><td rowspan="${n}"><span class="tag ${act ? 'ac' : 'pl'}">${act ? 'Flown' : 'Planned'}</span><br><button class="b" style="padding:2px 8px;margin-top:3px" onclick="openDuty('${d.id}')">Open</button></td>`;
-      h += '</tr>'; }); }
-  $('board').innerHTML = h + '</table>';
+/* ===== CHANGE / SWAP BY HAND ===== */
+let UNDO = null;
+function snap() { UNDO = JSON.stringify(DB); }
+function undo() { if (!UNDO) return; DB = JSON.parse(UNDO); UNDO = null; save(); render(); toast('رجّعناها كيف ما كانت'); }
+/* put pilot pid in a seat; if he already flies another flight that day the two pilots change places */
+function putPilot(d, seat, pid) {
+  const old = d[seat], other = pid && DB.duties.find(x => x.id !== d.id && x.date === d.date && x[seat] === pid && x.type !== 'actual');
+  d[seat] = pid; lockSeat(d, seat);
+  if (other) { other[seat] = old; lockSeat(other, seat); return; }
+  if (pid) { const c = act(pid, d.date); if (c && c.auto) { DB.acts = DB.acts.filter(a => a !== c); if (old && !DB.duties.some(x => x.date === d.date && SEATS.some(k => x[k] === old)) && !act(old, d.date)) DB.acts.push({ ...c, id: uid(), pid: old }); } }
 }
-function renderBoardM() {
-  const R = periodRange(), list = all().filter(x => inR(x, R.a, R.b)), DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-  if (!list.length) { $('board').innerHTML = '<p class="small">No flights yet in this period. Press “Load flights from schedule”.</p>'; return; }
-  const opt = (rnk, v) => '<option value="">' + RANKS[rnk].label + '</option>' + DB.pilots.filter(p => p.rank === rnk && (p.active || p.id === v)).map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${p.code}</option>`).join('');
-  let h = '', last = '';
-  for (const x of list) { const d = x.d, act = d.type === 'actual';
-    if (d.date !== last) { h += `<h3 style="margin:14px 0 6px;font-size:14px;color:var(--brand)">${d.date.slice(8)}/${d.date.slice(5, 7)} ${DOW[new Date(d.date + 'T00:00:00Z').getUTCDay()]}</h3>`; last = d.date; }
-    h += `<div class="mcard"><div class="row"><b style="font-size:17px">${dutyLabel(x)}</b><span class="tag ${act ? 'ac' : 'pl'}">${act ? 'طارت' : 'مخططة'}</span><span class="grow"></span><span class="small">DP <b>${H(x.r.dp.total)}</b> <span class="d">نهار ${H(x.r.dp.day)}</span> <span class="nt">ليل ${H(x.r.dp.night)}</span></span></div>
-      <div class="row" style="margin-top:6px">${['CAPT', 'FO', 'UFO'].map(rk => `<select class="bsel" data-id="${d.id}" data-seat="${RANKS[rk].seat}">${opt(rk, d[RANKS[rk].seat])}</select>`).join('')}</div>` +
-      x.r.sectors.map((sc, j) => { const raw = d.sectors[j] || {};
-        const inp = (k, l) => `<label>${l}<input class="t bin" data-id="${d.id}" data-j="${j}" data-k="${k}" value="${raw[k] || ''}" placeholder="—" inputmode="numeric"></label>`;
-        return `<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:6px"><div class="row small"><b>${sc.flt || ''}</b><span>${sc.from || ''}–${sc.to_ || ''}</span><span>STD ${raw.std || ''} · STA ${raw.sta || ''}</span><span class="grow"></span><span>Block <b>${H(sc.block.total)}</b></span></div>
-          <div class="tg">${inp('off', 'Chks off')}${inp('to', 'T/O')}${inp('land', 'Land')}${inp('on', 'Chks on')}</div></div>`; }).join('') +
-      `<div class="row" style="margin-top:8px"><span class="grow"></span><button class="b" onclick="openDuty('${d.id}')">تفاصيل</button></div></div>`; }
-  $('board').innerHTML = h;
+function candidates(d, seat) {
+  const rk = Object.keys(RANKS).find(k => RANKS[k].seat === seat), R = periodRange(d.date.slice(0, 7)), keep = JSON.stringify(DB), out = [];
+  const bad = pids => { const L = all(); return pids.flatMap(id => id ? checks(id, L).filter(c => c.kind === 'rest' || c.kind === 'run').map(c => id + c.kind + c.id) : []); };
+  const list0 = all();
+  for (const p of DB.pilots.filter(p => (seat === 'ut' ? isTrain(p, d.date) : p.rank === rk && isLine(p, d.date)))) {
+    const st = stats(p.id, R.a, R.b, list0), other = seat !== 'ut' && DB.duties.find(x => x.id !== d.id && x.date === d.date && x[seat] === p.id), lv = blockAct(p.id, d.date);
+    let why = ''; if (p.id !== d[seat]) { if (lv && lv.code !== 'RES' && lv.code !== 'NONE') why = `عنده ${CODES[lv.code]}`;
+      const before = new Set(bad([p.id, d[seat]])); putPilotTrial(d.id, seat, p.id); const nw = bad([p.id, d[seat]]).filter(z => !before.has(z)); DB = JSON.parse(keep); d = DB.duties.find(x => x.id === d.id);
+      if (!why && nw.length) why = nw.some(z => z.includes('rest')) ? 'الراحة أقل من ' + S().minRest / 60 + ' ساعات' : 'أيام ورا بعض ياسر'; }
+    out.push({ p, bl: st.bl, n: st.n, other: other ? other.tpl : '', why, now: p.id === d[seat] }); }
+  return out.sort((a, b) => (b.now - a.now) || (!!a.why - !!b.why) || (!!a.other - !!b.other) || a.bl - b.bl);
 }
-$('board').addEventListener('change', e => { const t = e.target, d = DB.duties.find(x => x.id === t.dataset.id); if (!d) return;
-  setTimeout(() => {
-    const ae = document.activeElement, fk = ae && ae.dataset && ae.dataset.id ? { ...ae.dataset } : null;
-    if (t.classList.contains('bsel')) d[t.dataset.seat] = t.value;
-    else { const v = Core.parseHM(t.value); d.sectors[+t.dataset.j][t.dataset.k] = v == null ? '' : H(v);
-      d.type = d.sectors.filter(sc => sc.flt || sc.std).every(sc => sc.off && sc.on) ? 'actual' : 'planned'; }
-    save(); renderBoard();
-    if (fk) { const el = [...document.querySelectorAll('#board input,#board select')].find(el => Object.keys(fk).every(k => el.dataset[k] === fk[k])); if (el) el.focus(); }
-  }, 0); });
-/* read the Daily Rotation saved by CWN-JL (same GitHub site → same browser storage) */
-function importDR() {
-  let saved = []; try { saved = JSON.parse(localStorage.getItem('dr_saved') || '[]'); } catch (e) {}
-  if (!saved.length) { $('fltOut').innerHTML = '<span class="tag w">Nothing found</span> No saved Daily Rotation in this browser. Save the day in CWN-JL → Daily Rotation first (same browser, same GitHub site). CWN-JL keeps only the last 3 days.'; return; }
-  const log = []; let n = 0;
-  for (const day of saved) for (const g of day.groups || []) {
-    const no = ((g.legs || [])[0] || {}).fl ? g.legs[0].fl.replace(/\D/g, '') : ''; if (!no) continue;
-    let d = DB.duties.find(x => x.date === day.date && x.tpl === no);
-    if (!d) { const t = tplFor(no, day.date) || { no, sectors: [] }; d = makeDuty(day.date, t); DB.duties.push(d); }
-    g.legs.forEach((l, j) => { d.sectors[j] = d.sectors[j] || {}; Object.assign(d.sectors[j], { flt: 'CWN' + (l.fl || '').replace(/\D/g, ''), from: l.fr, to_: l.to, std: l.dep, sta: l.arr }); });
-    for (const k of ['cpt', 'fo']) if (g[k]) { const p = DB.pilots.find(p => p.code === g[k]);
-      if (p) d[RANKS[p.rank].seat] = p.id; else log.push(`${day.date} ${no}: code ${g[k]} not in pilots`); }
-    n++; }
-  save(); $('fltOut').innerHTML = `<b>${n}</b> flights updated from Daily Rotation.` + (log.length ? `<ul class="warnlist">${log.map(m => `<li>${m}</li>`).join('')}</ul>` : ''); render();
-}
+function putPilotTrial(id, seat, pid) { putPilot(DB.duties.find(x => x.id === id), seat, pid); }
+/* a flight lost its pilot (leave, last day): give it to the best available one */
+function refill(id, seat) { if (seat === 'ut') return ''; const c = candidates(DB.duties.find(x => x.id === id), seat).find(c => !c.why && !c.other); if (c) { const d = DB.duties.find(x => x.id === id); d[seat] = c.p.id; } return c ? c.p.code : ''; }
+function dropFrom(pid, test) { const log = []; for (const x of all()) if (x.d.type !== 'actual' && test(x.d.date)) for (const k of SEATS) { const d = DB.duties.find(z => z.id === x.d.id); if (d[k] !== pid) continue; d[k] = ''; if (d.lk) delete d.lk[k]; const to = refill(d.id, k); if (k !== 'ut') log.push(`${d.tpl} يوم ${dmy(d.date)} ← ${to || 'ما لقيناش بديل'}`); } return log; }
+/* ===== VIEWS ===== */
+let view = 'dash', rosterMode = 'days', fileId = null;
+const TITLES = { dash: 'الرئيسية', flights: 'أوقات الرحلات', form: 'الروستر', crew: 'الطيارين', file: 'ملف الطيار', sched: 'جدول كراون', settings: 'الإعدادات' };
+function show(v) { view = v; document.body.classList.remove('menu'); const tab = v === 'file' ? 'crew' : v === 'sched' ? 'settings' : v;
+  document.querySelectorAll('#nav button,#tabbar button').forEach(b => b.classList.toggle('on', (b.dataset.v || b.dataset.t) === tab)); $('pageTitle').textContent = TITLES[v]; $('perBox').classList.toggle('hide', v === 'dash' || v === 'settings');
+  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + v)); window.scrollTo(0, 0); render(); }
+function render() { ensureDuties(periodRange()); ({ dash: renderDash, flights: renderFlights, form: renderRoster, crew: renderCrew, file: renderFile, sched: renderSched, settings: fillSettings })[view](); }
+function fillPeriods(sel) { const o = []; for (let i = 0; i < 16; i++) { const m = 11 + i; o.push(`${2026 + Math.floor(m / 12)}-${String(m % 12 + 1).padStart(2, '0')}`); }
+  $('period').innerHTML = o.map(p => `<option value="${p}">${monthName(p)}</option>`).join(''); $('period').value = sel || (o.includes(TODAY().slice(0, 7)) ? TODAY().slice(0, 7) : o[0]); }
+function stepPeriod(n) { const s = $('period'); s.selectedIndex = Math.max(0, Math.min(s.options.length - 1, s.selectedIndex + n)); render(); }
+function openMonth(p) { $('period').value = p; show('form'); }
+let toastT; function toast(msg, canUndo) { const t = $('toast'); t.innerHTML = `<span>${msg}</span>${canUndo ? '<button onclick="undo()">تراجع</button>' : ''}`; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), canUndo ? 7000 : 3000); }
+function sheet(title, html) { $('toast').classList.remove('on'); $('shTitle').innerHTML = title; $('shBody').innerHTML = html; $('sh').classList.add('on'); }
+function closeSheet() { $('sh').classList.remove('on'); }
+const code = id => (pilot(id) || {}).code || '';
+const needData = () => !DB.duties.some(d => d.capt || d.fo);
+const dataBox = () => `<div class="card hello"><h2>هذا الجهاز ما فيهوش بيانات</h2><p class="small">اختار ملف البيانات (roster-backup) باش يطلعلك الروستر والطيارين.</p><label class="b p bigbtn">افتح ملف البيانات<input type="file" accept=".json,application/json" onchange="importJSON(this)" hidden></label></div>`;
 
+/* ---------- home ---------- */
+function flightLine(x) { const d = x.d, st = x.r.sectors[0].std;
+  return `<div class="fl"><div class="flh"><b>${dutyLabel(x)}</b><span dir="ltr">${[x.r.sectors[0].from, ...x.r.sectors.map(s => s.to_)].filter(Boolean).join(' – ')}</span><span class="grow"></span><span class="small" dir="ltr">${CL(st)}Z</span></div>
+    <div class="who">${chip(d, 'capt', 'كابتن')}${chip(d, 'fo', 'F/O')}${d.ut ? chip(d, 'ut', 'تدريب') : ''}</div></div>`; }
+function chip(d, seat, lab) { const p = pilot(d[seat]); return `<button class="chip ${p ? '' : 'none'} ${seat}" onclick="openSeat('${d.id}','${seat}')"><small>${lab}</small><b>${p ? p.code : 'فاضية'}</b></button>`; }
+function freeLine(date) { const g = { RES: [], OFF: [], X: [] };
+  for (const p of DB.pilots) { if (!onDate(p, date)) continue; const a = act(p.id, date); if (!a || !CODES[a.code]) continue; (g[a.code] || g.X).push(`<button class="mini c-${a.code}" onclick="openDay('${p.id}','${date}')">${p.code}${g[a.code] ? '' : ' · ' + CODES[a.code]}</button>`); }
+  return `<div class="free">${g.RES.length ? `<span>ريسيرف</span>${g.RES.join('')}` : ''}${g.OFF.length ? `<span>OFF</span>${g.OFF.join('')}` : ''}${g.X.join('')}</div>`; }
+function dayCard(date, label, list) { const xs = list.filter(x => x.d.date === date);
+  return `<div class="card day ${date === TODAY() ? 'now' : ''}"><div class="dh"><b>${label || DAR[dow(date)]}</b><span>${label ? DAR[dow(date)] + ' ' : ''}<bdi dir="ltr">${dmy(date)}</bdi></span></div>${xs.map(flightLine).join('') || '<p class="small">ما فيش رحلات</p>'}${freeLine(date)}</div>`; }
+function renderDash() {
+  if (needData()) { $('dashOut').innerHTML = dataBox(); return; }
+  const t = TODAY(), tm = Core.dateOf(Core.dayStart(t) + 1440); fillCodes(rangeOf(t, tm)); save(); const list = all();
+  const y = +t.slice(0, 4), m = +t.slice(5, 7), nk = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`, R = periodRange(nk), miss = missing(R, list), late = lateTimes(list).length;
+  const upd = (DB.ready || {})[nk], due = t.slice(8) >= '25' && !(upd && upd >= t.slice(0, 8) + '25');
+  $('dashOut').innerHTML = `<div class="card nextc ${miss || due ? '' : 'ok'}"><div class="grow"><small>الروستر الجاي</small><b>${monthName(nk)}</b><span class="small">${miss ? `فيه ${miss} رحلة بدون طاقم كامل` : due ? 'جاهز. حدّثه بالساعات اللي طارت لين اليوم قبل ما تطبعه' : 'جاهز، الرحلات كلها فيها طاقم'}</span></div>
+      <button class="b ${miss || due ? 'p' : ''}" onclick="${miss || due ? `$('period').value='${nk}';show('form');askDistribute()` : `openMonth('${nk}')`}">${miss ? 'وزّعه' : due ? 'حدّثه' : 'افتحه'}</button></div>
+    ${late ? `<div class="card nextc"><div class="grow"><b>${late} رحلات ناقصة أوقات</b><span class="small">توا محسوبة بالبلوك المجدول، صوّر الجورني لوق باش تولّي بالحقيقي</span></div><button class="b" onclick="show('flights')">شوفها</button></div>` : ''}
+    <div class="two">${dayCard(t, 'اليوم', list)}${dayCard(tm, 'بكرة', list)}</div>`;
+}
+const missing = (R, list = all()) => { ensureDuties(R); return all().filter(x => inR(x, R.a, R.b) && x.d.date >= TODAY() && (!x.d.capt || !x.d.fo)).length; };
+
+/* ---------- roster ---------- */
+function alertsOf(R, list = all()) { const rows = [];
+  for (const p of DB.pilots) { const cs = checks(p.id, list).filter(c => { const m = Core.dayStart(c.date); return m >= R.a && m < R.b; });
+    cs.filter(c => c.lvl === 'e').forEach(c => rows.push(['e', p.code, c.kind === 'rest' ? (c.v < 0 ? `رحلتين فوق بعض يوم ${dmy(c.date)}` : `راحته <bdi dir="ltr">${H(c.v)}</bdi> بس قبل رحلة يوم ${dmy(c.date)}`) : c.kind === 'run' ? `${c.v} يوم طيران ورا بعض، يوم ${dmy(c.date)}` : `عنده رحلة يوم ${dmy(c.date)} وهو ${CODES[c.v]}`]));
+    for (const k of Object.keys(KINDS)) { const v = cs.filter(c => c.kind === k); if (v.length) { const top = v.reduce((a, b) => b.v > a.v ? b : a); rows.push(['w', p.code, `يتعدى حد ${KINDS[k]}: يوصل <bdi dir="ltr">${H(top.v)}</bdi> والحد ${top.lim / 60} ساعة (أول مرة يوم ${dmy(v[0].date)})`]); } } }
+  for (const x of list) if (inR(x, R.a, R.b) && x.d.date >= TODAY() && (!x.d.capt || !x.d.fo)) rows.push(['e', x.d.tpl || '', `يوم ${dmy(x.d.date)} ناقصها ${[!x.d.capt && 'كابتن', !x.d.fo && 'F/O'].filter(Boolean).join(' و')}`]);
+  const seen = {}; return rows.filter(r => { const k = r.join('|'); return seen[k] ? false : seen[k] = 1; }); }
+function renderRoster() {
+  const p = $('period').value, R = periodRange(); if (needData()) { $('rosTop').innerHTML = dataBox(); $('days').innerHTML = $('sheet').innerHTML = ''; return; }
+  fillCodes(R); save(); const list = all(), al = alertsOf(R, list), bad = al.filter(a => a[0] === 'e').length, ms = missing(R, list);
+  $('rosTop').innerHTML = `<div class="card noprint"><div class="row"><button class="b p bigbtn" onclick="askDistribute()">${ms ? 'وزّع الرحلات' : 'عاود التوزيع'}</button><button class="b bigbtn" onclick="printForm()">اطبع الفورم</button><span class="grow"></span>
+      <div class="seg"><button class="${rosterMode === 'days' ? 'on' : ''}" onclick="rosterMode='days';renderRoster()">بالأيام</button><button class="${rosterMode === 'form' ? 'on' : ''}" onclick="rosterMode='form';renderRoster()">الفورم</button></div></div>
+      <p class="small hint">${rosterMode === 'days' ? 'اضغط على اسم أي طيار باش تبدّله.' : 'اضغط على أي خانة باش تبدّلها.'}</p>
+      ${al.length ? `<details class="al ${bad ? 'bad' : ''}"><summary>${al.length === 1 ? 'تنبيه واحد' : al.length + ' تنبيهات'}</summary><ul>${al.map(a => `<li><b>${a[1]}</b> ${a[2]}</li>`).join('')}</ul></details>` : ''}</div>`;
+  $('days').classList.toggle('hide', rosterMode !== 'days'); $('sheet').classList.toggle('onlyprint', rosterMode === 'days');
+  if (rosterMode === 'days') $('days').innerHTML = daysOf(R).filter(d => d >= (S().balanceStart || '')).map(d => dayCard(d, '', list)).join('');
+  renderForm();
+}
+function printForm() { renderForm(); window.print(); }
+function askDistribute() { const p = $('period').value, t = TODAY(), last = Core.dateOf(periodRange(p).b - 1440), first = p + '-01', from = first > t ? first : t, o = [];
+  o.push([from, last, first > t ? `${monthName(p)} كامل` : `من اليوم لآخر ${MAR[+p.slice(5, 7) - 1]}`]);
+  if (p + '-15' >= t) o.push([from, p + '-15', `لين يوم 15 بس`]); if (first > t || +t.slice(8) < 16) o.push([p + '-16', last, 'من 16 لآخر الشهر']);
+  sheet('توزيع ' + monthName(p), `<p class="small">التوزيع بالبلوك تايم: كل طيار ياخذ نفس الساعات. اللي بدّلته بإيدك والإجازات والرحلات اللي طارت ما تتبدلش.</p>
+    <div class="opts">${o.map(z => `<button class="opt" onclick="runDistribute('${z[0]}','${z[1]}')"><b>${z[2]}</b></button>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><label>من يوم معيّن <input type="date" id="dFrom" min="${from}" max="${last}" value="${from}"></label><button class="b" onclick="runDistribute($('dFrom').value,'${last}')">وزّع</button></div>`); }
+function runDistribute(a, b) { if (!a || a > b) return; $('shBody').innerHTML = '<p>لحظة، قاعد نوزّع…</p>'; setTimeout(() => { snap(); const bad = distribute(rangeOf(a, b)); DB.ready = DB.ready || {}; DB.ready[$('period').value] = TODAY(); save(); closeSheet(); render(); toast(bad ? `توزع، وفيه ${bad} رحلات ما لقيناش ليها طاقم` : 'تم التوزيع', true); }, 40); }
+
+/* ---------- tap a name: change / swap ---------- */
+function openSeat(id, seat) { const d = DB.duties.find(x => x.id === id); if (!d) return; const lab = { capt: 'الكابتن', fo: 'الـ F/O', ut: 'المتدرب' }[seat], cs = candidates(d, seat), un = d.type === 'actual';
+  sheet(`${d.tpl} · ${DAR[dow(d.date)]} <bdi dir="ltr">${dmy(d.date)}</bdi>`, `<p class="small">${un ? 'الرحلة هذي طارت. بدّل ' + lab + ' بس لو المسجل غلط.' : 'اختار ' + lab + '. الرقم هو بلوك الطيار في الشهر.'}</p>
+    <div class="opts">${cs.map(c => `<button class="opt ${c.now ? 'sel' : ''}" onclick="doSeat('${id}','${seat}','${c.p.id}',${c.why ? 1 : 0})"><b>${c.p.code}</b><span class="grow small">${c.now ? 'الحالي' : c.why ? `<em>${c.why}</em>` : c.other ? `عنده ${c.other}، يتبادلوا` : 'متاح'}</span><bdi dir="ltr">${H(c.bl)}</bdi></button>`).join('') || '<p class="small">ما فيش حد متاح.</p>'}
+      ${d[seat] ? `<button class="opt" onclick="doSeat('${id}','${seat}','',0)"><b>خليها فاضية</b></button>` : ''}</div>
+    <div class="row" style="margin-top:14px">${seat !== 'ut' && !d.ut && DB.pilots.some(p => isTrain(p, d.date)) ? `<button class="b" onclick="openSeat('${id}','ut')">زيد متدرب للرحلة</button>` : ''}<button class="b" onclick="closeSheet();openDuty('${id}')">تفاصيل الرحلة</button>${un ? '' : `<button class="b x" onclick="cancelFlight('${id}')">الرحلة ملغية</button>`}</div>`); }
+function doSeat(id, seat, pid, warn) { const d = DB.duties.find(x => x.id === id); if (d[seat] === pid) return closeSheet(); if (warn && !confirm('فيه مشكلة في الاختيار هذا (مكتوبة جنب اسمه). نحطوه على كل حال؟')) return;
+  snap(); putPilot(d, seat, pid); fillCodes(periodRange(d.date.slice(0, 7))); save(); closeSheet(); render(); toast(pid ? `${code(pid)} على رحلة ${d.tpl}` : 'المكان فاضي', true); }
+function cancelFlight(id) { const d = DB.duties.find(x => x.id === id); if (!confirm(`نلغوا رحلة ${d.tpl} يوم ${dmy(d.date)}؟`)) return; snap(); DB.cxl.push(d.date + '|' + d.tpl); DB.duties = DB.duties.filter(x => x.id !== id); fillCodes(periodRange(d.date.slice(0, 7))); save(); closeSheet(); render(); toast('الرحلة تلغت', true); }
+function openDay(pid, date) { const p = pilot(pid), xs = all().filter(x => x.d.date === date), mine = xs.find(x => onDuty(x, pid)); if (mine) return openSeat(mine.d.id, SEATS.find(k => mine.d[k] === pid));
+  const a = act(pid, date), seat = isTrain(p, date) ? 'ut' : RANKS[p.rank].seat;
+  sheet(`${p.code} · ${DAR[dow(date)]} <bdi dir="ltr">${dmy(date)}</bdi>`, `<p class="small">حطه في رحلة${seat === 'ut' ? ' كمتدرب' : ''}:</p><div class="opts">${xs.map(x => { const c = candidates(x.d, seat).find(c => c.p.id === pid); return c ? `<button class="opt" onclick="doSeat('${x.d.id}','${seat}','${pid}',${c.why ? 1 : 0})"><b>${dutyLabel(x)}</b><span class="grow small">${c.why ? `<em>${c.why}</em>` : x.d[seat] ? 'بدل ' + code(x.d[seat]) : 'فاضية'}</span></button>` : ''; }).join('')}</div>
+    <p class="small" style="margin-top:14px">أو حطله:</p><div class="row">${['OFF', 'RES', 'AL', 'SICK', 'TRG', 'ECR'].map(c => `<button class="mini big c-${c}" onclick="doCode('${pid}','${date}','${c}')">${{ OFF: 'OFF', RES: 'ريسيرف', AL: 'إجازة', SICK: 'مرض', TRG: 'تدريب', ECR: 'ECR' }[c]}</button>`).join('')}${a ? `<button class="b" onclick="doCode('${pid}','${date}','')">امسح</button>` : ''}</div>`); }
+function doCode(pid, date, c) { snap(); DB.acts = DB.acts.filter(a => !(a.pid === pid && a.date === date)); if (c) DB.acts.push({ id: uid(), pid, date, code: c }); save(); closeSheet(); render(); toast('تم', true); }
+
+/* ---------- flight times ---------- */
+const lateTimes = (list = all()) => list.filter(x => x.r.dpEnd < Date.now() / 60000 && !realTimes(x.d));
+const realTimes = d => d.type === 'actual' && !d.sectors.every(s => s.off === s.std && s.on === s.sta && !s.to && !s.land);
+function timesCard(x) { const d = x.d; return `<div class="card tcard"><div class="flh"><b>${dutyLabel(x)}</b><span>${DAR[dow(d.date)]} <bdi dir="ltr">${dmy(d.date)}</bdi></span><span class="grow"></span><span class="small">${code(d.capt)} · ${code(d.fo)}</span></div>
+  ${x.r.sectors.map((sc, j) => { const raw = d.sectors[j] || {}, real = realTimes(d); const inp = (k, l) => `<label>${l}<input class="t bin" data-id="${d.id}" data-j="${j}" data-k="${k}" value="${real ? raw[k] || '' : ''}" placeholder="${k === 'off' ? raw.std || '' : k === 'on' ? raw.sta || '' : ''}" inputmode="numeric"></label>`;
+    return `<div class="sec"><div class="small row"><bdi dir="ltr">${sc.flt || ''} ${sc.from || ''}–${sc.to_ || ''}</bdi><span class="grow"></span><span>بلوك <b><bdi dir="ltr">${H(sc.block.total)}</bdi></b></span></div><div class="tg">${inp('off', 'Chks off')}${inp('to', 'T/O')}${inp('land', 'Land')}${inp('on', 'Chks on')}</div></div>`; }).join('')}</div>`; }
+function renderFlights() { if (needData()) { $('fltOut').innerHTML = dataBox(); return; } const list = all(), R = periodRange(), late = lateTimes(list), done = list.filter(x => realTimes(x.d) && inR(x, R.a, R.b)).reverse();
+  $('fltOut').innerHTML = `<div class="card noprint"><label class="b p bigbtn">صوّر الجورني لوق<input type="file" accept="image/*" capture="environment" onchange="scanFile(this)" hidden></label><p class="small hint">أو اكتب الأوقات بإيدك تحت (UTC). المجدول مكتوب بالفاتح.</p></div>
+    <h3 class="sech">ناقصة أوقات (${late.length})</h3><div class="grid3">${late.reverse().map(timesCard).join('') || '<p class="small">ما فيش، كلها مسجلة.</p>'}</div>
+    ${done.length ? `<details class="more"><summary>مسجلة في ${monthName($('period').value)} (${done.length})</summary><div class="grid3">${done.map(timesCard).join('')}</div></details>` : ''}`; }
+$('fltOut').addEventListener('change', e => { const t = e.target; if (!t.classList.contains('bin')) return; const d = DB.duties.find(x => x.id === t.dataset.id), v = Core.parseHM(t.value); if (t.value && v == null) { t.value = ''; return toast('الوقت لازم يكون زي 0615'); }
+  if (d.type === 'actual' && !realTimes(d)) d.sectors.forEach(s => { s.off = s.on = ''; }); d.sectors[+t.dataset.j][t.dataset.k] = v == null ? '' : H(v); t.value = v == null ? '' : H(v);
+  const full = d.sectors.every(s => s.off && s.on), was = d.type; d.type = full ? 'actual' : 'planned'; save(); if (full && was !== 'actual') { toast(`رحلة ${d.tpl} تسجلت`); renderFlights(); } });
+
+/* ---------- crew ---------- */
+const owe = t => !t ? '' : Math.abs(t.dev) < 90 ? '<span class="tag ac">متساوي</span>' : t.dev < 0 ? `<span class="tag w">ناقصه <bdi dir="ltr">${H(-t.dev)}</bdi></span>` : `<span class="tag pl">زايد <bdi dir="ltr">${H(t.dev)}</bdi></span>`;
+function renderCrew() { const R = periodRange(), list = all(), d1 = Core.dateOf(R.b - 1440); let h = `<div class="row noprint"><button class="b p bigbtn" onclick="addForm()">أضف طيار</button><span class="small grow">ساعات البلوك في ${monthName($('period').value)}. الزايد والناقص محسوب من <bdi dir="ltr">${dmy(S().balanceStart || '2026-12-15')}</bdi>.</span></div>`;
+  const card = (p, t) => { const st = stats(p.id, R.a, R.b, list); return `<button class="pc" onclick="openFile('${p.id}')"><div class="row"><b class="code">${p.code}</b><span class="small grow">${p.name || ''}</span>${t ? owe(t) : ''}</div><div class="big3"><div><b><bdi dir="ltr">${H(st.bl)}</bdi></b><span>بلوك</span></div><div><b><bdi dir="ltr">${H(st.night)}</bdi></b><span>منها ليل</span></div><div><b>${st.n}</b><span>رحلة</span></div></div>${p.until ? `<div class="small">آخر يوم ليه <bdi dir="ltr">${dmy(p.until)}</bdi></div>` : ''}${p.train && p.lineFrom ? `<div class="small">يترقى يوم <bdi dir="ltr">${dmy(p.lineFrom)}</bdi></div>` : ''}</button>`; };
+  for (const rk of ['CAPT', 'FO']) { const T = targets(rk, R, list); h += `<h3 class="sech">${rk === 'CAPT' ? 'الكباتن' : 'F/O'}</h3><div class="crewgrid">${DB.pilots.filter(p => p.rank === rk && lineIn(p, R)).map(p => card(p, T[p.id])).join('') || '<p class="small">ما فيش</p>'}</div>`; }
+  const tr = DB.pilots.filter(p => inWin(p, R.a, R.b) && isTrain(p, d1) || (inWin(p, R.a, R.b) && !lineIn(p, R)));
+  h += `<h3 class="sech">تحت التدريب</h3><div class="crewgrid">${tr.map(p => card(p)).join('') || '<p class="small">ما فيش. لما تضيف طيار اختار "تدريب".</p>'}</div>`;
+  $('crewOut').innerHTML = h; }
+function addForm() { const known = DB.pilots.filter(p => !p.active).sort((a, b) => a.code.localeCompare(b.code));
+  sheet('أضف طيار', `<div class="f"><label>من القائمة<select id="aKnown" onchange="pickKnown()"><option value="">طيار جديد</option>${known.map(p => `<option value="${p.id}">${p.code} — ${p.name || ''} (${p.rank === 'CAPT' ? 'كابتن' : 'F/O'})</option>`).join('')}</select></label>
+    <label>الكود<input id="aCode" maxlength="4" style="text-transform:uppercase" dir="ltr"></label><label>الاسم<input id="aName" dir="ltr"></label><label>الرقم<input id="aId" dir="ltr"></label>
+    <label>الوظيفة<select id="aRank"><option value="CAPT">كابتن</option><option value="FO">F/O</option></select></label>
+    <label>الحالة<select id="aTrain"><option value="1">تدريب (ما ياخذش رحلات من التوزيع)</option><option value="">يطير عادي</option></select></label><label>يبدا من<input type="date" id="aFrom" value="${TODAY()}"></label></div><button class="b p bigbtn" style="margin-top:14px" onclick="addPilot()">أضف</button>`); }
+function pickKnown() { const p = pilot($('aKnown').value); $('aCode').value = p ? p.code : ''; $('aName').value = p ? p.name || '' : ''; $('aId').value = p ? p.staffId || '' : ''; if (p) $('aRank').value = p.rank === 'CAPT' ? 'CAPT' : 'FO'; $('aCode').disabled = !!p; }
+function addPilot() { const c = $('aCode').value.trim().toUpperCase(); if (!c) return toast('اكتب الكود'); let p = pilot($('aKnown').value); const dup = DB.pilots.find(x => x.code === c);
+  if (!p && dup) { if (dup.active) return toast('الكود هذا موجود'); p = dup; } snap(); if (!p) { p = { id: uid(), code: c }; DB.pilots.push(p); }
+  Object.assign(p, { name: $('aName').value.trim().toUpperCase(), staffId: $('aId').value.trim(), rank: $('aRank').value, train: !!$('aTrain').value, lineFrom: '', from: $('aFrom').value || TODAY(), until: '', active: true }); save(); closeSheet(); openFile(p.id); toast(`${p.code} انضاف`, true); }
+
+/* ---------- pilot file ---------- */
+function openFile(id) { fileId = id; show('file'); }
+function renderFile() { const p = pilot(fileId); if (!p) return show('crew'); const R = periodRange(), list = all(), st = stats(p.id, R.a, R.b, list), t = TODAY(), train = p.rank === 'UFO' || (p.train && !(p.lineFrom && p.lineFrom <= t)), T = p.rank !== 'UFO' && targets(p.rank, R, list)[p.id];
+  const mine = pilotDuties(p.id, list).filter(x => inR(x, R.a, R.b)), acts = DB.acts.filter(a => a.pid === p.id && Core.dayStart(a.date) >= R.a && Core.dayStart(a.date) < R.b), n = c => acts.filter(a => a.code === c).length, rs = [];
+  for (const a of DB.acts.filter(a => a.pid === p.id && !a.auto && CODES[a.code]).sort((a, b) => a.date.localeCompare(b.date))) { const r = rs[rs.length - 1]; if (r && r.code === a.code && dayIdx(a.date) - dayIdx(r.to) === 1) r.to = a.date; else rs.push({ code: a.code, from: a.date, to: a.date }); }
+  $('fileOut').innerHTML = `<button class="b back" onclick="show('crew')">رجوع للطيارين</button>
+   <div class="card"><div class="row"><b class="code" style="font-size:26px">${p.code}</b><span class="grow">${p.name || ''}</span><span class="tag ${train ? 'pl' : 'ac'}">${p.rank === 'CAPT' ? 'كابتن' : 'F/O'}${train ? ' · تدريب' : ''}</span></div>
+     <div class="big3"><div><b><bdi dir="ltr">${H(st.bl)}</bdi></b><span>بلوك</span></div><div><b><bdi dir="ltr">${H(st.day)}</bdi></b><span>نهار</span></div><div><b><bdi dir="ltr">${H(st.night)}</bdi></b><span>ليل</span></div><div><b>${st.n}</b><span>رحلة</span></div><div><b>${n('OFF')}</b><span>OFF</span></div><div><b>${n('RES')}</b><span>ريسيرف</span></div></div>${T ? owe(T) : ''}</div>
+   ${train ? `<div class="card"><h2>الترقية</h2><p class="small">${p.lineFrom ? `يترقى يوم <bdi dir="ltr">${dmy(p.lineFrom)}</bdi>، ومن وقتها يدخل في التوزيع.` : 'توا متدرب: تحطه بإيدك على الرحلات من الروستر، وما ياخذش مكان حد. لما يكمّل اختار تاريخ الترقية.'}</p><div class="row"><input type="date" id="upD" value="${p.lineFrom || t}"><button class="b p" onclick="upgrade()">رقّيه</button>${p.lineFrom ? '<button class="b" onclick="upgrade(true)">ألغي التاريخ</button>' : ''}</div></div>` : ''}
+   <div class="card"><h2>إجازة أو تدريب</h2><div class="f2"><select id="lvCode"><option value="AL">إجازة</option><option value="SICK">مرض</option><option value="TRG">تدريب</option><option value="OFF">OFF</option></select><label>من<input type="date" id="lvFrom"></label><label>لين<input type="date" id="lvTo"></label><button class="b p" onclick="addLeave()">حط</button></div><p class="small hint">الرحلات اللي عنده في الأيام هذي تمشي لغيره بروحها.</p><div id="lvOut" class="small"></div>
+     ${rs.map(r => `<div class="li"><span class="mini c-${r.code}">${CODES[r.code]}</span><span class="grow">من <bdi dir="ltr">${dmy(r.from)}</bdi> لين <bdi dir="ltr">${dmy(r.to)}</bdi></span><button class="b x" onclick="delLeave('${r.code}','${r.from}','${r.to}')">امسح</button></div>`).join('')}</div>
+   <div class="card"><h2>رحلاته في ${monthName($('period').value)}</h2>${mine.map(x => `<div class="li"><b>${dutyLabel(x)}</b><span class="grow">${DAR[dow(x.d.date)]} <bdi dir="ltr">${dmy(x.d.date)}</bdi>${x.d.ut === p.id ? ' · متدرب' : ''}</span><bdi dir="ltr">${H(x.r.block.total)}</bdi></div>`).join('') || '<p class="small">ما عندوش رحلات</p>'}</div>
+   <div class="card"><h2>البيانات</h2><div class="f"><label>الاسم<input value="${p.name || ''}" onchange="setP('name',this.value.toUpperCase())" dir="ltr"></label><label>الرقم<input value="${p.staffId || ''}" onchange="setP('staffId',this.value)" dir="ltr"></label><label>آخر يوم ليه (تقاعد أو وقف)<input type="date" value="${p.until || ''}" onchange="setUntil(this.value)"></label></div><button class="b x" style="margin-top:12px" onclick="offRoster()">شيله من الروستر</button></div>`; }
+function setP(k, v) { pilot(fileId)[k] = v; save(); toast('تسجل'); }
+function upgrade(clear) { const p = pilot(fileId), d = $('upD').value; if (!clear && !d) return; snap(); if (clear) p.lineFrom = ''; else { if (p.rank === 'UFO') p.rank = 'FO'; p.train = true; p.lineFrom = d; for (const x of DB.duties) if (x.ut === p.id && x.date >= d && x.type !== 'actual') x.ut = ''; } save(); render();
+  toast(clear ? 'تلغى التاريخ' : `${p.code} يترقى يوم ${dmy(d)}. عاود التوزيع من هاليوم باش ياخذ رحلات`, true); }
+function addLeave() { const p = pilot(fileId), c = $('lvCode').value, f = $('lvFrom').value, t = $('lvTo').value || f; if (!f || t < f) return toast('شوف التواريخ'); snap(); const days = daysOf(rangeOf(f, t));
+  DB.acts = DB.acts.filter(a => !(a.pid === p.id && days.includes(a.date))); days.forEach(d => DB.acts.push({ id: uid(), pid: p.id, date: d, code: c })); const log = dropFrom(p.id, d => d >= f && d <= t); fillCodes(rangeOf(f, t)); save(); renderFile(); $('lvOut').innerHTML = log.join('<br>'); toast('تسجلت', true); }
+function delLeave(c, f, t) { snap(); DB.acts = DB.acts.filter(a => !(a.pid === fileId && a.code === c && !a.auto && a.date >= f && a.date <= t)); save(); render(); toast('تمسحت', true); }
+function setUntil(v) { const p = pilot(fileId); snap(); p.until = v; const log = v ? dropFrom(p.id, d => d > v) : []; save(); render(); toast(log.length ? `${log.length} رحلات بعد التاريخ مشت لغيره` : 'تسجل', true); }
+function offRoster() { const p = pilot(fileId), t = TODAY(); if (!confirm(`نشيلوا ${p.code} من الروستر من اليوم؟ ساعاته القديمة تقعد محفوظة.`)) return; snap(); if (DB.duties.some(d => SEATS.some(k => d[k] === p.id) && d.date <= t)) { p.until = Core.dateOf(Core.dayStart(t) - 1440); } dropFrom(p.id, d => d >= t); if (!p.until) p.active = false; save(); show('crew'); toast(`${p.code} انشال`, true); }
+
+/* ---------- printed form CWN/FO/F-11 (two sheets: 1–15 and 16–end) ---------- */
+function renderForm() { const p = $('period').value; $('sheet').innerHTML = formSheet(p + '-A') + formSheet(p + '-B');
+  const el = document.querySelectorAll('#sheet .sheet'), w = Math.min(1, ($('v-form').clientWidth || window.innerWidth) / 1100); el.forEach(e => e.style.zoom = w < 1 ? w.toFixed(3) : ''); }
+function formSheet(p) { const R = periodRange(p), list = all(), F = (DB.form || {})[p] || {}, ncol = 17, days = [], bad = new Set(), ovr = new Set(); for (let i = 0; i < ncol; i++) days.push(i < R.days ? Core.dateOf(R.a + i * 1440) : null);
+  DB.pilots.forEach(q => checks(q.id, list).forEach(c => (c.lvl === 'h' ? ovr : bad).add(q.id + c.id))); const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], date = F.date || TODAY();
+  const head = `<div class="logo"><img src="${LOGO_IMG}" alt=""></div><h3>FLIGHT CREW ROSTER EFFECT FROM ${String(R.d1).padStart(2, '0')} ${MON[R.M - 1]} TILL ${R.d2} ${MON[R.M - 1]} ${R.Y} ISSUE ${F.issue || '01'}</h3>`;
+  const col = `<colgroup><col style="width:62px"><col style="width:56px">${days.map((d, i) => i === ncol - 1 ? '<col style="width:44px">' : '<col>').join('')}<col style="width:44px"><col style="width:44px"></colgroup>`;
+  const hdr = `<tr><td class="hl" colspan="2">DATE</td>${days.map(d => `<td class="hd">${d ? d.slice(8) : ''}</td>`).join('')}<td class="hd" colspan="2">HOURS</td></tr><tr><td class="hl" colspan="2">DAY</td>${days.map(d => `<td class="hd">${d ? DOW[dow(d)] : ''}</td>`).join('')}<td class="hd">D</td><td class="hd">N</td></tr>`;
+  const block = rk => { const ps = DB.pilots.filter(x => x.rank === rk && inWin(x, R.a, R.b)), rows = Math.max(7, ps.length); let h = `<tr class="sec"><td colspan="${ncol + 4}">${RANKS[rk].sec}</td></tr>`;
+    for (let i = 0; i < rows; i++) { const q = ps[i], cls = (rk === 'UFO' ? 'ufo ' : '') + (i % 2 ? 'grey' : ''), mine = q ? pilotDuties(q.id, list).filter(x => inR(x, R.a, R.b)) : []; let top = '', bot = '';
+      for (const d of days) { if (!q || !d || !onDate(q, d)) { top += '<td class="c"></td>'; bot += '<td class="c sub"></td>'; continue; }
+        const xs = mine.filter(x => x.d.date === d), a = xs.length ? null : act(q.id, d), tr = xs.some(x => x.d.ut === q.id) && rk !== 'UFO', cc = tr ? 'code-TRG' : a ? 'code-' + a.code : '', on = `onclick="openDay('${q.id}','${d}')"`;
+        top += `<td class="c ${cc} ${xs.some(x => bad.has(q.id + x.d.id)) ? 'rest' : xs.some(x => ovr.has(q.id + x.d.id)) ? 'over' : ''}" ${on}>${xs.length ? dutyLabel(xs[0]) : a ? CODES[a.code] : ''}</td>`; bot += `<td class="c sub ${cc}" ${on}>${xs[1] ? dutyLabel(xs[1]) : ''}</td>`; }
+      const D = mine.reduce((s, x) => s + x.r.block.day, 0), N = mine.reduce((s, x) => s + x.r.block.night, 0), lab = rk === 'CAPT' && i === rows - 1 && !q ? '' : `${i + 1}<br>${RANKS[rk].label}`;
+      h += `<tr class="${cls}"><td class="rk" rowspan="2">${lab}</td><td class="cd" rowspan="2" ${q ? `onclick="openFile('${q.id}')"` : ''}>${q ? q.code : ''}</td>${top}<td class="hr">${D + N ? H(D) : ''}</td><td class="hr">${D + N ? H(N) : ''}</td></tr><tr class="${cls}">${bot}<td class="hr" colspan="2"></td></tr>`; } return h; };
+  const foot = `<div class="leg"><div style="background:var(--AL)">ALNUAL A/L</div><div style="background:var(--TRG)">TRAINING</div><div style="background:var(--OFF)">OFF</div><div style="background:var(--org)">CAPT</div><div style="background:#fac090">F/O</div><div style="background:var(--ECR)">ECR FLTS</div><div style="background:var(--RES);border:0">RES</div></div>
+    <div class="sigs"><span>PREPARE BY: SHCEDULING.M: ……………………………</span><span>DATE: ${date.split('-').reverse().join(' / ')}</span><span>APPROVED BY OPS.M: ……………………</span></div><div class="foot"><span>ISSUE 00</span><span style="text-align:right">REV 00.FEB 22<br>CWN/FO/F-11</span></div>`;
+  const pg = b => `<div class="sheet pb">${head}<table class="ft">${col}${hdr}${b}</table>${foot}</div>`; const ut = DB.pilots.some(x => x.rank === 'UFO' && inWin(x, R.a, R.b));
+  return pg(block('CAPT') + block('FO')) + (ut ? pg(block('UFO')) : ''); }
 /* ===== JOURNEY LOG SCANNER (photo → AI → review → confirm) ===== */
 const AIKEY = 'cwn_rst_ai';
 const aiCfg = () => { try { return { provider: 'gemini', model: '', key: '', ...JSON.parse(localStorage.getItem(AIKEY) || '{}') }; } catch (e) { return { provider: 'gemini', model: '', key: '' }; } };
@@ -1150,7 +919,7 @@ const AI_DEF = { gemini: 'gemini-3.8-flash', claude: 'claude-sonnet-5-5' };
 function fillAI() { const c = aiCfg(); $('ai_provider').value = c.provider; $('ai_model').value = c.model || AI_DEF[c.provider]; $('ai_key').value = c.key ? '••••••••' + c.key.slice(-4) : ''; }
 function saveAI() { const c = aiCfg(), k = $('ai_key').value.trim();
   const n = { provider: $('ai_provider').value, model: $('ai_model').value.trim() || AI_DEF[$('ai_provider').value], key: k.startsWith('••') ? c.key : k };
-  localStorage.setItem(AIKEY, JSON.stringify(n)); fillAI(); alert('Scanner settings saved on this device'); }
+  localStorage.setItem(AIKEY, JSON.stringify(n)); fillAI(); toast('تسجل على الجهاز هذا'); }
 $('ai_provider') && ($('ai_provider').onchange = () => { $('ai_model').value = AI_DEF[$('ai_provider').value]; });
 
 const SCAN_PROMPT = `You are reading a photo of a handwritten airline JOURNEY LOG (Crown Airlines, form CWN/FO/F01).
@@ -1171,7 +940,7 @@ async function imgToB64(file) {
   URL.revokeObjectURL(url); return c.toDataURL('image/jpeg', 0.9);
 }
 async function aiRead(dataUrl) {
-  const c = aiCfg(); if (!c.key) throw new Error('Add the AI key first: Settings → Journey log scanner');
+  const c = aiCfg(); if (!c.key) throw new Error('حط المفتاح أول مرة من الإعدادات');
   const b64 = dataUrl.split(',')[1]; let txt;
   if (c.provider === 'claude') {
     const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
@@ -1182,15 +951,15 @@ async function aiRead(dataUrl) {
       body: JSON.stringify({ contents: [{ parts: [{ text: SCAN_PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: b64 } }] }], generationConfig: { temperature: 0, responseMimeType: 'application/json' } }) });
     const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status); txt = j.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
   }
-  const m = txt.match(/\{[\s\S]*\}/); if (!m) throw new Error('Could not read the form. Try a clearer, straight photo.');
+  const m = txt.match(/\{[\s\S]*\}/); if (!m) throw new Error('الصورة مش واضحة، عاودها والورقة مستوية');
   return JSON.parse(m[0]);
 }
 let scan = null;
 async function scanFile(inp) {
   const f = inp.files[0]; inp.value = ''; if (!f) return;
-  $('sm').classList.add('on'); $('smBody').innerHTML = '<p>Reading the journey log… <span class="small">(5–20 seconds)</span></p>'; $('smImg').src = '';
+  $('sm').classList.add('on'); $('smBody').innerHTML = '<p>لحظة، قاعد يقرا في الورقة…</p>'; $('smImg').src = '';
   try { const url = await imgToB64(f); $('smImg').src = url; const j = await aiRead(url); scanReview(j); }
-  catch (e) { $('smBody').innerHTML = `<p><span class="tag e">Error</span> ${String(e.message || e)}</p>`; }
+  catch (e) { $('smBody').innerHTML = `<p><span class="tag e">ما قدرش يقرا</span> ${String(e.message || e)}</p>`; }
 }
 function scanReview(j) {
   const secs = (j.sectors || []).filter(s => s && (s.flt || s.std || s.off)).map(s => ({ flt: (s.flt || '').toUpperCase().replace(/\s/g, ''), from: s.from || '', to_: s.to || '', std: s.std || '', sta: s.sta || '', off: s.off || '', to: s.takeoff || '', land: s.land || '', on: s.on || '', wBlock: s.block || '', wFlight: s.flight || '' }));
@@ -1209,9 +978,9 @@ function drawScan() {
   const opt = (rk, v) => '<option value=""></option>' + DB.pilots.filter(p => rk.includes(p.rank)).map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${p.code}${p.name ? ' — ' + p.name : ''}</option>`).join('');
   const chk = (calc, wr) => { const w = Core.parseHM(wr); if (w == null || calc == null) return ''; return Math.abs(w - calc) <= 1 ? ' <span class="tag ac">✓</span>' : ` <span class="tag e">paper ${wr}</span>`; };
   $('smBody').innerHTML = `
-    <div class="row"><label>Date <input type="date" id="scDate" value="${s.date}"></label><label>REG <input class="s" id="scReg" value="${s.reg}"></label><label>TFL <input class="s" id="scTfl" value="${s.tfl}"></label>
-      <span class="small">${ex ? `Will update roster duty <b>${s.no}</b> of ${s.date}` : `<span class="tag w">New duty</span> ${s.no || '?'} is not in the roster for this date — it will be added`}</span></div>
-    <table class="sectors" style="margin-top:8px"><tr><th>FLT</th><th>From</th><th>To</th><th>STD</th><th>STA</th><th>Chks off</th><th>T/O</th><th>Land</th><th>Chks on</th><th>Block</th><th>Flight</th></tr>
+    <div class="row"><label>التاريخ <input type="date" id="scDate" value="${s.date}"></label><label>REG <input class="s" id="scReg" value="${s.reg}"></label><label>TFL <input class="s" id="scTfl" value="${s.tfl}"></label>
+      <span class="small">${ex ? `رحلة <b>${s.no}</b> موجودة في الروستر` : `<span class="tag w">انتبه</span> ${s.no || '?'} مش في الروستر في التاريخ هذا، بتنضاف جديدة`}</span></div>
+    <table class="sectors" dir="ltr" style="margin-top:8px"><tr><th>FLT</th><th>From</th><th>To</th><th>STD</th><th>STA</th><th>Chks off</th><th>T/O</th><th>Land</th><th>Chks on</th><th>Block</th><th>Flight</th></tr>
     ${s.secs.map((x, i) => `<tr><td><input class="s sc" data-i="${i}" data-k="flt" value="${x.flt}"></td><td><input class="s sc" data-i="${i}" data-k="from" value="${x.from}" style="width:56px"></td><td><input class="s sc" data-i="${i}" data-k="to_" value="${x.to_}" style="width:56px"></td>` +
       T.map(k => `<td><input class="t sc" data-i="${i}" data-k="${k}" value="${x[k] || ''}" style="${x[k] ? '' : 'background:#fbe1de'}"></td>`).join('') +
       `<td class="n">${r && r.sectors[i] ? H(r.sectors[i].block.total) + chk(r.sectors[i].block.total, x.wBlock) : ''}</td><td class="n">${r && r.sectors[i] ? H(r.sectors[i].flight.total) + chk(r.sectors[i].flight.total, x.wFlight) : ''}</td></tr>`).join('')}</table>
@@ -1220,7 +989,7 @@ function drawScan() {
     ${r ? `<div class="calc"><div><span class="small">Block</span><br><b>${H(r.block.total)}</b>${chk(r.block.total, s.totals.block)}<br><span class="d">D ${H(r.block.day)}</span> · <span class="nt">N ${H(r.block.night)}</span></div>
       <div><span class="small">Flight</span><br><b>${H(r.flight.total)}</b>${chk(r.flight.total, s.totals.flight)}<br><span class="d">D ${H(r.flight.day)}</span> · <span class="nt">N ${H(r.flight.night)}</span></div>
       <div><span class="small">DP (report ${CL(r.report)}Z)</span><br><b>${H(r.dp.total)}</b><br><span class="d">D ${H(r.dp.day)}</span> · <span class="nt">N ${H(r.dp.night)}</span></div></div>` : ''}
-    <p class="small">Check every time against the photo. Red boxes = not read. A red “paper” tag = the block/flight written on the paper is different from the calculated one — usually a misread digit.</p>`;
+    <p class="small">قارن الأوقات بالصورة. الخانة الحمراء ما انقراتش. ولو طلع paper بالأحمر، فالرقم المكتوب في الورقة غير المحسوب، وغالباً فيه رقم انقرا غلط.</p>`;
   document.querySelectorAll('#smBody .sc').forEach(el => el.onchange = () => { const v = el.classList.contains('t') ? (Core.parseHM(el.value) == null ? '' : H(Core.parseHM(el.value))) : el.value.toUpperCase();
     scan.secs[+el.dataset.i][el.dataset.k] = v; if (el.dataset.k === 'flt' && +el.dataset.i === 0) scan.no = v.replace(/\D/g, ''); keepScan(); drawScan(); });
   ['scDate', 'scReg', 'scTfl', 'scCapt', 'scFo'].forEach(id => $(id).onchange = () => { keepScan(); drawScan(); });
@@ -1228,82 +997,13 @@ function drawScan() {
 function keepScan() { scan.date = $('scDate').value; scan.reg = $('scReg').value.toUpperCase(); scan.tfl = $('scTfl').value; scan.capt = $('scCapt').value; scan.fo = $('scFo').value;
   const p = pilot(scan.fo); scan.foSeat = p && p.rank === 'UFO' ? 'ut' : 'fo'; }
 function confirmScan() {
-  keepScan(); const s = scan; if (!s.date) return alert('Date missing');
-  if (s.secs.some(x => !x.off || !x.on)) if (!confirm('Some chocks off/on are empty. Save anyway?')) return;
+  keepScan(); const s = scan; if (!s.date) return toast('التاريخ ناقص');
+  if (s.secs.some(x => !x.off || !x.on)) if (!confirm('فيه Chks off أو on فاضية. نحفظوا على كل حال؟')) return;
   let d = DB.duties.find(x => x.date === s.date && x.tpl === s.no);
   if (!d) { d = makeDuty(s.date, tplFor(s.no, s.date) || { no: s.no, sectors: [] }); DB.duties.push(d); }
   d.sectors = s.secs.map(x => ({ flt: x.flt, from: x.from, to_: x.to_, std: x.std || (d.sectors.find(y => y.flt === x.flt) || {}).std || '', sta: x.sta || (d.sectors.find(y => y.flt === x.flt) || {}).sta || '', off: x.off, to: x.to, land: x.land, on: x.on }));
   d.type = 'actual'; d.reg = s.reg; d.ac = s.ac || d.ac; d.tfl = s.tfl; if (s.capt) d.capt = s.capt; if (s.fo) d[s.foSeat] = s.fo;
-  save(); $('sm').classList.remove('on'); $('fltOut').innerHTML = `<span class="tag ac">Saved</span> Journey log ${s.no} of ${s.date} confirmed.`; render();
-}
-
-/* ===== DASHBOARD ===== */
-function balanceTable(rnk, R, list) {
-  const W = balWin(R.b), T = targets(rnk, W, list), ps = DB.pilots.filter(p => p.rank === rnk && T[p.id]);
-  if (!ps.length) return '<p class="small">No active pilots.</p>';
-  const sg = v => `<span style="color:${Math.abs(v) <= 60 ? 'var(--ok)' : v > 0 ? 'var(--bad)' : 'var(--warn)'}">${v >= 0 ? '+' : ''}${H(v)}</span>`;
-  return `<table><tr><th>Pilot</th><th class="n">Duties (period)</th><th class="n">Avail. days</th><th class="n">DAY done</th><th class="n">DAY fair share</th><th class="n">DAY ±</th><th class="n">NIGHT done</th><th class="n">NIGHT fair share</th><th class="n">NIGHT ±</th><th>Day / night</th></tr>` +
-    ps.map(p => { const t = T[p.id], pst = stats(p.id, R.a, R.b, list), tot = t.d + t.n;
-      return `<tr><td><a href="#" onclick="openFile('${p.id}');return false"><b>${p.code}</b></a> <span class="small">${p.name}</span></td><td class="n">${pst.n}</td><td class="n">${t.av}</td>
-      <td class="n d">${H(t.d)}</td><td class="n small">${H(t.td)}</td><td class="n">${sg(t.devD)}</td>
-      <td class="n nt">${H(t.n)}</td><td class="n small">${H(t.tn)}</td><td class="n">${sg(t.devN)}</td>
-      <td><div class="bar" style="width:160px"><i class="bd" style="width:${tot ? t.d / tot * 100 : 0}%"></i><i class="bn" style="width:${tot ? t.n / tot * 100 : 0}%"></i></div></td></tr>`; }).join('') +
-    `</table><p class="small">Duty hours (DP) from ${Core.dateOf(W.a)} to ${Core.dateOf(W.b - 1440)}. Fair share = the rank average per available day × his available days (A/L, sick and training days are not counted against him). <b>−</b> = he is owed hours → he gets the next duties of that kind, also in the next roster. <b>+</b> = he has more than his share.</p>`;
-}
-function dayCard(d, label) {
-  const list = all(), xs = list.filter(x => x.d.date === d), DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], sn = Core.sun(d, S().lat, S().lon);
-  const codeOf = c => DB.pilots.filter(p => { const a = act(p.id, d); return a && a.code === c; }).map(p => p.code);
-  const res = codeOf('RES'), off = codeOf('OFF'), lv = [...codeOf('AL'), ...codeOf('SICK'), ...codeOf('TRG')];
-  return `<div class="card"><div class="row"><h2 style="margin:0">${label} · ${d.slice(8)}/${d.slice(5, 7)} ${DOW[new Date(d + 'T00:00:00Z').getUTCDay()]}</h2><span class="grow"></span><span class="small">شروق ${H(sn.rise)}Z · غروب ${H(sn.set)}Z</span></div>
-    <div style="margin-top:10px">${xs.length ? xs.map(x => `<div class="fl"><div class="row"><b style="font-size:16px">${dutyLabel(x)}</b><span>${[x.r.sectors[0].from, ...x.r.sectors.map(s => s.to_)].filter(Boolean).join('–')}</span><span class="grow"></span>
-      <span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${x.d.type === 'actual' ? 'طارت' : 'مخططة'}</span></div>
-      <div class="row small" style="margin-top:4px"><span>Report <b>${CL(x.r.report)}Z</b></span><span>STD ${x.r.sectors[0].std != null ? CL(x.r.sectors[0].std) : '—'}Z</span><span>DP <b>${H(x.r.dp.total)}</b> <span class="d">نهار ${H(x.r.dp.day)}</span> <span class="nt">ليل ${H(x.r.dp.night)}</span></span></div>
-      <div class="row" style="margin-top:4px"><span class="tag CAPT">CAPT ${pilot(x.d.capt)?.code || '—'}</span><span class="tag FO">F/O ${pilot(x.d.fo)?.code || '—'}</span>${x.d.ut ? `<span class="tag UFO">U/FO ${pilot(x.d.ut)?.code}</span>` : ''}</div></div>`).join('') : '<p class="small">ما فيش رحلات.</p>'}</div>
-    <div class="row small"><span><b style="background:var(--RES);padding:1px 6px;border-radius:4px">RES</b> ${res.join(', ') || '—'}</span><span><b style="background:var(--OFF);color:#fff;padding:1px 6px;border-radius:4px">OFF</b> ${off.join(', ') || '—'}</span>${lv.length ? `<span><b style="background:var(--AL);padding:1px 6px;border-radius:4px">إجازة</b> ${lv.join(', ')}</span>` : ''}</div></div>`;
-}
-function renderCrew() {
-  const R = periodRange(), list = all(), W = balWin(R.b);
-  const f = v => (v >= 0 ? '+' : '−') + H(Math.abs(v));
-  const owe = (v, k) => Math.abs(v) <= 60 ? `<span class="tag ac">${k} متساوي</span>` : v < 0 ? `<span class="tag w">ليه ${H(-v)} ${k}</span>` : `<span class="tag pl">عليه ${H(v)} ${k}</span>`;
-  let h = '';
-  for (const rk of ['CAPT', 'FO']) { const T = targets(rk, W, list);
-    const ps = DB.pilots.filter(p => p.rank === rk && inWin(p, R.a, R.b));
-    h += `<h3 class="sech">${rk === 'CAPT' ? 'الكباتن' : 'مساعدين الطيار (F/O)'}</h3><div class="crewgrid">` + ps.map(p => { const st = stats(p.id, R.a, R.b, list), t = T[p.id] || { devD: 0, devN: 0 };
-      const nx = pilotDuties(p.id, list).find(x => x.r.report > Date.now() / 60000);
-      return `<div class="pc" onclick="openFile('${p.id}')"><div class="row"><b class="code">${p.code}</b><span class="small">${p.name || ''}</span>${p.until ? `<span class="tag w">آخر يوم ${p.until.slice(8)}/${p.until.slice(5, 7)}</span>` : ''}</div>
-        <div class="pcnums"><div><b>${st.n}</b><span>ديوتي</span></div><div><b class="d">${H(st.dpDay)}</b><span>نهار</span></div><div><b class="nt">${H(st.dpNight)}</b><span>ليل</span></div></div>
-        <div class="row">${owe(t.devD, 'نهار')}${owe(t.devN, 'ليل')}</div>
-        <div class="small" style="margin-top:6px">${nx ? `الجاية: <b>${dutyLabel(nx)}</b> يوم ${nx.d.date.slice(8)}/${nx.d.date.slice(5, 7)} · Report ${CL(nx.r.report)}Z` : 'ما عندوش رحلات جاية'}</div></div>`; }).join('') + '</div>'; }
-  $('crewOut').innerHTML = `<p class="small" style="margin:0 0 8px">ساعات الديوتي في ${periodName($('period').value)}. <b>ليه</b> = ناقصه ساعات وياخذ الأول في الروستر الجاي. <b>عليه</b> = أخذ أكثر من نصيبه. اضغط على أي طيار تفتح ملفه وتحط إجازته.</p>` + h;
-  renderDash();
-}
-function renderDash() {
-  if ($('nextBox')) renderNext();
-  { const R0 = periodRange(), t0 = Core.dayStart(new Date().toISOString().slice(0, 10)); if (t0 >= R0.a && t0 < R0.b) { autoCodes(R0); save(); } }
-  { const t = new Date().toISOString().slice(0, 10), tm = Core.dateOf(Core.dayStart(t) + 1440); $('todayBox').innerHTML = dayCard(t, 'اليوم') + dayCard(tm, 'بكرة'); }
-  const R = periodRange(), list = all(), m = list.filter(x => inR(x, R.a, R.b));
-  const sum = k => m.reduce((a, x) => a + x.r[k].total, 0), sumN = k => m.reduce((a, x) => a + x.r[k].night, 0);
-  if (view !== 'crew') { renderAlerts(R, list, m); return; }
-  $('kpis').innerHTML = [['Duties in period', m.length, `${m.filter(x => x.d.type === 'actual').length} flown · ${m.filter(x => x.d.type === 'planned').length} planned`],
-    ['Block hours', H(sum('block')), `night ${H(sumN('block'))}`], ['Duty hours (per crew)', H(sum('dp')), `night ${H(sumN('dp'))}`],
-    ['Active pilots', DB.pilots.filter(p => p.active).length, Object.keys(RANKS).map(k => `${DB.pilots.filter(p => p.active && p.rank === k).length} ${RANKS[k].label}`).join(' · ')]]
-    .map(([a, b, c]) => `<div class="kpi"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
-  for (const k of Object.keys(RANKS)) $('tbl' + k).innerHTML = balanceTable(k, R, list);
-}
-function renderAlerts(R, list, m) {
-  const al = [];
-  for (const p of DB.pilots) for (const c of checks(p.id, list)) { const x = list.find(y => y.d.id === c.id); if (x && inR(x, R.a, R.b)) al.push(`<li><span class="tag ${c.lvl}">${c.lvl === 'e' ? (c.msg.includes(' / ') ? '⚠ تعدّى الحد' : '⚠') : 'قريب من الحد'}</span> <b>${p.code}</b> <span dir="ltr">${c.msg}</span></li>`); }
-  for (const x of m) { if (!x.d.capt) al.push(`<li><span class="tag w">طاقم</span> ${x.d.date} رحلة ${dutyLabel(x)}: ما فيهاش كابتن</li>`); if (!x.d.fo) al.push(`<li><span class="tag w">طاقم</span> ${x.d.date} رحلة ${dutyLabel(x)}: ما فيهاش F/O</li>`); }
-  if ((DB.resGap || []).length) al.push(`<li><span class="tag w">ريسيرف</span> ${DB.resGap.length} أيام بدون ريسيرف (الطيار الفاضي جاه دوره في الـ OFF): <span dir="ltr">${DB.resGap.join(', ')}</span></li>`);
-  $('alerts').innerHTML = al.join('') || '<li class="small">ما فيش تنبيهات. كل شي تمام ✓</li>';
-}
-function renderDuties() {
-  const R = periodRange(), m = all().filter(x => inR(x, R.a, R.b));
-  $('dutyList').innerHTML = m.length ? `<table><tr><th>Date</th><th>Status</th><th>No</th><th>Sectors</th><th>CAPT</th><th>F/O</th><th>U/FO</th><th class="n">Report</th><th class="n">Block D/N</th><th class="n">FDP</th><th class="n">DP</th><th class="n">DP night</th><th></th></tr>` +
-    m.map(x => `<tr><td>${x.d.date}</td><td><span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${x.d.type === 'actual' ? 'Flown' : 'Planned'}</span></td><td><b>${dutyLabel(x)}</b></td>
-      <td>${x.r.sectors.map(s => `${s.flt} ${s.from || ''}-${s.to_ || ''}`).join(' / ')}</td><td>${pilot(x.d.capt)?.code || '<span class="tag w">—</span>'}</td><td>${pilot(x.d.fo)?.code || '<span class="tag w">—</span>'}</td><td>${pilot(x.d.ut)?.code || ''}</td>
-      <td class="n">${CL(x.r.report)}</td><td class="n"><span class="d">${H(x.r.block.day)}</span> / <span class="nt">${H(x.r.block.night)}</span></td><td class="n">${H(x.r.fdp)}</td><td class="n">${H(x.r.dp.total)}</td><td class="n nt">${H(x.r.dp.night)}</td>
-      <td><button class="b" onclick="openDuty('${x.d.id}')">Open</button></td></tr>`).join('') + '</table>' : '<p class="small">No duties in this period. Use “Plan period”.</p>';
+  save(); $('sm').classList.remove('on'); show('flights'); toast(`رحلة ${s.no} تسجلت`);
 }
 
 /* ===== LIVE LINK TO CWN-JL (Crown Journey Log) =====
@@ -1336,34 +1036,19 @@ async function jlLoad(quiet) {
     try { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) continue; const html = await r.text(); if (!html.includes('schedFor')) continue;
       const P = jlParse(html); jlApply(P, 'live from CWN-JL'); JL.at = new Date().toISOString().slice(0, 16).replace('T', ' ') + 'Z';
       try { localStorage.setItem('cwn_rst_jlcache', JSON.stringify({ html: html.slice(html.indexOf('const L=(n,f,t,d,a,b)'), html.indexOf('const DAYS=') + 11) + '\n' + html.slice(html.indexOf('const CPT_LIST='), html.indexOf('const CC_LIST=') + 14), active: P.active, at: JL.at })); } catch (e) {}
-      if (!quiet) render(); return true; } catch (e) {}
+      if (!quiet && view === 'sched') { CC.clear(); PB = {}; render(); } return true; } catch (e) {}
   }
   try { const c = JSON.parse(localStorage.getItem('cwn_rst_jlcache') || 'null');
-    if (c) { const P = jlParse(c.html); P.active = c.active || []; jlApply(P, 'last copy read from CWN-JL'); JL.at = c.at; if (!quiet) render(); return false; } } catch (e) {}
+    if (c) { const P = jlParse(c.html); P.active = c.active || []; jlApply(P, 'last copy read from CWN-JL'); JL.at = c.at; if (!quiet && view === 'sched') { CC.clear(); PB = {}; render(); } return false; } } catch (e) {}
   jlApply({ sched: null, lists: { CPT_LIST, FO_LIST }, active: [] }, 'built-in copy (VER 1.1.2)');
-  if (!quiet) render(); return false;
-}
-/* bring pilots in line with the CWN-JL crew list */
-function jlSyncPilots() {
-  if (!JL.crew) return alert('CWN-JL crew list not loaded');
-  let added = 0, upd = 0;
-  for (const r of JL.crew) { let p = DB.pilots.find(x => x.code === r.code);
-    if (!p) { DB.pilots.push({ id: uid(), code: r.code, name: r.en || '', staffId: r.id || '', rank: r.rank === 'CPT' ? 'CAPT' : (/^T/.test(r.id || '') ? 'UFO' : 'FO'), active: false }); added++; }
-    else { if (r.en && p.name !== r.en) { p.name = r.en; upd++; } if (r.id && !p.staffId) { p.staffId = r.id; upd++; } } }
-  save(); render(); alert(`${added} pilots added (off roster), ${upd} names/IDs updated from CWN-JL.`);
-}
-function jlUseActive() {
-  if (!JL.crew) return; const act = new Set(JL.crew.filter(r => r.status === 'active').map(r => r.code));
-  if (!act.size) return alert('CWN-JL gives no "active" list here.');
-  if (!confirm(`Put on roster only the ${act.size} cockpit crew marked active in CWN-JL:\n${[...act].join(', ')}\n\nOthers go off roster.`)) return;
-  jlSyncPilots(); DB.pilots.forEach(p => { if (p.rank !== 'UFO') p.active = act.has(p.code); }); save(); render();
+  if (!quiet && view === 'sched') { CC.clear(); PB = {}; render(); } return false;
 }
 /* schedule view */
 function renderSched() {
   const R = periodRange(), DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
   let h = `<p class="small">Source: <b>${JL.src}</b>${JL.at ? ' · ' + JL.at : ''}. Winter schedule W26/27 VER 1.1.1 until 14 DEC 2026, VER 1.1.2 from 15 DEC 2026, valid to 27 MAR 2027. All times UTC.</p>
     <table class="sectors" style="font-size:13px"><tr><th>Date</th><th>Day</th><th>No</th><th>Sectors (STD–STA)</th><th>Block</th><th>Report</th><th>Off duty</th><th>DP</th><th>DP day</th><th>DP night</th><th></th></tr>`;
-  for (let i = 0; i < R.days; i++) { const d = Core.dateOf(R.a + i * 1440), rots = schedRot(d), sn = Core.sun(d, S().lat, S().lon);
+  for (const d of daysOf(R)) { const rots = schedRot(d), sn = Core.sun(d, S().lat, S().lon);
     rots.forEach((p, j) => { const t = rotTpl(p), r = C({ type: 'planned', date: d, sectors: t.sectors });
       h += `<tr style="${j === 0 ? 'border-top:2px solid #b9ae9c' : ''}">${j === 0 ? `<td rowspan="${rots.length}"><b>${d.slice(8)}/${d.slice(5, 7)}</b><br><span class="small">${H(sn.rise)}–${H(sn.set)}Z</span></td><td rowspan="${rots.length}">${DOW[new Date(d + 'T00:00:00Z').getUTCDay()]}</td>` : ''}
         <td><b>${t.no}</b></td><td>${p.map(l => `${l.n} ${l.f}-${l.t} ${l.d}–${l.a}`).join('<br>')}</td><td class="n">${r ? H(r.block.total) : ''}</td>
@@ -1373,250 +1058,43 @@ function renderSched() {
   $('schedOut').innerHTML = h + '</table>';
 }
 
-/* ===== PILOT FILE ===== */
-let fileId = null, fileScope = 'period';
-function openFile(id) { fileId = id; show('file'); }
-$('fSearch').onchange = () => { const v = $('fSearch').value.trim().toUpperCase(); const p = DB.pilots.find(p => p.code === v || p.name === v || `${p.code} — ${p.name}` === v || (p.name && p.name.includes(v)));
-  if (p) { fileId = p.id; renderFile(); } };
-$('fScope').onclick = e => { if (e.target.dataset.s) { fileScope = e.target.dataset.s; document.querySelectorAll('#fScope button').forEach(b => b.classList.toggle('on', b === e.target)); renderFile(); } };
-function scopeRange() { const R = periodRange(); if (fileScope === 'period') return { a: R.a, b: R.b, name: periodName($('period').value) };
-  if (fileScope === 'month') return { a: R.mA, b: R.mB, name: `${MON[R.M - 1]} ${R.Y}` };
-  return { a: Date.UTC(R.Y, 0, 1) / 60000, b: Date.UTC(R.Y + 1, 0, 1) / 60000, name: `${R.Y}` }; }
-function renderFile() {
-  $('fList').innerHTML = DB.pilots.map(p => `<option value="${p.code} — ${p.name}">`).join('');
-  const p = pilot(fileId) || DB.pilots.find(x => x.active); if (!p) { $('fileOut').innerHTML = ''; return; } fileId = p.id; $('fSearch').value = `${p.code} — ${p.name}`;
-  const W = scopeRange(), list = all(), mine = pilotDuties(p.id, list).filter(x => inR(x, W.a, W.b));
-  const st = stats(p.id, W.a, W.b, list);
-  const days = new Set(mine.map(x => x.d.date)).size;
-  const dayD = mine.filter(x => x.r.dp.night * 2 <= x.r.dp.total).length, nightD = mine.length - dayD;
-  const codes = DB.acts.filter(a => a.pid === p.id && Core.dayStart(a.date) >= W.a && Core.dayStart(a.date) < W.b);
-  const cnt = c => codes.filter(a => a.code === c).length;
-  const last = pilotDuties(p.id, list).filter(x => x.r.dpEnd <= Date.now() / 60000).pop();
-  const kp = (a, b, c) => `<div class="kpi"><span>${a}</span><b>${b}</b><span>${c || ''}</span></div>`;
-  const leaves = DB.acts.filter(a => a.pid === p.id && !a.auto && ['AL', 'TRG', 'SICK', 'OFF', 'RES', 'ECR'].includes(a.code)).sort((a, b) => a.date.localeCompare(b.date));
-  /* group consecutive manual codes into ranges */
-  const ranges = []; for (const a of leaves) { const r = ranges[ranges.length - 1];
-    if (r && r.code === a.code && Core.dayStart(a.date) - Core.dayStart(r.to) === 1440) r.to = a.date; else ranges.push({ code: a.code, from: a.date, to: a.date }); }
-  $('fileOut').innerHTML = `
-  <div class="card"><div class="row"><span class="tag ${p.rank}" style="font-size:13px">${RANKS[p.rank].label}</span><h2 style="margin:0">${p.code} — ${p.name || ''}</h2><span class="small">ID ${p.staffId || '—'}</span>${p.until ? `<span class="tag w">last day ${p.until}</span>` : ''}
-    <span class="grow"></span>${p.active ? '<span class="tag ac">On roster</span>' : '<span class="tag w">Off roster</span>'}</div>
-    <p class="small" style="margin:6px 0 0">${W.name} · last duty ended ${last ? Core.dateOf(last.r.dpEnd) + ' ' + CL(last.r.dpEnd) + 'Z' : '—'}</p></div>
-  <div class="kpis">
-    ${kp('Days worked', days, `${mine.length} duties · ${mine.reduce((a, x) => a + x.r.sectors.length, 0)} sectors`)}
-    ${kp('Day duties', dayD, 'mostly in daylight')}${kp('Night duties', nightD, 'more than half at night')}
-    ${kp('Duty hours (DP)', H(st.dpDay + st.dpNight), `<span class="d">D ${H(st.dpDay)}</span> · <span class="nt">N ${H(st.dpNight)}</span>`)}
-    ${kp('Block hours', H(st.blDay + st.blNight), `<span class="d">D ${H(st.blDay)}</span> · <span class="nt">N ${H(st.blNight)}</span>`)}
-    ${kp('Flight hours', H(st.flDay + st.flNight), `<span class="d">D ${H(st.flDay)}</span> · <span class="nt">N ${H(st.flNight)}</span>`)}
-    ${(() => { if (p.rank === 'UFO') return ''; const T = targets(p.rank, balWin(periodRange().b), list)[p.id]; if (!T) return ''; const f = v => `${v >= 0 ? '+' : ''}${H(v)}`;
-      return kp('Balance vs others', `<span class="d">${f(T.devD)}</span> / <span class="nt">${f(T.devN)}</span>`, 'day / night since ' + (S().balanceStart || '2026-12-15') + ' (− = owed)'); })()}
-    ${kp('OFF / RES', `${cnt('OFF')} / ${cnt('RES')}`, 'days')}${kp('Leave / Training', `${cnt('AL') + cnt('SICK')} / ${cnt('TRG')}`, 'A/L + sick / TRG days')}
-  </div>
-  <div class="card"><h2>Leave, training &amp; days off</h2>
-    <div class="row"><select id="lvCode"><option value="AL">Annual leave (A/L)</option><option value="SICK">Sick leave</option><option value="TRG">Training (TRG)</option><option value="OFF">Day off (OFF)</option><option value="RES">Reserve (RES)</option><option value="ECR">ECR flights</option></select>
-      <label>From <input type="date" id="lvFrom"></label><label>To <input type="date" id="lvTo"></label><button class="b p" onclick="addLeave()">Add</button></div>
-    <p class="small">Flights already planned for him on these days are given to another pilot automatically (fair pick). Flown duties are not changed.</p>
-    <div id="lvOut" class="small"></div>
-    ${ranges.length ? `<table style="max-width:620px"><tr><th>Type</th><th>From</th><th>To</th><th class="n">Days</th><th></th></tr>${ranges.map(r => `<tr><td><b>${CODES[r.code]}</b></td><td>${r.from}</td><td>${r.to}</td><td class="n">${(Core.dayStart(r.to) - Core.dayStart(r.from)) / 1440 + 1}</td><td><button class="b x" onclick="delLeave('${r.code}','${r.from}','${r.to}')">Remove</button></td></tr>`).join('')}</table>` : '<p class="small">No leave or codes entered.</p>'}
-  </div>
-  <div class="card"><h2>Duties — ${W.name}</h2>${mine.length ? `<table><tr><th>Date</th><th>No</th><th>Sectors</th><th>Seat</th><th class="n">Report</th><th class="n">Block</th><th class="n">DP</th><th class="n">DP day</th><th class="n">DP night</th><th></th></tr>` +
-    mine.map(x => `<tr><td>${x.d.date}</td><td><b>${dutyLabel(x)}</b></td><td>${x.r.sectors.map(s => `${s.from || ''}-${s.to_ || ''}`).join(' / ')}</td><td>${x.d.capt === p.id ? 'CAPT' : x.d.fo === p.id ? 'F/O' : 'U/FO'}</td>
-      <td class="n">${CL(x.r.report)}</td><td class="n">${H(x.r.block.total)}</td><td class="n"><b>${H(x.r.dp.total)}</b></td><td class="n d">${H(x.r.dp.day)}</td><td class="n nt">${H(x.r.dp.night)}</td>
-      <td>${x.r.dp.night * 2 > x.r.dp.total ? 'night' : 'day'} <span class="tag ${x.d.type === 'actual' ? 'ac' : 'pl'}">${x.d.type === 'actual' ? 'Flown' : 'Planned'}</span></td></tr>`).join('') + '</table>' : '<p class="small">No duties.</p>'}</div>`;
-}
-function addLeave() {
-  const p = pilot(fileId), code = $('lvCode').value, f = $('lvFrom').value, t = $('lvTo').value || f; if (!f || t < f) return alert('Check the dates');
-  const a0 = Core.dayStart(f), a1 = Core.dayStart(t); const log = [];
-  for (let m = a0; m <= a1; m += 1440) { const d = Core.dateOf(m); DB.acts = DB.acts.filter(a => !(a.pid === p.id && a.date === d)); DB.acts.push({ id: uid(), pid: p.id, date: d, code }); }
-  if (code !== 'ECR') for (const x of all()) { if (x.d.type !== 'planned') continue; const m = Core.dayStart(x.d.date); if (m < a0 || m > a1) continue;
-    for (const k of SEATS) if (x.d[k] === p.id) { x.d[k] = ''; const rk = Object.keys(RANKS).find(r => RANKS[r].seat === k);
-      const c = rk !== 'UFO' && rank(x.d, rk, all().filter(y => y.d.id !== x.d.id)).find(c => c.ok);
-      if (c) { x.d[k] = c.p.id; log.push(`${x.d.date} ${dutyLabel(x)} → ${c.p.code}`); } else log.push(`${x.d.date} ${dutyLabel(x)} → <span class="tag w">no one available</span>`); } }
-  save(); renderFile(); if (log.length) $('lvOut').innerHTML = 'Flights moved: ' + log.join(' · ');
-}
-function delLeave(code, f, t) { const p = pilot(fileId); DB.acts = DB.acts.filter(a => !(a.pid === p.id && a.code === code && !a.auto && a.date >= f && a.date <= t)); save(); renderFile(); }
-
-/* ===== PILOTS ===== */
-function renderPilots() {
-  const order = { CAPT: 0, FO: 1, UFO: 2 };
-  $('pilotList').innerHTML = `<table><tr><th>#</th><th>Rank</th><th>Code</th><th>Name</th><th>ID</th><th>CWN-JL</th><th>Status</th><th>Last day (retire / leave)</th><th></th></tr>` +
-    DB.pilots.map((p, i) => ({ p, i })).sort((a, b) => order[a.p.rank] - order[b.p.rank] || a.i - b.i).map(({ p }) => `<tr><td><button class="b" onclick="movePilot('${p.id}',-1)">↑</button><button class="b" onclick="movePilot('${p.id}',1)">↓</button></td>
-      <td><select onchange="setRank('${p.id}',this.value)">${Object.keys(RANKS).map(k => `<option value="${k}" ${p.rank === k ? 'selected' : ''}>${RANKS[k].label}</option>`).join('')}</select></td>
-      <td><a href="#" onclick="openFile('${p.id}');return false" style="font-weight:700;color:var(--brand)">${p.code}</a></td><td><input value="${p.name || ''}" onchange="setP('${p.id}','name',this.value)" style="width:200px"></td><td><input class="s" value="${p.staffId || ''}" onchange="setP('${p.id}','staffId',this.value)"></td><td>${(() => { const r = JL.crew && JL.crew.find(x => x.code === p.code); return !r ? '<span class="small">not in list</span>' : r.status === 'active' ? '<span class="tag ac">active</span>' : r.status === 'retired' ? '<span class="tag e">retired</span>' : '<span class="tag w">leave</span>'; })()}</td>
-      <td>${p.active ? '<span class="tag ac">On roster</span>' : '<span class="tag w">Off roster</span>'}</td>
-      <td><input type="date" value="${p.until || ''}" onchange="setUntil('${p.id}',this.value)"></td>
-      <td><button class="b" onclick="togglePilot('${p.id}')">${p.active ? 'Take off roster' : 'Return to roster'}</button> <button class="b x" onclick="delPilot('${p.id}')">Delete</button></td></tr>`).join('') + '</table><p class="small">Order here = order on the roster form.</p>';
-}
-function addPilot() {
-  const name = $('pName').value.trim().toUpperCase(), code = $('pCode').value.trim().toUpperCase();
-  if (!code) return alert('Code is required'); if (DB.pilots.some(p => p.code === code)) return alert('Code already used');
-  DB.pilots.push({ id: uid(), name, code, staffId: $('pId').value.trim(), rank: $('pRank').value, active: true });
-  ['pName', 'pCode', 'pId'].forEach(i => $(i).value = ''); save(); render();
-}
-function setP(id, k, v) { pilot(id)[k] = k === 'name' ? v.toUpperCase() : v; save(); }
-function setRank(id, r) { pilot(id).rank = r; save(); render(); }
-function movePilot(id, dir) { const p = pilot(id); const same = DB.pilots.filter(x => x.rank === p.rank); const j = same.indexOf(p) + dir; if (j < 0 || j >= same.length) return;
-  const a = DB.pilots.indexOf(p), b = DB.pilots.indexOf(same[j]); [DB.pilots[a], DB.pilots[b]] = [DB.pilots[b], DB.pilots[a]]; save(); render(); }
-function setUntil(id, v) { const p = pilot(id); p.until = v || ''; const moved = [];
-  if (v) for (const x of all()) if (x.d.type === 'planned' && x.d.date > v) for (const k of SEATS) if (x.d[k] === id) { x.d[k] = ''; const rk = Object.keys(RANKS).find(r => RANKS[r].seat === k);
-    const c = rk !== 'UFO' && rank(x.d, rk, all().filter(y => y.d.id !== x.d.id)).find(c => c.ok); if (c) x.d[k] = c.p.id; moved.push(`${x.d.date} ${dutyLabel(x)} → ${c ? c.p.code : 'nobody'}`); }
-  DB.acts = DB.acts.filter(a => !(a.pid === id && v && a.date > v)); save(); render(); if (moved.length) alert(`${p.code}: ${moved.length} planned flights after ${v} given to others:\n` + moved.join('\n')); }
-function togglePilot(id) { const p = pilot(id); p.active = !p.active; save(); render(); }
-function delPilot(id) { const n = DB.duties.filter(d => SEATS.some(k => d[k] === id)).length;
-  if (!confirm(`Delete this pilot permanently?${n ? `\nHe appears in ${n} duties; they will show as unassigned.` : ''}`)) return;
-  DB.pilots = DB.pilots.filter(p => p.id !== id); DB.acts = DB.acts.filter(a => a.pid !== id); DB.duties.forEach(d => SEATS.forEach(k => { if (d[k] === id) d[k] = ''; })); save(); render(); }
-
-/* ===== SETTINGS ===== */
-const SF = ['limitMode', 'balanceStart', 'resMode', 'maxConsec', 'offEvery', 'resCAPT', 'resFO', 'reportCockpit', 'postFlight', 'apt', 'lat', 'lon', 'dp7', 'dp14', 'dp28', 'bl28', 'bl365', 'formHours'];
-function fillSettings() { fillAI(); const s = S(); SF.forEach(k => $('s_' + k).value = s[k]); $('s_minRestH').value = s.minRest / 60; sunLookup(); drawTpls(); }
-function saveSettings() { const s = S(); SF.forEach(k => { const v = $('s_' + k).value.trim(); s[k] = k === 'apt' ? v.toUpperCase() : ['formHours', 'resMode', 'balanceStart', 'limitMode'].includes(k) ? v : +v; });
-  s.minRest = Math.round(+$('s_minRestH').value * 60); save(); alert('Rules saved'); }
-function sunLookup() { const d = $('sunDate').value || new Date().toISOString().slice(0, 10); $('sunDate').value = d;
-  const s = S(), r = Core.sun(d, s.lat, s.lon); $('sunOut').innerHTML = `Sunrise <b>${H(r.rise)}Z</b> · Sunset <b>${H(r.set)}Z</b> · Daylight ${H(r.set - r.rise)}`; }
-$('sunDate').onchange = sunLookup;
-const TK = [['flt', 's'], ['from', 's'], ['to_', 's'], ['std', 't'], ['sta', 't']];
-function drawTpls() {
-  $('tplTable').innerHTML = `<table class="sectors" style="max-width:1100px"><tr><th>Roster No</th><th colspan="5">Sector 1 — FLT · From · To · STD · STA</th><th colspan="5">Sector 2 — FLT · From · To · STD · STA</th><th>DP</th><th></th></tr>` +
-    DB.tpls.map((t, i) => { const r = tplOK(t) ? C({ type: 'planned', date: new Date().toISOString().slice(0, 10), sectors: t.sectors }) : null;
-      return `<tr><td><input class="s" style="width:60px" data-ti="${i}" data-k="no" value="${t.no}"></td>` +
-      [0, 1].map(j => TK.map(([k, c]) => `<td><input class="${c}" data-ti="${i}" data-j="${j}" data-k="${k}" value="${(t.sectors[j] || {})[k] || ''}" ${c === 't' ? 'placeholder="hh:mm"' : ''}></td>`).join('')).join('') +
-      `<td class="n">${r ? H(r.dp.total) : '<span class="tag w">times?</span>'}</td><td><button class="b x" onclick="DB.tpls.splice(${i},1);save();drawTpls()">✕</button></td></tr>`; }).join('') + '</table>';
-}
-function addTpl() { readTpls(); DB.tpls.push({ no: '', sectors: [{}] }); drawTpls(); }
-function readTpls() {
-  document.querySelectorAll('#tplTable input').forEach(inp => { const t = DB.tpls[+inp.dataset.ti]; let v = inp.value.trim();
-    if (inp.dataset.k === 'no') { t.no = v; return; }
-    if (inp.classList.contains('t')) { const m = Core.parseHM(v); v = m == null ? '' : H(m); } else v = v.toUpperCase();
-    const j = +inp.dataset.j; t.sectors[j] = t.sectors[j] || {}; t.sectors[j][inp.dataset.k] = v; });
-  DB.tpls.forEach(t => t.sectors = t.sectors.filter(s => s && (s.flt || s.std)));
-}
-function saveTpls() { readTpls(); DB.tpls = DB.tpls.filter(t => t.no); save(); drawTpls(); }
-
-/* ===== DUTY MODAL ===== */
-function openDuty(id, date, pid, tplNo) {
-  if (id) cur = JSON.parse(JSON.stringify(DB.duties.find(d => d.id === id)));
-  else { const R = periodRange(); cur = { id: null, type: 'planned', tpl: '', date: date || Core.dateOf(R.a), ac: 'A320', reg: '', tfl: '', capt: '', fo: '', ut: '', sectors: [] };
-    const tt = tplNo && tplFor(tplNo, cur.date); if (tt) { cur.tpl = tplNo; cur.sectors = tt.sectors.map(s => ({ ...s })); }
-    if (pid) { const p = pilot(pid); if (p) cur[RANKS[p.rank].seat] = pid; } }
-  cur.ut = cur.ut || '';
-  while (cur.sectors.length < 5) cur.sectors.push({});
-  $('dmTitle').textContent = id ? 'Edit duty' : 'New duty'; $('dDel').classList.toggle('hide', !id);
-  $('dDate').value = cur.date; $('dAc').value = cur.ac || ''; $('dReg').value = cur.reg || ''; $('dTfl').value = cur.tfl || '';
-  fillDTpl();
-  $('candBox').innerHTML = ''; drawSectors(); drawCrew(); setType(cur.type); $('dm').classList.add('on');
-}
-function fillDTpl() { const ts = [...schedRot(cur.date).map(rotTpl), ...DB.tpls]; $('dTpl').innerHTML = '<option value="">— manual —</option>' + ts.map(t => `<option value="${t.no}">${t.no}</option>`).join(''); $('dTpl').value = ts.some(t => t.no === cur.tpl) ? cur.tpl : ''; }
-$('dTpl').onchange = () => { if (!cur) return; cur.tpl = $('dTpl').value; const t = tplFor(cur.tpl, cur.date); if (t) { cur.sectors = t.sectors.map(s => ({ ...s })); while (cur.sectors.length < 5) cur.sectors.push({}); drawSectors(); } recalc(); };
+/* ===== FLIGHT DETAILS / EXTRA FLIGHT ===== */
+let cur = null;
+function openDuty(id) { const d = DB.duties.find(x => x.id === id); cur = d ? JSON.parse(JSON.stringify(d)) : { id: '', type: 'planned', tpl: '', date: TODAY(), ac: 'A320', reg: '', tfl: '', capt: '', fo: '', ut: '', sectors: [] };
+  if (d && d.type === 'actual' && !realTimes(d)) cur.sectors.forEach(s => { s.off = s.on = ''; }); while (cur.sectors.length < 4) cur.sectors.push({});
+  $('dmTitle').textContent = d ? `رحلة ${d.tpl}` : 'رحلة إضافية'; $('dDate').value = cur.date; $('dTpl').value = cur.tpl || ''; $('dReg').value = cur.reg || ''; $('dTfl').value = cur.tfl || '';
+  $('secBody').innerHTML = cur.sectors.map((s, i) => '<tr>' + ['flt', 'from', 'to_', 'std', 'sta', 'off', 'to', 'land', 'on'].map((k, j) => `<td><input class="${j > 2 ? 't' : 's'}" data-i="${i}" data-k="${k}" value="${s[k] || ''}" ${j > 2 ? 'inputmode="numeric"' : ''}></td>`).join('') + '</tr>').join(''); calcDuty(); $('dm').classList.add('on'); }
 function closeDuty() { $('dm').classList.remove('on'); cur = null; }
-function setType(t) { cur.type = t; document.querySelectorAll('#dmType button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  document.querySelectorAll('.act').forEach(e => e.classList.toggle('hide', t !== 'actual')); recalc(); }
-$('dmType').onclick = e => { if (e.target.dataset.t && cur) setType(e.target.dataset.t); };
-const SK = [['flt', 's'], ['from', 's'], ['to_', 's'], ['std', 't'], ['sta', 't'], ['off', 't act'], ['to', 't act'], ['land', 't act'], ['on', 't act']];
-function drawSectors() {
-  $('secBody').innerHTML = cur.sectors.map((s, i) => `<tr><td>${i + 1}</td>` + SK.map(([k, c]) => `<td class="${c.includes('act') ? 'act' : ''}"><input class="${c.split(' ')[0]}" data-i="${i}" data-k="${k}" value="${s[k] || ''}" ${c[0] === 't' ? 'placeholder="hh:mm" inputmode="numeric"' : ''}></td>`).join('') +
-    `<td class="n" id="bl${i}"></td><td class="n" id="fl${i}"></td></tr>`).join('');
-  document.querySelectorAll('.act').forEach(e => e.classList.toggle('hide', cur.type !== 'actual'));
-}
-$('secBody').oninput = e => { const t = e.target; if (!cur || !t.dataset.k) return; cur.sectors[+t.dataset.i][t.dataset.k] = t.value; recalc(); };
-$('secBody').addEventListener('change', e => { const t = e.target; if (!cur || !t.dataset.k) return;
-  if (t.classList.contains('t')) { const v = Core.parseHM(t.value); if (v != null) t.value = H(v); } else t.value = t.value.toUpperCase();
-  cur.sectors[+t.dataset.i][t.dataset.k] = t.value; recalc(); });
-['dDate', 'dAc', 'dReg', 'dTfl'].forEach(i => $(i).oninput = () => { if (!cur) return; cur.date = $('dDate').value; cur.ac = $('dAc').value.toUpperCase(); cur.reg = $('dReg').value.toUpperCase(); cur.tfl = $('dTfl').value; recalc(); });
-function drawCrew() {
-  for (const [sel, rnk] of [['dCapt', 'CAPT'], ['dFo', 'FO'], ['dUt', 'UFO']]) { const key = RANKS[rnk].seat;
-    $(sel).innerHTML = '<option value="">— none —</option>' + DB.pilots.filter(p => p.rank === rnk && (p.active || p.id === cur[key])).map(p => `<option value="${p.id}">${p.code}${p.name ? ' — ' + p.name : ''}</option>`).join('');
-    $(sel).value = cur[key] || ''; $(sel).onchange = () => { cur[key] = $(sel).value; recalc(); }; }
-}
-function withCur() { const list = all().filter(x => x.d.id !== cur.id); const r = C(cur); if (r) list.push({ d: cur, r }); return list.sort((a, b) => a.r.report - b.r.report); }
-function recalc() {
-  if (!cur) return; const r = C(cur), s = S();
-  cur.sectors.forEach((_, i) => { $('bl' + i).textContent = ''; $('fl' + i).textContent = ''; });
-  if (r) { let j = 0; cur.sectors.forEach((sc, i) => { if ((sc.flt || sc.std) && r.sectors[j] && Core.parseHM(sc.std) != null) { $('bl' + i).textContent = H(r.sectors[j].block.total); $('fl' + i).textContent = H(r.sectors[j].flight.total); j++; } }); }
-  if (!r) { $('calc').innerHTML = '<div class="small">Enter at least one sector with STD and STA.</div>'; $('dWarn').innerHTML = ''; return; }
-  const sn = Core.sun(cur.date, s.lat, s.lon);
-  $('calc').innerHTML = `
-    <div><span class="small">${s.apt} sunrise / sunset</span><br><b>${H(sn.rise)}Z / ${H(sn.set)}Z</b></div>
-    <div><span class="small">Block total</span><br><b>${H(r.block.total)}</b><br><span class="d">D ${H(r.block.day)}</span> · <span class="nt">N ${H(r.block.night)}</span></div>
-    <div><span class="small">Flight total</span><br><b>${H(r.flight.total)}</b><br><span class="d">D ${H(r.flight.day)}</span> · <span class="nt">N ${H(r.flight.night)}</span></div>
-    <div><span class="small">Start of FDP (STD − ${s.reportCockpit}m)</span><br><b>${Core.dateOf(r.report)} ${CL(r.report)}Z</b></div>
-    <div><span class="small">End of FDP${cur.type === 'actual' ? ' (last chocks on)' : ' (last STA)'}</span><br><b>${CL(r.fdpEnd)}Z</b> · FDP <b>${H(r.fdp)}</b></div>
-    <div><span class="small">Total DP (FDP + ${s.postFlight}m)</span><br><b>${H(r.dp.total)}</b><br><span class="d">D ${H(r.dp.day)}</span> · <span class="nt">N ${H(r.dp.night)}</span></div>`;
-  const list = withCur(), w = [];
-  for (const k of SEATS) if (cur[k]) { const p = pilot(cur[k]); if (!p) continue; const ds = pilotDuties(cur[k], list); const i = ds.findIndex(x => x.d === cur);
-    if (i > 0) { const rest = r.report - ds[i - 1].r.dpEnd; w.push(`<li>${p.code}: previous rest <b>${H(rest)}</b>${rest < s.minRest ? ' <span class="tag e">below minimum</span>' : ''}</li>`); }
-    else w.push(`<li>${p.code}: previous rest — no earlier duty recorded</li>`);
-    checks(cur[k], list).filter(c => c.id === cur.id && !c.rest).forEach(c => w.push(`<li><span class="tag ${c.lvl}">${c.lvl === 'e' ? 'Over' : 'Near'}</span> ${p.code} ${c.msg}</li>`)); }
-  $('dWarn').innerHTML = w.join('');
-}
-function autoPick(rnk) {
-  if (!C(cur)) return alert('Enter sectors first'); const seat = RANKS[rnk].seat;
-  const cands = rank(cur, rnk, all().filter(x => x.d.id !== cur.id)); if (!cands.length) return alert('No active ' + RANKS[rnk].label);
-  const best = cands.find(c => c.ok); if (best) { cur[seat] = best.p.id; drawCrew(); }
-  $('candBox').innerHTML = `<table class="cand" style="margin-top:8px;max-width:760px"><tr><th>${RANKS[rnk].label} candidates</th><th class="n">Day ±</th><th class="n">Night ±</th><th class="n">Owed for this duty</th><th class="n">Rest before</th><th>Status</th></tr>` +
-    cands.map(c => `<tr class="${c === best ? 'best' : ''}"><td><b>${c.p.code}</b> ${c.p.name}</td><td class="n d">${H(c.devD)}</td><td class="n nt">${H(c.devN)}</td><td class="n">${H(-c.sc)}</td><td class="n">${c.restB == null ? '—' : H(c.restB)}</td><td>${c.over ? `<span class="tag w">over limit: ${c.over}</span> ` : ''}${c === best ? '<span class="tag ac">Picked</span>' : c.ok ? 'Available' : `<span class="tag e">${c.why}</span>`}</td></tr>`).join('') + '</table>';
-  if (!best) alert('No legal ' + RANKS[rnk].label + ' available'); recalc();
-}
-function saveDuty() {
-  cur.date = $('dDate').value; if (!cur.date) return alert('Date required');
-  const r = C(cur); if (!r) return alert('Enter at least one sector with STD and STA');
-  if (cur.type === 'actual' && r.sectors.some(s => s.off == null || s.on == null)) if (!confirm('Some chocks off/on times are missing. Save anyway?')) return;
-  const d = { ...cur, sectors: cur.sectors.filter(s => s.flt || s.std) };
-  if (d.id) DB.duties[DB.duties.findIndex(x => x.id === d.id)] = d; else { d.id = uid(); DB.duties.push(d); }
-  save(); closeDuty(); render();
-}
-function delDuty() { if (!confirm('Delete this duty permanently?')) return; DB.duties = DB.duties.filter(d => d.id !== cur.id); save(); closeDuty(); render(); }
-
-/* ===== PUBLISHED ROSTER (roster.json on the same site) ===== */
-async function loadPublished(auto) {
-  try { const r = await fetch('roster.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const d = await r.json(); if (!d.pilots || !d.duties) throw 0;
-    if (!auto && !confirm(`Replace the data on this device with the published roster (${d.duties.length} duties)?`)) return;
-    d.settings = { ...DEF, ...d.settings }; d.acts = d.acts || []; d.tpls = d.tpls || []; d.form = d.form || {}; DB = d; save(); fillPeriods($('period').value); render();
-    if (!auto) alert('Published roster loaded.');
-  } catch (e) { if (!auto) alert('Could not load the published roster.'); }
-}
+function curDuty() { const sec = cur.sectors.filter(s => s.flt || s.std), full = sec.length && sec.every(s => s.off && s.on), was = DB.duties.find(x => x.id === cur.id);
+  const flown = !full && was && was.type === 'actual' && !realTimes(was); return { ...cur, date: $('dDate').value, tpl: $('dTpl').value.trim() || (sec[0] ? (sec[0].flt || '').replace(/\D/g, '') : ''), reg: $('dReg').value.toUpperCase(), tfl: $('dTfl').value, type: full || flown ? 'actual' : 'planned', sectors: flown ? sec.map(s => ({ ...s, off: s.std, on: s.sta })) : sec }; }
+function calcDuty() { const r = C(curDuty()); $('calc').innerHTML = r ? `بلوك <b><bdi dir="ltr">${H(r.block.total)}</bdi></b> (ليل <bdi dir="ltr">${H(r.block.night)}</bdi>) · الحضور <bdi dir="ltr">${CL(r.report)}Z</bdi> · نهاية الديوتي <bdi dir="ltr">${CL(r.dpEnd)}Z</bdi> · ديوتي <bdi dir="ltr">${H(r.dp.total)}</bdi>` : 'اكتب STD و STA لسكتور واحد على الأقل.'; }
+$('secBody').addEventListener('change', e => { const t = e.target; if (!cur || !t.dataset.k) return; if (t.classList.contains('t')) { const v = Core.parseHM(t.value); t.value = v == null ? '' : H(v); } else t.value = t.value.toUpperCase(); cur.sectors[+t.dataset.i][t.dataset.k] = t.value; calcDuty(); });
+function saveDuty() { const d = curDuty(); if (!d.date || !C(d)) return toast('اكتب التاريخ و STD و STA'); snap(); if (d.id) DB.duties[DB.duties.findIndex(x => x.id === d.id)] = d; else { d.id = uid(); DB.duties.push(d); } save(); closeDuty(); const m = d.date.slice(0, 7); if ([...$('period').options].some(o => o.value === m)) $('period').value = m; show('form'); toast('تسجلت', true); }
 
 /* ===== DATA ===== */
 function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
-function exportJSON() { dl(`roster-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(DB, null, 1), 'application/json'); }
-function importJSON(inp) { const f = inp.files[0]; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (!d.pilots || !d.duties) throw 0;
-  if (!confirm(`Replace current data with backup (${d.pilots.length} pilots, ${d.duties.length} duties)?`)) return; d.settings = { ...DEF, ...d.settings }; d.acts = d.acts || []; d.tpls = d.tpls || []; d.form = d.form || {}; DB = d; save(); render(); }).catch(() => alert('Invalid backup file')); inp.value = ''; }
-function exportCSV() { const R = periodRange(), list = all();
-  const rows = [['Rank', 'Code', 'Name', 'Duties', 'Block day', 'Block night', 'Flight day', 'Flight night', 'DP day', 'DP night', 'DP total']];
-  DB.pilots.filter(p => p.active).forEach(p => { const st = stats(p.id, R.a, R.b, list); rows.push([RANKS[p.rank].label, p.code, p.name, st.n, H(st.blDay), H(st.blNight), H(st.flDay), H(st.flNight), H(st.dpDay), H(st.dpNight), H(st.dpDay + st.dpNight)]); });
-  dl(`roster-hours-${$('period').value}.csv`, '\ufeff' + rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n'), 'text/csv'); }
-function wipe() { if (!confirm('Delete ALL pilots, duties and settings in this browser? Export a backup first.')) return;
-  DB = { settings: { ...DEF }, pilots: [], duties: [], acts: [], tpls: [], form: {} }; save(); render(); }
+function exportJSON() { dl(`roster-backup-${TODAY()}.json`, JSON.stringify(DB, null, 1), 'application/json'); }
+function importJSON(inp) { const f = inp.files[0]; inp.value = ''; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (!d.pilots || !d.duties) throw 0;
+  if (!needData() && !confirm('نبدلوا البيانات اللي في الجهاز هذا باللي في الملف؟')) return; snap(); DB = migrate(d); save(); show('dash'); toast('البيانات دخلت', true); }).catch(() => toast('الملف هذا مش ملف بيانات الروستر')); }
+function exportCSV() { const R = periodRange(), list = all(), rows = [['Rank', 'Code', 'Name', 'Flights', 'Block', 'Block day', 'Block night', 'Duty']];
+  DB.pilots.filter(p => inWin(p, R.a, R.b)).forEach(p => { const s = stats(p.id, R.a, R.b, list); if (s.n) rows.push([RANKS[p.rank].label, p.code, p.name, s.n, H(s.bl), H(s.day), H(s.night), H(s.dp)]); }); dl(`block-hours-${$('period').value}.csv`, '\ufeff' + rows.map(r => r.map(v => `"${v || ''}"`).join(',')).join('\n'), 'text/csv'); }
+function wipe() { if (!confirm('نمسحوا كل البيانات من الجهاز هذا؟ احفظ نسخة قبل.')) return; snap(); DB = migrate(seed()); save(); show('dash'); toast('تمسحت', true); }
+/* ===== SETTINGS ===== */
+const SF = ['limitMode', 'balanceStart', 'maxConsec', 'offEvery', 'resCAPT', 'resFO', 'reportCockpit', 'postFlight', 'dp7', 'bl28', 'bl365'];
+function fillSettings() { fillAI(); const s = S(); SF.forEach(k => $('s_' + k).value = s[k]); $('s_minRestH').value = s.minRest / 60; }
+function saveSettings() { const s = S(); for (const k of SF) { const v = $('s_' + k).value.trim(), txt = ['limitMode', 'balanceStart'].includes(k); if (!v || (!txt && !(+v >= 0))) return toast('فيه خانة غلط'); s[k] = txt ? v : +v; } if (!(+$('s_minRestH').value > 0)) return toast('الراحة لازم رقم'); s.minRest = Math.round(+$('s_minRestH').value * 60); CC.clear(); save(); toast('تسجلت. عاود التوزيع باش تتطبق'); }
 
 /* ===== init ===== */
-const FIRST_RUN = !localStorage.getItem(KEY);
-DB = load();
-function fillPeriods(sel) { const L = periodList(); (DB.customPeriods || []).forEach(c => { const i = L.findIndex(p => p.startsWith(c.slice(0, 7))); L.splice(i < 0 ? L.length : i + 2, 0, c); });
-  $('period').innerHTML = L.map(p => `<option value="${p}">${periodName(p)}${p.includes('-C') ? ' (custom)' : ''}</option>`).join('') + '<option value="custom">Custom range…</option>'; if (sel) $('period').value = sel; }
-fillPeriods();
-DB.customPeriods = DB.customPeriods || [];
-$('period').value = new Date().getUTCDate() <= 15 ? new Date().toISOString().slice(0, 7) + '-A' : new Date().toISOString().slice(0, 7) + '-B';
-let lastPeriod = $('period').value;
-$('period').onchange = () => { if ($('period').value === 'custom') { const v = prompt('Custom range in one month, e.g. 2026-12 15-30'); const m = v && v.match(/(\d{4})-(\d{2})\s+(\d{1,2})\s*-\s*(\d{1,2})/);
-    if (!m || +m[3] > +m[4] || +m[4] - +m[3] > 16) { alert('Format: 2026-12 15-30 (max 17 days)'); $('period').value = lastPeriod; return; }
-    const p = `${m[1]}-${m[2]}-C${+m[3]}_${+m[4]}`; if (!DB.customPeriods.includes(p)) DB.customPeriods.push(p); save(); fillPeriods(p); }
-  lastPeriod = $('period').value; render(); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (cur) closeDuty(); $('cm').classList.remove('on'); $('sm').classList.remove('on'); } });
-$('sideLogo').src = LOGO_IMG;
-/* if iOS zoomed in anyway (e.g. on a field), snap back to normal size when the field closes */
-const VP = document.querySelector('meta[name=viewport]'), VPC = VP.content;
-function unzoom() { VP.content = VPC.replace('maximum-scale=1', 'maximum-scale=1.0001'); setTimeout(() => { VP.content = VPC; }, 60); }
-document.addEventListener('focusout', e => { if (e.target.matches('input,select,textarea')) unzoom(); });
-window.addEventListener('orientationchange', unzoom);
-/* app feel: block pinch-zoom and double-tap zoom (iOS ignores user-scalable) */
+DB = load(); fillPeriods(); $('sideLogo').src = LOGO_IMG;
+$('nav').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); }; $('tabbar').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.t); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); if (cur) closeDuty(); $('sm').classList.remove('on'); } });
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
-document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
-let _lastTap = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - _lastTap < 300 && !e.target.closest('input,select,textarea')) e.preventDefault(); _lastTap = n; }, { passive: false });
-$('tabbar').onclick = e => { const b = e.target.closest('button'); if (!b) return; show(b.dataset.t); };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-let _rw = window.innerWidth < 700; window.addEventListener('resize', () => { const m = window.innerWidth < 700; if (m !== _rw) { _rw = m; if (view === 'flights') renderBoard(); } });
-render();
-jlLoad();
-if (FIRST_RUN || !DB.duties.length) loadPublished(true);
-setTimeout(autoPrepare, 2500);   /* after the schedule is read from CWN-JL */
+let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (view === 'form') renderForm(); }, 200); });
+window.addEventListener('beforeprint', () => { if (view === 'form') document.querySelectorAll('#sheet .sheet').forEach(e => e.style.zoom = ''); }); window.addEventListener('afterprint', () => { if (view === 'form') renderForm(); });
+show('dash'); jlLoad().then(() => { CC.clear(); PB = {}; render();
+  /* from the 25th on, a next month that has no crew yet is distributed by itself */
+  const t = TODAY(), y = +t.slice(0, 4), m = +t.slice(5, 7), nk = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`, R = periodRange(nk); if (t.slice(8) >= '25' && !needData()) { ensureDuties(R); if (!all().some(x => inR(x, R.a, R.b) && (x.d.capt || x.d.fo))) { distribute(R); DB.ready = { ...(DB.ready || {}), [nk]: t }; save(); render(); toast(`${monthName(nk)} توزع بروحه`); } } });
 </script>
 </body>
 </html>
