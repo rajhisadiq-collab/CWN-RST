@@ -841,12 +841,12 @@ function doCode(pid, date, c) { snap(); DB.acts = DB.acts.filter(a => !(a.pid ==
 
 /* ---------- flight times ---------- */
 const lateTimes = (list = all()) => list.filter(x => x.r.dpEnd < Date.now() / 60000 && !realTimes(x.d));
-const realTimes = d => d.type === 'actual' && !d.sectors.every(s => s.off === s.std && s.on === s.sta && !s.to && !s.land);
+const realTimes = d => d.type === 'actual' && (d.logged || !d.sectors.every(s => s.off === s.std && s.on === s.sta && !s.to && !s.land));
 function timesCard(x) { const d = x.d; return `<div class="card tcard"><div class="flh"><b>${dutyLabel(x)}</b><span>${DAR[dow(d.date)]} <bdi dir="ltr">${dmy(d.date)}</bdi></span><span class="grow"></span><span class="small">${code(d.capt)} · ${code(d.fo)}</span></div>
   ${x.r.sectors.map((sc, j) => { const raw = d.sectors[j] || {}, real = realTimes(d); const inp = (k, l) => `<label>${l}<input class="t bin" data-id="${d.id}" data-j="${j}" data-k="${k}" value="${real ? raw[k] || '' : ''}" placeholder="${k === 'off' ? raw.std || '' : k === 'on' ? raw.sta || '' : ''}" inputmode="numeric"></label>`;
     return `<div class="sec"><div class="small row"><bdi dir="ltr">${sc.flt || ''} ${sc.from || ''}–${sc.to_ || ''}</bdi><span class="grow"></span><span>بلوك <b><bdi dir="ltr">${H(sc.block.total)}</bdi></b></span></div><div class="tg">${inp('off', 'Chks off')}${inp('to', 'T/O')}${inp('land', 'Land')}${inp('on', 'Chks on')}</div></div>`; }).join('')}</div>`; }
 function renderFlights() { if (needData()) { $('fltOut').innerHTML = dataBox(); return; } const list = all(), R = periodRange(), late = lateTimes(list), done = list.filter(x => realTimes(x.d) && inR(x, R.a, R.b)).reverse();
-  $('fltOut').innerHTML = `<div class="card noprint"><label class="b p bigbtn">صوّر الجورني لوق<input type="file" accept="image/*" capture="environment" onchange="scanFile(this)" hidden></label><p class="small hint">أو اكتب الأوقات بإيدك تحت (UTC). المجدول مكتوب بالفاتح.</p></div>
+  $('fltOut').innerHTML = `<div class="card noprint"><label class="b p bigbtn">صوّر الجورني لوق<input type="file" accept="image/*" capture="environment" onchange="scanFile(this)" hidden></label><p class="small hint">أو اكتب الأوقات بإيدك تحت (UTC). اللي تعبيه في صفحة سجل الرحلات يدخل هني بروحه.</p></div>
     <h3 class="sech">ناقصة أوقات (${late.length})</h3><div class="grid3">${late.reverse().map(timesCard).join('') || '<p class="small">ما فيش، كلها مسجلة.</p>'}</div>
     ${done.length ? `<details class="more"><summary>مسجلة في ${monthName($('period').value)} (${done.length})</summary><div class="grid3">${done.map(timesCard).join('')}</div></details>` : ''}`; }
 $('fltOut').addEventListener('change', e => { const t = e.target; if (!t.classList.contains('bin')) return; const d = DB.duties.find(x => x.id === t.dataset.id), v = Core.parseHM(t.value); if (t.value && v == null) { t.value = ''; return toast('الوقت لازم يكون زي 0615'); }
@@ -912,6 +912,16 @@ function formSheet(p) { const R = periodRange(p), list = all(), F = (DB.form || 
     <div class="sigs"><span>PREPARE BY: SHCEDULING.M: ……………………………</span><span>DATE: ${date.split('-').reverse().join(' / ')}</span><span>APPROVED BY OPS.M: ……………………</span></div><div class="foot"><span>ISSUE 00</span><span style="text-align:right">REV 00.FEB 22<br>CWN/FO/F-11</span></div>`;
   const pg = b => `<div class="sheet pb">${head}<table class="ft">${col}${hdr}${b}</table>${foot}</div>`; const ut = DB.pilots.some(x => x.rank === 'UFO' && inWin(x, R.a, R.b));
   return pg(block('CAPT') + block('FO')) + (ut ? pg(block('UFO')) : ''); }
+/* ===== FLIGHT LOG PAGE (log.html, same site): real crew and chocks times entered there ===== */
+function mergeLog(L) { DB.logAt = DB.logAt || {}; let n = 0; const miss = new Set(); const ents = Object.values((L && L.f) || {}); if (!ents.length) return { n, miss: [] };
+  for (const e of ents) { const no = String(e.no || '').split('/')[0], key = e.date + '|' + e.no; if (!no || !/^\d{4}-\d\d-\d\d$/.test(e.date || '') || (DB.logAt[key] || '') >= (e.at || '0')) continue;
+    ensureDuties(rangeOf(e.date, e.date)); let d = DB.duties.find(x => x.date === e.date && x.tpl === no); DB.logAt[key] = e.at || '1'; n++;
+    if (e.status === 'cxl') { DB.cxl.push(e.date + '|' + no); DB.duties = DB.duties.filter(x => x !== d); continue; }
+    if (!d) { if (!(e.sectors || []).every(s => s.std && (s.sta || s.on))) { miss.add(`${no} يوم ${dmy(e.date)}`); continue; } DB.cxl = DB.cxl.filter(k => k !== e.date + '|' + no); d = makeDuty(e.date, { no, sectors: e.sectors.map(s => ({ flt: s.flt, from: s.from, to_: s.to, std: s.std, sta: s.sta || s.on })) }); DB.duties.push(d); }
+    for (const [k, seat] of [['capt', 'capt'], ['fo', 'fo'], ['ex', 'ut']]) { const c = (e[k] || '').toUpperCase(); if (!c) continue; const p = DB.pilots.find(p => p.code === c); if (p) { d[seat] = p.id; lockSeat(d, seat); } else miss.add('كود ' + c); }
+    const S2 = e.sectors || []; if (S2.length === d.sectors.length && S2.every(s => Core.parseHM(s.off) != null && Core.parseHM(s.on) != null)) { d.sectors.forEach((s, i) => { s.off = S2[i].off; s.on = S2[i].on; }); d.type = 'actual'; d.logged = true; } }
+  if (n) { const ds = ents.map(e => e.date).sort(); fillCodes(rangeOf(ds[0], ds[ds.length - 1])); save(); } return { n, miss: [...miss] }; }
+function readLog() { let L; try { L = JSON.parse(localStorage.getItem('cwn_log_v1') || 'null'); } catch (e) {} if (!L || needData()) return; const old = JSON.stringify(DB), r = mergeLog(L); if (r.n) { UNDO = old; render(); toast(`دخلت ${r.n} رحلات من سجل الرحلات${r.miss.length ? '. ما عرفناش: ' + r.miss.join('، ') : ''}`, true); } }
 /* ===== JOURNEY LOG SCANNER (photo → AI → review → confirm) ===== */
 const AIKEY = 'cwn_rst_ai';
 const aiCfg = () => { try { return { provider: 'gemini', model: '', key: '', ...JSON.parse(localStorage.getItem(AIKEY) || '{}') }; } catch (e) { return { provider: 'gemini', model: '', key: '' }; } };
@@ -1074,8 +1084,10 @@ function saveDuty() { const d = curDuty(); if (!d.date || !C(d)) return toast('�
 /* ===== DATA ===== */
 function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
 function exportJSON() { dl(`roster-backup-${TODAY()}.json`, JSON.stringify(DB, null, 1), 'application/json'); }
-function importJSON(inp) { const f = inp.files[0]; inp.value = ''; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (!d.pilots || !d.duties) throw 0;
-  if (!needData() && !confirm('نبدلوا البيانات اللي في الجهاز هذا باللي في الملف؟')) return; snap(); DB = migrate(d); save(); show('dash'); toast('البيانات دخلت', true); }).catch(() => toast('الملف هذا مش ملف بيانات الروستر')); }
+function importJSON(inp) { const f = inp.files[0]; inp.value = ''; if (!f) return; f.text().then(t => { const d = JSON.parse(t);
+  if (d.app === 'crown-flight-log' || (d.f && d.x)) { if (needData()) return toast('افتح ملف roster-backup أولاً'); const old = JSON.stringify(DB), r = mergeLog(d.raw || d); UNDO = old; render(); return toast(r.n ? `دخلت ${r.n} رحلات من السجل${r.miss.length ? '. ما عرفناش: ' + r.miss.join('، ') : ''}` : 'ما فيش جديد في الملف', !!r.n); }
+  if (!d.pilots || !d.duties) throw 0;
+  if (!needData() && !confirm('نبدلوا البيانات اللي في الجهاز هذا باللي في الملف؟')) return; snap(); DB = migrate(d); save(); show('dash'); toast('البيانات دخلت', true); readLog(); }).catch(() => toast('الملف هذا مش ملف بيانات الروستر')); }
 function exportCSV() { const R = periodRange(), list = all(), rows = [['Rank', 'Code', 'Name', 'Flights', 'Block', 'Block day', 'Block night', 'Duty']];
   DB.pilots.filter(p => inWin(p, R.a, R.b)).forEach(p => { const s = stats(p.id, R.a, R.b, list); if (s.n) rows.push([RANKS[p.rank].label, p.code, p.name, s.n, H(s.bl), H(s.day), H(s.night), H(s.dp)]); }); dl(`block-hours-${$('period').value}.csv`, '\ufeff' + rows.map(r => r.map(v => `"${v || ''}"`).join(',')).join('\n'), 'text/csv'); }
 function wipe() { if (!confirm('نمسحوا كل البيانات من الجهاز هذا؟ احفظ نسخة قبل.')) return; snap(); DB = migrate(seed()); save(); show('dash'); toast('تمسحت', true); }
@@ -1092,7 +1104,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (view === 'form') renderForm(); }, 200); });
 window.addEventListener('beforeprint', () => { if (view === 'form') document.querySelectorAll('#sheet .sheet').forEach(e => e.style.zoom = ''); }); window.addEventListener('afterprint', () => { if (view === 'form') renderForm(); });
-show('dash'); jlLoad().then(() => { CC.clear(); PB = {}; render();
+show('dash'); jlLoad().then(() => { CC.clear(); PB = {}; readLog(); render();
   /* from the 25th on, a next month that has no crew yet is distributed by itself */
   const t = TODAY(), y = +t.slice(0, 4), m = +t.slice(5, 7), nk = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`, R = periodRange(nk); if (t.slice(8) >= '25' && !needData()) { ensureDuties(R); if (!all().some(x => inR(x, R.a, R.b) && (x.d.capt || x.d.fo))) { distribute(R); DB.ready = { ...(DB.ready || {}), [nk]: t }; save(); render(); toast(`${monthName(nk)} توزع بروحه`); } } });
 </script>
