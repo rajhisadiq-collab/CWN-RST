@@ -705,7 +705,7 @@ function solveRank(rk, R) {
   for (const d of DB.duties) if (inR({ d }, R.a, R.b) && !seatLocked(d, seat)) d[seat] = '';
   const list = all(), W = balWin(R.b), T = targets(rk, R, list), ix = Object.fromEntries(ps.map((p, i) => [p.id, i]));
   const ev = [], slots = [];
-  for (const x of list) { const open = inR(x, R.a, R.b) && !seatLocked(x.d, seat); const base = { rep: x.r.report, end: x.r.dpEnd, k: dayIdx(x.d.date), bl: x.r.block.total, nt: x.r.dp.night, dp: x.r.dp.total, hf: inR(x, R.a, R.b) ? (+x.d.date.slice(8) > 15 ? 1 : 0) : -1, cnt: inR(x, W.a, W.b), d: x.d };
+  for (const x of list) { const open = inR(x, R.a, R.b) && !seatLocked(x.d, seat); const base = { am: ((x.r.report % 1440) + 1440) % 1440 < 600, rep: x.r.report, end: x.r.dpEnd, k: dayIdx(x.d.date), bl: x.r.block.total, nt: x.r.dp.night, dp: x.r.dp.total, hf: inR(x, R.a, R.b) ? (+x.d.date.slice(8) > 15 ? 1 : 0) : -1, cnt: inR(x, W.a, W.b), d: x.d };
     if (open) { base.free = true; base.own = -1; base.el = ps.map(p => isLine(p, x.d.date) && !blockAct(p.id, x.d.date) && !SEATS.some(q => q !== seat && x.d[q] === p.id)); slots.push(base); ev.push(base); }
     else for (const q of SEATS) if (x.d[q] && ix[x.d[q]] != null) ev.push({ ...base, own: ix[x.d[q]], cnt: base.cnt && q === seat }); }
   if (!slots.length) return;
@@ -714,11 +714,13 @@ function solveRank(rk, R) {
   const tg = ps.map(p => { const k = T[p.id].av / (AV || 1); return { b: B * k, n: N * k, d: D * k }; });
   /* each half of the month (one printed sheet) should also come out even by itself */
   const hv = [0, 1].map(h => { const ds = daysOf(R).filter(d => (+d.slice(8) > 15 ? 1 : 0) === h); if (!ds.length) return null; const av = ps.map(p => availDays(p, rangeOf(ds[0], ds[ds.length - 1]))), t = av.reduce((a, b) => a + b, 0) || 1, es = ev.filter(e => e.hf === h), B2 = es.reduce((a, e) => a + e.bl, 0), N2 = es.reduce((a, e) => a + e.nt, 0); return av.map(v => ({ b: B2 * v / t, n: N2 * v / t })); });
-  const L = runLimit(), mode = s.limitMode || 'fair', wl = mode === 'block' ? 1e5 : mode === 'warn' ? 60 : 1.5;
-  const cost = i => { if (i < 0) return 0; let c = 0, b = 0, n = 0, d = 0, hb = [0, 0], hn = [0, 0], prev = null, run = 0; const q = [];
+  const MIX = +s.mix || 16, L = runLimit(), mode = s.limitMode || 'fair', wl = mode === 'block' ? 1e5 : mode === 'warn' ? 60 : 1.5;
+  const cost = i => { if (i < 0) return 0; let c = 0, b = 0, n = 0, d = 0, hb = [0, 0], hn = [0, 0], prev = null, run = 0, same = 0; const q = [];
     for (const e of ev) { if (e.own !== i) continue;
       if (prev) { const rest = e.rep - prev.end; if (rest < s.minRest) c += 1e6 + (s.minRest - rest) * 100; }
-      run = prev && e.k - prev.k <= 1 ? (e.k === prev.k ? run : run + 1) : 1; if (run > L) c += 1e6; else if (run > 5) c += 25 * (run - 5);
+      run = prev && e.k - prev.k <= 1 ? (e.k === prev.k ? run : run + 1) : 1; if (run > L) c += 1e6; 
+      /* mix: morning → evening → free day. Not more than 2 of the same kind in a row, not more than 3 flying days in a row */
+      same = prev && prev.am === e.am ? same + 1 : 1; if (e.hf >= 0) { if (same === 2) c += MIX; else if (same > 2) c += 1500 * (same - 2); if (run === 3) c += MIX; else if (run > 3) c += 1500 * (run - 3); if (prev && e.k - prev.k > 3) c += 300 * (e.k - prev.k - 3); }
       q.push(e); let v = 0, w = 0; for (let j = q.length - 1; j >= 0 && e.k - q[j].k < 28; j--) { v += q[j].bl; if (e.k - q[j].k < 7) w += q[j].dp; }
       if (v > s.bl28 * 60) c += wl * (v - s.bl28 * 60) / 60; if (w > s.dp7 * 60) c += 8 * wl * (w - s.dp7 * 60) / 60;
       if (e.hf >= 0) { hb[e.hf] += e.bl; hn[e.hf] += e.nt; } if (e.cnt) { b += e.bl; n += e.nt; d += e.dp; } prev = e; }
@@ -727,7 +729,7 @@ function solveRank(rk, R) {
   const P = ps.length, EMPTY = 2e5, rnd = rng(R.a + (rk === 'FO' ? 7 : 3)); let best = null;
   for (let t = 0; t < 3; t++) { slots.forEach(e => e.own = -1); const cs = ps.map((_, i) => cost(i)); let tot = cs.reduce((a, b) => a + b, 0) + slots.length * EMPTY;
     const IT = 90000;
-    for (let it = 0; it < IT; it++) { const temp = 400 * (1 - it / IT) ** 3 + 0.05, e = slots[(rnd() * slots.length) | 0], o1 = e.own;
+    for (let it = 0; it < IT; it++) { const temp = 600 * (1 - it / IT) ** 4 + 0.05, e = slots[(rnd() * slots.length) | 0], o1 = e.own;
       let f = null, n1; if (rnd() < 0.5 && slots.length > 1) { f = slots[(rnd() * slots.length) | 0]; if (f === e || f.own === e.own) continue; n1 = f.own; if ((n1 >= 0 && !e.el[n1]) || (o1 >= 0 && !f.el[o1])) continue; }
       else { n1 = (rnd() * P) | 0; if (n1 === o1 || !e.el[n1]) continue; }
       e.own = n1; if (f) f.own = o1; const c1 = o1 >= 0 ? cost(o1) : 0, c2 = n1 >= 0 ? cost(n1) : 0;
